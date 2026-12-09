@@ -1,0 +1,29 @@
+{
+  "name": "sintonia-tv30-poc",
+  "version": "1.0.0",
+  "description": "Sintonia — Copiloto de IA em segunda tela para TV 3.0 (DTV+ / ABNT NBR 25608) · DCC101 Seminários 3",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "generate-media": "python scripts/generate_media.py"
+  },
+  "keywords": [
+    "tv-3.0",
+    "dtv-plus",
+    "companion-device",
+    "abnt-nbr-25608",
+    "rag",
+    "llm",
+    "ttml"
+  ],
+  "author": "Leandro Fortunato Moreira & Gabriella Margarida Ribeiro Soares",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  }
+}

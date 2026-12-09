@@ -1,0 +1,11 @@
+node_modules/
+.env
+data/.embeddings-cache.json
+data/state.json
+scripts/__pycache__/
+scripts/_tmp_media/
+*.tmp
+*.log
+.DS_Store
+HANDOFF.md
+\[DCC101\] Aula Presencial - 2026_12_04 15_57 GMT-03_00 - Transcript.txt
