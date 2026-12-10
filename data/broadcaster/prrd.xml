@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<prrd version="1.0" standard="ABNT NBR 25608" xmlns="urn:abnt-org:dtvplus:privacy:prrd:1">
+  <broadcaster id="urn:broadcaster:rede-sintonia">
+    <name>Rede Sintonia DTV+</name>
+    <channel>10.1</channel>
+    <privacyPolicyUrl>https://redesintonia.example.br/privacidade-dtv</privacyPolicyUrl>
+  </broadcaster>
+  <legalEntity>
+    <controller>Rede Sintonia Comunicação S.A.</controller>
+    <dpoContact>dpo@redesintonia.example.br</dpoContact>
+    <retentionPolicy>24h em sessão local do receptor (sem persistência externa em nuvem)</retentionPolicy>
+  </legalEntity>
+  <hardwareConstraints>
+    <microphoneCapture policy="prohibited">O microfone da sala nunca é ativado ou capturado pelo receptor ou pelo companion device.</microphoneCapture>
+  </hardwareConstraints>
+  <purposes>
+    <purpose id="audience_measurement" normativeScope="nbr-25608-2025" requiredFor="DTV+ Telemetry" defaultConsent="false">
+      <title>Medição de Audiência Anonimizada</title>
+      <description>Registra métricas agregadas de sintonia conforme ABNT NBR 25608-2025, sem identificação pessoal do telespectador.</description>
+      <dataElements>channel_id, session_duration_bucket</dataElements>
+    </purpose>
+    <purpose id="captions_catchup_llm" normativeScope="sintonia-extension" requiredFor="POST /api/ai/catchup, POST /api/edge/catchup-context" defaultConsent="true">
+      <title>Leitura de Legendas TTML ("O que eu perdi?")</title>
+      <description>Processa as legendas TTML do programa atual até o instante de exibição para gerar resumo por IA no celular.</description>
+      <dataElements>ttml_captions, playback_timestamp</dataElements>
+    </purpose>
+    <purpose id="engagement_recommendations" normativeScope="sintonia-extension" requiredFor="catchup.recomendacoesEngajamento, ask.actions.openDeepLink" defaultConsent="true">
+      <title>Recomendações de Engajamento</title>
+      <description>Sugere trechos do programa e conteúdos VOD relacionados da emissora para abertura via Deep Link na TV.</description>
+      <dataElements>watched_scenes, broadcaster_catalog_ids</dataElements>
+    </purpose>
+    <purpose id="broadcaster_rag_qa" normativeScope="sintonia-extension" requiredFor="POST /api/ai/ask, POST /api/edge/ask-context" defaultConsent="true">
+      <title>Consultas RAG ("Pergunte à TV")</title>
+      <description>Responde perguntas do telespectador exclusivamente sobre a base autorizada da Rede Sintonia (TTML, cenas, EPG, catálogo e notícias).</description>
+      <dataElements>user_question, broadcaster_knowledge_base</dataElements>
+    </purpose>
+  </purposes>
+</prrd>
