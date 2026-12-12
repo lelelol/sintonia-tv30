@@ -1,0 +1,216 @@
+{
+  "broadcaster": "Rede Sintonia",
+  "items": [
+    {
+      "id": "cat-horizonte-minas",
+      "type": "NOVELA",
+      "title": "Horizonte de Minas — Resumo da Semana",
+      "duration": "12 min",
+      "releaseYear": 2026,
+      "cast": [
+        "Marina Vasconcelos",
+        "Eduardo Alencar",
+        "Sônia Braga Neves"
+      ],
+      "tags": [
+        "novela",
+        "drama",
+        "Marina Vasconcelos",
+        "21h00",
+        "Minas Gerais"
+      ],
+      "synopsis": "Recapitulação oficial antes do capítulo das 21h00: Clara (Marina Vasconcelos) encontra os documentos originais da companhia e enfrenta Henrique na sede da fazenda.",
+      "deepLink": "sintonia://vod/horizonte-de-minas",
+      "sceneRef": "cena-03",
+      "sceneRefs": [
+        "cena-03",
+        "cena-05"
+      ],
+      "previewDurationSec": 14,
+      "mediaUrl": "/media/vod/cat-horizonte-minas.mp4"
+    },
+    {
+      "id": "cat-raizes-serra",
+      "type": "DOCUMENTÁRIO",
+      "title": "Raízes da Serra (Narrado por Marina Vasconcelos)",
+      "duration": "48 min",
+      "releaseYear": 2026,
+      "cast": [
+        "Marina Vasconcelos"
+      ],
+      "tags": [
+        "documentário",
+        "cultura",
+        "Marina Vasconcelos",
+        "história",
+        "Minas Gerais"
+      ],
+      "synopsis": "Série documental da Rede Sintonia sobre as cidades históricas e comunidades da Serra da Mantiqueira, com narração original da atriz Marina Vasconcelos.",
+      "deepLink": "sintonia://vod/raizes-da-serra",
+      "sceneRef": "cena-03",
+      "sceneRefs": [
+        "cena-03"
+      ],
+      "previewDurationSec": 14,
+      "mediaUrl": "/media/vod/cat-raizes-serra.mp4"
+    },
+    {
+      "id": "cat-estrada-ferro",
+      "type": "FILME",
+      "title": "Estrada de Ferro — Cine Nacional",
+      "duration": "1h 40 min",
+      "releaseYear": 2024,
+      "cast": [
+        "Marina Vasconcelos",
+        "Caio Junqueira Filho"
+      ],
+      "tags": [
+        "filme",
+        "cinema nacional",
+        "Marina Vasconcelos",
+        "22h15",
+        "ferrovia"
+      ],
+      "synopsis": "Drama histórico exibido às 22h15 no Cine Nacional. Marina Vasconcelos interpreta Beatriz, professora que documenta a chegada dos trilhos a Juiz de Fora.",
+      "deepLink": "sintonia://vod/estrada-de-ferro",
+      "sceneRef": "cena-05",
+      "sceneRefs": [
+        "cena-03",
+        "cena-05"
+      ],
+      "previewDurationSec": 14,
+      "mediaUrl": "/media/vod/cat-estrada-ferro.mp4"
+    },
+    {
+      "id": "cat-energia-solar",
+      "type": "ESPECIAL",
+      "title": "Especial Energia Limpa: Como funciona o PL 418/2026",
+      "duration": "18 min",
+      "releaseYear": 2026,
+      "cast": [
+        "Carlos Mendes",
+        "Helena Duarte"
+      ],
+      "tags": [
+        "política",
+        "energia solar",
+        "PL 418/2026",
+        "Carlos Mendes",
+        "Helena Duarte"
+      ],
+      "synopsis": "Reportagem especial explicando as regras de financiamento para painéis solares residenciais propostas pelo senador Carlos Mendes e os dados técnicos do Ministério de Energia.",
+      "deepLink": "sintonia://vod/energia-solar-pl418",
+      "sceneRef": "cena-01",
+      "sceneRefs": [
+        "cena-01"
+      ],
+      "previewDurationSec": 14,
+      "mediaUrl": "/media/vod/cat-energia-solar.mp4"
+    },
+    {
+      "id": "cat-especial-tv30",
+      "type": "ESPECIAL",
+      "title": "Por Dentro da TV 3.0 (DTV+) e Segunda Tela",
+      "duration": "15 min",
+      "releaseYear": 2026,
+      "cast": [
+        "Equipe Tecnologia Rede Sintonia"
+      ],
+      "tags": [
+        "TV 3.0",
+        "DTV+",
+        "ABNT NBR 25608",
+        "companion device",
+        "acessibilidade"
+      ],
+      "synopsis": "Documentário curto mostrando como a norma ABNT NBR 25608 conecta receptores de TV aberta a smartphones para oferecer acessibilidade, resumos com IA e interatividade.",
+      "deepLink": "sintonia://vod/por-dentro-tv30",
+      "sceneRef": "cena-02",
+      "sceneRefs": [
+        "cena-02"
+      ],
+      "previewDurationSec": 14,
+      "mediaUrl": "/media/vod/cat-especial-tv30.mp4"
+    },
+    {
+      "id": "cat-classico-mineiro",
+      "type": "ESPORTE",
+      "title": "Melhores Momentos: Atlético-MG 2 x 1 Cruzeiro",
+      "duration": "08 min",
+      "releaseYear": 2026,
+      "cast": [
+        "Lucas Rocha",
+        "Mateus Silva",
+        "Rafael Costa"
+      ],
+      "tags": [
+        "esporte",
+        "futebol",
+        "Atlético-MG",
+        "Cruzeiro",
+        "Mineirão",
+        "Copa do Brasil"
+      ],
+      "synopsis": "Compacto completo com os gols de Lucas Rocha (18' 1T), Mateus Silva (2T) e Rafael Costa diante de 54 mil torcedores no Mineirão.",
+      "deepLink": "sintonia://vod/classico-mineiro-2x1",
+      "sceneRef": "cena-04",
+      "sceneRefs": [
+        "cena-04"
+      ],
+      "previewDurationSec": 14,
+      "mediaUrl": "/media/vod/cat-classico-mineiro.mp4"
+    },
+    {
+      "id": "cat-debate-brasil",
+      "type": "DEBATE",
+      "title": "Debate Brasil 3.0 — Infraestrutura e Conectividade",
+      "duration": "50 min",
+      "releaseYear": 2026,
+      "cast": [
+        "Carlos Mendes",
+        "Helena Duarte"
+      ],
+      "tags": [
+        "debate",
+        "política",
+        "energia",
+        "TV 3.0",
+        "23h55"
+      ],
+      "synopsis": "Programa de entrevistas exibido às 23h55 com participação do senador Carlos Mendes e da ministra Helena Duarte.",
+      "deepLink": "sintonia://vod/debate-brasil-30",
+      "sceneRef": "cena-01",
+      "sceneRefs": [
+        "cena-01",
+        "cena-02"
+      ],
+      "previewDurationSec": 14,
+      "mediaUrl": "/media/vod/cat-debate-brasil.mp4"
+    },
+    {
+      "id": "cat-mesa-redonda",
+      "type": "ESPORTE",
+      "title": "Mesa Redonda Mineira — Pós-Jogo",
+      "duration": "45 min",
+      "releaseYear": 2026,
+      "cast": [
+        "Lucas Rocha"
+      ],
+      "tags": [
+        "futebol",
+        "análise",
+        "Atlético-MG",
+        "Cruzeiro",
+        "00h45"
+      ],
+      "synopsis": "Comentários táticos sobre o Clássico Mineiro e preparação para a semifinal da Copa do Brasil.",
+      "deepLink": "sintonia://vod/mesa-redonda-mineira",
+      "sceneRef": "cena-04",
+      "sceneRefs": [
+        "cena-04"
+      ],
+      "previewDurationSec": 14,
+      "mediaUrl": "/media/vod/cat-mesa-redonda.mp4"
+    }
+  ]
+}

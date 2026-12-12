@@ -1,0 +1,125 @@
+{
+  "serviceId": "urn:dtvplus:rede-sintonia:10.1",
+  "programId": "prog-jornal-sintonia",
+  "programTitle": "Jornal Sintonia 3.0 — Edição da Noite",
+  "channel": "Rede Sintonia DTV+ 10.1",
+  "totalDurationSec": 156.59,
+  "scenes": [
+    {
+      "id": "cena-01",
+      "chapter": "Bloco 1 · Política & Energia",
+      "badge": "POLÍTICA",
+      "title": "PL 418/2026 incentiva energia solar residencial em Minas Gerais",
+      "location": "Brasília / Belo Horizonte",
+      "startSec": 0.0,
+      "endSec": 37.47,
+      "visualDescription": "Estúdio do Jornal Sintonia 3.0 com gráfico de geração solar distribuída e destaque para o Projeto de Lei 418/2026.",
+      "transcriptSummary": "Boa noite! Começa agora o Jornal Sintonia três ponto zero, edição da noite, com transmissão híbrida DTV Mais. Em Brasília, o senador Carlos Mendes apresentou o Projeto de Lei quatrocentos e dezoito de dois mil e vinte e seis, que amplia o crédito para energia solar residencial em Minas Gerais. A ministra de Energia, Helena Duarte, afirmou que o ministério conclui na próxima semana o estudo técnico sobre o impacto da microgeração na rede elétrica estadual.",
+      "entities": [
+        "Carlos Mendes",
+        "Helena Duarte",
+        "PL 418/2026",
+        "Minas Gerais",
+        "energia solar"
+      ],
+      "relatedContentIds": [
+        "cat-energia-solar",
+        "cat-debate-brasil"
+      ]
+    },
+    {
+      "id": "cena-02",
+      "chapter": "Bloco 2 · Tecnologia & TV 3.0",
+      "badge": "TECNOLOGIA",
+      "title": "Expansão da TV 3.0 (DTV+) chega a testes em Minas Gerais",
+      "location": "Belo Horizonte / Juiz de Fora",
+      "startSec": 37.47,
+      "endSec": 75.4,
+      "visualDescription": "Infográfico da arquitetura TV 3.0 mostrando receptor conectado ao celular via companion device e camada de acessibilidade.",
+      "transcriptSummary": "Na tecnologia, após a estreia em Brasília, Rio e São Paulo, a TV três ponto zero, conhecida como DTV Mais, inicia testes de interatividade em Minas Gerais. O padrão brasileiro definido na norma ABNT NBR vinte e cinco mil seiscentos e oito permite que o celular atue como segunda tela sincronizada à televisão. Com isso, recursos de acessibilidade, resumos sob demanda e consultas ao catálogo da emissora chegam diretamente ao smartphone de cada espectador.",
+      "entities": [
+        "TV 3.0",
+        "DTV+",
+        "ABNT NBR 25608",
+        "Minas Gerais",
+        "companion devices",
+        "segunda tela"
+      ],
+      "relatedContentIds": [
+        "cat-especial-tv30",
+        "cat-debate-brasil"
+      ]
+    },
+    {
+      "id": "cena-03",
+      "chapter": "Bloco 3 · Cultura & Dramaturgia",
+      "badge": "CULTURA",
+      "title": "Marina Vasconcelos comenta reta final de Horizonte de Minas",
+      "location": "Estúdios Rede Sintonia",
+      "startSec": 75.4,
+      "endSec": 101.92,
+      "visualDescription": "Entrevista com a atriz Marina Vasconcelos no estúdio, com cartaz da novela Horizonte de Minas às 21h e do documentário Raízes da Serra.",
+      "transcriptSummary": "Na cultura, a atriz Marina Vasconcelos conversou com nossa equipe sobre o capítulo decisivo da novela Horizonte de Minas, que vai ao ar logo depois do jornal, às vinte e uma horas. Marina interpreta a engenheira Clara na trama das nove e também assina a narração do documentário Raízes da Serra, já disponível no catálogo sob demanda da Rede Sintonia.",
+      "entities": [
+        "Marina Vasconcelos",
+        "Horizonte de Minas",
+        "Raízes da Serra",
+        "novela",
+        "21h00"
+      ],
+      "relatedContentIds": [
+        "cat-horizonte-minas",
+        "cat-raizes-serra",
+        "cat-estrada-ferro"
+      ]
+    },
+    {
+      "id": "cena-04",
+      "chapter": "Bloco 4 · Esportes",
+      "badge": "ESPORTES",
+      "title": "Atlético-MG vence o Cruzeiro por 2 a 1 no Mineirão",
+      "location": "Belo Horizonte · Mineirão",
+      "startSec": 101.92,
+      "endSec": 127.75,
+      "visualDescription": "Placar de estúdio do Clássico Mineiro no Mineirão: Atlético-MG 2 x 1 Cruzeiro, com nomes dos autores dos gols.",
+      "transcriptSummary": "No esporte, clássico movimentado no Mineirão pelo Campeonato Brasileiro: o Atlético Mineiro venceu o Cruzeiro por dois a um diante de cinquenta e quatro mil torcedores. Lucas Rocha abriu o placar aos dezoito minutos e Mateus Silva ampliou no segundo tempo. Rafael Costa descontou para o Cruzeiro antes da semifinal da Copa do Brasil.",
+      "entities": [
+        "Atlético-MG",
+        "Cruzeiro",
+        "Mineirão",
+        "Lucas Rocha",
+        "Mateus Silva",
+        "Rafael Costa",
+        "Copa do Brasil"
+      ],
+      "relatedContentIds": [
+        "cat-classico-mineiro",
+        "cat-mesa-redonda"
+      ]
+    },
+    {
+      "id": "cena-05",
+      "chapter": "Bloco 5 · Previsão do Tempo & Grade",
+      "badge": "TEMPO & GRADE",
+      "title": "Frente fria no Sudeste e programação noturna da Rede Sintonia",
+      "location": "Juiz de Fora / Zona da Mata",
+      "startSec": 127.75,
+      "endSec": 156.59,
+      "visualDescription": "Mapa térmico da Zona da Mata com Juiz de Fora marcando 17°C a 25°C e grade noturna: 21h00 Horizonte de Minas e 22h15 Cine Nacional.",
+      "transcriptSummary": "Na previsão do tempo, uma frente fria avança pelo Sudeste. Em Juiz de Fora, a sexta-feira terá mínima de dezessete graus, máxima de vinte e cinco e pancadas de chuva à tarde. Agradecemos a sua sintonia! Fique agora com o capítulo inédito de Horizonte de Minas às vinte e uma horas e, às vinte e duas e quinze, o filme Estrada de Ferro no Cine Nacional.",
+      "entities": [
+        "Juiz de Fora",
+        "Sudeste",
+        "17°C",
+        "25°C",
+        "Horizonte de Minas",
+        "Estrada de Ferro",
+        "22h15"
+      ],
+      "relatedContentIds": [
+        "cat-horizonte-minas",
+        "cat-estrada-ferro"
+      ]
+    }
+  ]
+}
