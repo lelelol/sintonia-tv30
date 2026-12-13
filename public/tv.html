@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sintonia — Canal 10.1</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="tv-standalone-shell">
+    <header class="tv-topbar">
+      <div class="tv-brand">
+        <div>
+          <div class="tv-brand-title">Sintonia</div>
+          <div class="tv-brand-sub">Canal 10.1</div>
+        </div>
+      </div>
+
+      <div class="tv-topbar-actions">
+        <button id="btnToggleCc" class="btn btn-sm btn-pill-active" type="button" aria-pressed="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="3" />
+            <path d="M10 10.5a2 2 0 1 0 0 3" />
+            <path d="M16 10.5a2 2 0 1 0 0 3" />
+          </svg>
+          Legendas (CC)
+        </button>
+
+        <button id="btnConnectPhone" class="tv-connect-pill" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="7" y="2" width="10" height="20" rx="2.5" />
+            <line x1="12" y1="18" x2="12.01" y2="18" />
+          </svg>
+          <span id="btnConnectPhoneLabel">Conectar celular</span>
+        </button>
+
+        <a class="btn btn-ghost btn-sm" href="/">Palco</a>
+      </div>
+    </header>
+
+    <div class="tv-frame">
+      <div class="tv-screen">
+        <video id="tvVideo" controls preload="metadata" playsinline>
+          <source src="/media/jornal_sintonia.mp4" type="video/mp4" />
+        </video>
+
+        <div id="tvVodBanner" class="tv-vod-banner hidden">
+          <span id="tvVodBannerText">Sob demanda</span>
+          <button id="btnReturnToLive" class="btn btn-primary btn-sm" type="button">Voltar ao ao vivo</button>
+        </div>
+
+        <div id="tvCaptionBox" class="tv-caption-box hidden"></div>
+
+        <!-- Overlay nativo estilo Smart TV para pareamento -->
+        <div id="tvPairingOverlay" class="tv-overlay hidden">
+          <div class="tv-overlay-card">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2FD4B2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="7" y="2" width="10" height="20" rx="2.5" />
+                <line x1="12" y1="18" x2="12.01" y2="18" />
+              </svg>
+              <h3 style="margin:0; font-size:1.12rem;">Conectar novo smartphone?</h3>
+            </div>
+            <p style="margin:0; color:var(--text-muted); font-size:0.88rem; line-height:1.45;">
+              Confirme se o código abaixo aparece no aparelho <strong id="tvPairingDevice" style="color:var(--text-main);">Smartphone</strong>.
+            </p>
+            <div class="tv-pairing-code-box">
+              <div id="tvPairingCode" class="tv-pairing-code">000000</div>
+            </div>
+            <div style="display:flex; gap:10px; justify-content:flex-end;">
+              <button id="btnRejectPairing" class="btn" type="button">Agora não</button>
+              <button id="btnApprovePairing" class="btn btn-primary" type="button">Permitir</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overlay discreto para Deep Link sem mídia direta -->
+        <div id="tvDeepLinkOverlay" class="tv-overlay hidden">
+          <div class="tv-overlay-card">
+            <div id="tvDeepLinkType" style="font-size:0.78rem; font-weight:600; color:var(--text-muted); margin-bottom:6px;">Sob demanda</div>
+            <h3 id="tvDeepLinkTitle" style="margin:0 0 8px; font-size:1.14rem;"></h3>
+            <p id="tvDeepLinkSynopsis" style="margin:0 0 18px; color:var(--text-muted); font-size:0.88rem; line-height:1.5;"></p>
+            <div style="display:flex; justify-content:flex-end;">
+              <button id="btnCloseDeepLink" class="btn btn-primary" type="button">Voltar ao ao vivo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chapters-bar">
+      <div id="tvChaptersRow" class="chapters-row"></div>
+      <div id="tvSceneBadge" class="scene-pill">Bloco 1</div>
+    </div>
+  </main>
+
+  <!-- Card flutuante QR Code estilo Apple TV / SmartThings -->
+  <div id="tvQrPopover" class="tv-qr-popover hidden">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong style="font-size:0.94rem;">Conectar celular</strong>
+      <button id="btnCloseQrPopover" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar">✕</button>
+    </div>
+    <p style="margin:6px 0 0; font-size:0.78rem; color:var(--text-muted); line-height:1.4;">
+      Aponte a câmera do smartphone na mesma rede Wi-Fi para abrir o controle Sintonia.
+    </p>
+    <div id="tvQrBox" class="tv-qr-wrap"></div>
+    <div id="tvPhoneUrl" style="font-size:0.74rem; color:var(--teal); word-break:break-all; font-weight:500;"></div>
+  </div>
+
+  <!-- Menu discreto do apresentador (••• ou Shift+D) -->
+  <button id="btnPresenterMenu" class="presenter-fab" type="button" title="Opções do apresentador (Shift+D)" aria-label="Opções do apresentador">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <circle cx="5" cy="12" r="2" />
+      <circle cx="12" cy="12" r="2" />
+      <circle cx="19" cy="12" r="2" />
+    </svg>
+  </button>
+
+  <div id="presenterDrawer" class="presenter-drawer hidden">
+    <button id="btnDemoLate" class="presenter-drawer-item" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="5 4 15 12 5 20 5 4" />
+        <line x1="19" y1="5" x2="19" y2="19" />
+      </svg>
+      Avançar para 01:28
+    </button>
+    <button id="btnAdminRevoke" class="presenter-drawer-item danger" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+        <polyline points="16 17 21 12 16 7" />
+        <line x1="21" y1="12" x2="9" y2="12" />
+      </svg>
+      Desconectar celular
+    </button>
+    <button id="btnOpenAiModal" class="presenter-drawer-item" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+      </svg>
+      Configurações de motor
+    </button>
+  </div>
+
+  <!-- Modal Configurações de Motor -->
+  <div id="aiModalBackdrop" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="margin:0; font-size:1.08rem;">Configurações de motor</h3>
+        <button id="btnCloseAiModal" class="btn btn-ghost btn-sm" type="button">Fechar</button>
+      </div>
+
+      <div class="form-group">
+        <label for="aiProviderSelect">Provedor</label>
+        <select id="aiProviderSelect" class="form-control">
+          <option value="gemini">Google Gemini API</option>
+          <option value="openai_compatible">OpenAI-Compatible</option>
+          <option value="ollama">Ollama Local</option>
+        </select>
+      </div>
+
+      <div id="fieldsGemini">
+        <div class="form-group">
+          <label for="geminiApiKey">Gemini API Key</label>
+          <input id="geminiApiKey" type="password" class="form-control" placeholder="AIza..." />
+        </div>
+        <div class="form-group">
+          <label for="geminiModel">Modelo Gemini</label>
+          <input id="geminiModel" type="text" class="form-control" value="gemini-2.5-flash" />
+        </div>
+      </div>
+
+      <div id="fieldsOpenAI" style="display:none;">
+        <div class="form-group">
+          <label for="aiBaseUrl">Base URL</label>
+          <input id="aiBaseUrl" type="text" class="form-control" placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label for="aiApiKey">API Key</label>
+          <input id="aiApiKey" type="password" class="form-control" placeholder="sk-..." />
+        </div>
+        <div class="form-group">
+          <label for="aiModel">Modelo</label>
+          <input id="aiModel" type="text" class="form-control" value="llama-3.1-8b-instant" />
+        </div>
+      </div>
+
+      <div id="fieldsOllama" style="display:none;">
+        <div class="form-group">
+          <label for="ollamaBaseUrl">Ollama URL</label>
+          <input id="ollamaBaseUrl" type="text" class="form-control" value="http://localhost:11434" />
+        </div>
+        <div class="form-group">
+          <label for="ollamaModel">Modelo Ollama</label>
+          <input id="ollamaModel" type="text" class="form-control" value="gemma4:26b" />
+        </div>
+      </div>
+
+      <div id="aiModalMsg" style="font-size:0.82rem; color:var(--teal); margin-bottom:12px;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button id="btnSaveAiConfig" class="btn btn-primary" type="button">Salvar configuração</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app-stage.js"></script>
+</body>
+</html>
