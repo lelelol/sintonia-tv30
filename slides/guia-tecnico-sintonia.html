@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sintonia — Guia Técnico Completo (Por Baixo dos Panos)</title>
+  <style>
+    :root {
+      --navy: #0e1626;
+      --navy-soft: #1e2d48;
+      --teal: #147a67;
+      --teal-bright: #3ce0be;
+      --teal-bg: #eefaf6;
+      --orange: #c9580c;
+      --orange-bright: #fa8231;
+      --orange-bg: #fff6ef;
+      --paper: #ffffff;
+      --ink: #1a2232;
+      --muted: #4b5563;
+      --border: #d8dee8;
+      --code-bg: #f3f6fa;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e9edf3;
+      color: var(--ink);
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.52;
+    }
+    .doc-shell {
+      max-width: 210mm;
+      margin: 16px auto;
+      background: var(--paper);
+      box-shadow: 0 12px 40px rgba(14, 22, 38, 0.14);
+      padding: 18mm 17mm;
+    }
+    .cover {
+      border: 2px solid var(--navy);
+      border-radius: 12px;
+      padding: 26px 28px;
+      background: linear-gradient(135deg, #0e1626 0%, #16243d 100%);
+      color: #f4f7fb;
+      margin-bottom: 22px;
+      break-inside: avoid;
+    }
+    .cover-eyebrow {
+      font-size: 8.5pt;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal-bright);
+      margin-bottom: 8px;
+    }
+    .cover h1 {
+      font-size: 24pt;
+      line-height: 1.12;
+      margin: 0 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .cover p {
+      margin: 0 0 14px;
+      color: #cbd5e1;
+      font-size: 10.5pt;
+    }
+    .cover-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid #2a3c5e;
+      font-size: 9pt;
+      color: #dbe4f0;
+    }
+    .toc {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      background: #f9fafc;
+      margin-bottom: 22px;
+      break-inside: avoid;
+    }
+    .toc h2 {
+      font-size: 11.5pt;
+      margin: 0 0 8px;
+      color: var(--navy);
+      border: none;
+      padding: 0;
+    }
+    .toc ol {
+      margin: 0;
+      padding-left: 18px;
+      columns: 2;
+      column-gap: 20px;
+      font-size: 9.2pt;
+    }
+    .toc li { margin-bottom: 4px; }
+    .toc a { color: var(--navy); text-decoration: none; font-weight: 600; }
+    .toc a:hover { color: var(--teal); }
+
+    section { margin-bottom: 24px; }
+    h2 {
+      font-size: 14pt;
+      color: var(--navy);
+      margin: 0 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid var(--navy);
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 11pt;
+      color: var(--navy-soft);
+      margin: 12px 0 6px;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 8px; }
+    ul, ol { margin: 0 0 10px; padding-left: 18px; }
+    li { margin-bottom: 4px; }
+
+    code {
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: 9pt;
+      background: var(--code-bg);
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+    pre {
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: 8.3pt;
+      line-height: 1.42;
+      background: #0e1626;
+      color: #e2e8f0;
+      padding: 11px 13px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 8px 0 10px;
+      break-inside: avoid;
+    }
+
+    .simple-box {
+      border-left: 4px solid var(--teal);
+      background: var(--teal-bg);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin: 10px 0 14px;
+      break-inside: avoid;
+    }
+    .simple-box-title {
+      font-size: 9pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+    .simple-box p { margin: 0; font-size: 9.6pt; color: #12312a; }
+
+    .warn-box {
+      border-left: 4px solid var(--orange-bright);
+      background: var(--orange-bg);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin: 10px 0 12px;
+      break-inside: avoid;
+    }
+    .warn-box-title {
+      font-size: 9pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+
+    .diagram-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: #fcfdff;
+      margin: 10px 0 12px;
+      text-align: center;
+      break-inside: avoid;
+    }
+    .diagram-caption {
+      font-size: 8.5pt;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9pt;
+      margin: 8px 0 12px;
+      break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #edf1f7;
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .qa-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+      background: #fbfcfe;
+      break-inside: avoid;
+    }
+    .qa-q { font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+    .qa-a { margin: 0; color: #243044; font-size: 9.5pt; }
+
+    .page-break { page-break-before: always; }
+
+    @media print {
+      @page { size: A4; margin: 16mm 15mm; }
+      html, body { background: #fff; }
+      .doc-shell {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="doc-shell">
+    <!-- CAPA -->
+    <header class="cover">
+      <div class="cover-eyebrow">DCC101 · Seminário 3 · Documentação Técnica de Referência</div>
+      <h1>Sintonia — Guia Técnico Completo ("Por Baixo dos Panos")</h1>
+      <p>
+        Detalhamento completo da arquitetura em 3 camadas, conformidade com a norma <strong>ABNT NBR 25608:2025</strong> (TV 3.0 / DTV+), legendas <strong>W3C TTML IMSC1</strong>, Privacy Manager com <strong>PRRD + HMAC-SHA256</strong>, motor <strong>RAG híbrido</strong> e inferência <strong>Edge via WebGPU/WebLLM</strong>.
+      </p>
+      <div class="cover-meta">
+        <div><strong>Autores:</strong> Leandro Fortunato Moreira &amp; Gabriella Margarida Ribeiro Soares</div>
+        <div><strong>Base Normativa:</strong> ABNT NBR 25608:2025 · ABNT NBR 25605 (IMSC1) · LGPD</div>
+        <div><strong>Escopo da PoC:</strong> "O que eu perdi?" (TTML + VOD + TTS) &amp; "Pergunte à TV" (RAG + Edge)</div>
+        <div><strong>Hardware de Demo:</strong> PC Pseudo TV (<code>/tv</code>) + Galaxy S24 no Wi-Fi (<code>/phone</code>)</div>
+      </div>
+    </header>
+
+    <!-- SUMÁRIO -->
+    <nav class="toc">
+      <h2>Sumário</h2>
+      <ol>
+        <li><a href="#sec1">Visão Geral &amp; Arquitetura em 3 Camadas</a></li>
+        <li><a href="#sec2">Descoberta SSDP UDP Multicast (239.255.255.250:1900)</a></li>
+        <li><a href="#sec3">Pareamento Seguro, Duas Chaves &amp; JWT HS256</a></li>
+        <li><a href="#sec4">POST /dtv/remote-device &amp; Máquina de Estados RDWF (8 estados)</a></li>
+        <li><a href="#sec5">W3C TTML/IMSC1, Persistent Media Player (id=1) &amp; Deep Linking</a></li>
+        <li><a href="#sec6">Privacy Manager, XML PRRD &amp; Recibos HMAC-SHA256</a></li>
+        <li><a href="#sec7">Motor de IA: RAG Híbrido + Edge Computing no Galaxy S24</a></li>
+        <li><a href="#sec8">Guia de Arguição da Banca (8 Perguntas Difíceis)</a></li>
+      </ol>
+    </nav>
+
+    <!-- SEÇÃO 1 -->
+    <section id="sec1">
+      <h2>1. Visão Geral &amp; Arquitetura em 3 Camadas</h2>
+      <p>
+        O <strong>Sintonia</strong> foi projetado para resolver um gargalo real de escala da TV aberta brasileira: em uma transmissão nacional, milhões de televisores exibem o mesmo programa simultaneamente. Se cada celular ou receptor tivesse que baixar e vetorizar o catálogo inteiro da emissora, haveria desperdício massivo de banda, bateria e processamento.
+      </p>
+      <p>
+        Por isso, a arquitetura divide responsabilidades em <strong>3 camadas bem definidas</strong>:
+      </p>
+      <ul>
+        <li><strong>Camada 1 — Emissora (Rede Sintonia):</strong> executa a <strong>indexação única em cache</strong> das 5 fontes oficiais (legendas TTML, descrições de cenas, grade EPG, catálogo VOD e notícias) uma única vez para o país inteiro. Oferece busca leve via <strong>RAG híbrido</strong> (<code>BM25 + nomic-embed-text</code>), entrega os <strong>8 VODs MP4 reais</strong> e assina o <code>bind_token</code> (JWT HS256).</li>
+        <li><strong>Camada 2 — Receptor TV 3.0 (<code>/tv</code>):</strong> atua como o televisor DTV+ na rede doméstica. Anuncia serviços via <strong>SSDP UDP Multicast</strong> (<code>GingaCCWebServices:1</code>), exibe o <strong>QR Code</strong> e a confirmação nativa de pareamento, gerencia o <strong>Persistent Media Player <code>id = 1</code></strong> (na TV, nunca no celular) e processa legendas <strong>W3C TTML IMSC1</strong>.</li>
+        <li><strong>Camada 3 — Edge no Galaxy S24 (<code>/phone</code>):</strong> interface mobile de produção limpa (estilo One UI / iOS, sem painéis de debug) que recebe apenas o contexto enxuto (trecho TTML até o instante atual ou top-4 documentos do RAG) e executa inferência local no navegador via <strong>WebGPU / WebLLM</strong> (<code>Qwen2.5 1.5B</code>) — com fallback automático para <strong>Ollama local</strong> (<code>qwen3.5:4b</code>) quando necessário — além de síntese de voz <strong>TTS pt-BR</strong> e controle de privacidade.</li>
+      </ul>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 760 210" width="100%" height="auto" role="img" aria-label="Arquitetura em 3 Camadas do Sintonia">
+          <rect x="12" y="18" width="220" height="174" rx="10" fill="#eefaf6" stroke="#147a67" stroke-width="2" />
+          <text x="122" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#0e1626">1. EMISSORA (Nuvem/Broadcast)</text>
+          <text x="26" y="66" font-size="10.5" fill="#1a2232">• Indexação única em cache (5 fontes)</text>
+          <text x="26" y="85" font-size="10.5" fill="#1a2232">• Busca RAG (BM25 + Embeddings)</text>
+          <text x="26" y="104" font-size="10.5" fill="#1a2232">• 8 VODs MP4 reais + EPG + News</text>
+          <text x="26" y="123" font-size="10.5" fill="#1a2232">• Assina bind_token (JWT HS256)</text>
+          <text x="26" y="142" font-size="10.5" fill="#1a2232">• Manifesto XML PRRD oficial</text>
+          <rect x="26" y="156" width="192" height="24" rx="6" fill="#147a67" />
+          <text x="122" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Indexa 1x para todo o país</text>
+
+          <rect x="270" y="18" width="220" height="174" rx="10" fill="#f3f6fb" stroke="#0e1626" stroke-width="2" />
+          <text x="380" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#0e1626">2. RECEPTOR TV 3.0 (/tv)</text>
+          <text x="284" y="66" font-size="10.5" fill="#1a2232">• SSDP UDP 239.255.255.250:1900</text>
+          <text x="284" y="85" font-size="10.5" fill="#1a2232">• URN GingaCCWebServices:1</text>
+          <text x="284" y="104" font-size="10.5" fill="#1a2232">• Persistent Media Player id=1</text>
+          <text x="284" y="123" font-size="10.5" fill="#1a2232">• Parser W3C TTML IMSC1</text>
+          <text x="284" y="142" font-size="10.5" fill="#1a2232">• Assina access_token + Recibos HMAC</text>
+          <rect x="284" y="156" width="192" height="24" rx="6" fill="#0e1626" />
+          <text x="380" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#3ce0be">Controle: PUT /dtv/mediaplayers/1</text>
+
+          <rect x="528" y="18" width="220" height="174" rx="10" fill="#fff6ef" stroke="#c9580c" stroke-width="2" />
+          <text x="638" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#0e1626">3. EDGE · GALAXY S24 (/phone)</text>
+          <text x="542" y="66" font-size="10.5" fill="#1a2232">• UI limpa de produção (One UI/iOS)</text>
+          <text x="542" y="85" font-size="10.5" fill="#1a2232">• WebGPU/WebLLM (Qwen2.5 1.5B)</text>
+          <text x="542" y="104" font-size="10.5" fill="#1a2232">• Fallback: Ollama qwen3.5:4b</text>
+          <text x="542" y="123" font-size="10.5" fill="#1a2232">• TTS pt-BR (Web Speech API)</text>
+          <text x="542" y="142" font-size="10.5" fill="#1a2232">• Privacy Manager + QR Code</text>
+          <rect x="542" y="156" width="192" height="24" rx="6" fill="#c9580c" />
+          <text x="638" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">IA local com privacidade total</text>
+
+          <line x1="232" y1="100" x2="270" y2="100" stroke="#0e1626" stroke-width="2" marker-end="url(#arrow)" />
+          <line x1="490" y1="100" x2="528" y2="100" stroke="#0e1626" stroke-width="2" marker-end="url(#arrow)" />
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#0e1626" />
+            </marker>
+          </defs>
+        </svg>
+        <div class="diagram-caption">Figura 1 — Separação de responsabilidades entre Emissora, Receptor TV 3.0 e Edge no smartphone.</div>
+      </div>
+
+      <div class="simple-box">
+        <div class="simple-box-title">Explicando simples</div>
+        <p>
+          Pense na Emissora como a biblioteca que organiza os livros uma única vez; a TV como a tela grande da sala que sabe exatamente em que minuto o programa está; e o celular (Galaxy S24) como um assistente pessoal que lê apenas a página certa e explica tudo para você sem enviar seus dados para fora de casa.
+        </p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2 -->
+    <section id="sec2">
+      <h2>2. Descoberta SSDP UDP Multicast (239.255.255.250:1900)</h2>
+      <p>
+        Na <strong>ABNT NBR 25608</strong>, um aplicativo de segunda tela não pode depender de IPs fixos digitados pelo usuário. O receptor TV 3.0 anuncia sua presença na rede local (LAN/Wi-Fi) via <strong>SSDP (Simple Service Discovery Protocol)</strong> sobre <strong>UDP Multicast</strong> no endereço <code>239.255.255.250</code>, porta <code>1900</code>.
+      </p>
+      <ul>
+        <li><strong>Sonda ativa (<code>M-SEARCH</code>):</strong> o app envia um datagrama UDP multicast com cabeçalho <code>MAN: "ssdp:discover"</code> e <code>ST</code> (<em>Search Target</em>) apontando para a URN SBTVD <code>urn:schemas-sbtvd-org:service:GingaCCWebServices:1</code>.</li>
+        <li><strong>Resposta unicast (<code>200 OK</code>):</strong> o receptor escuta o grupo multicast e responde diretamente ao remetente informando o cabeçalho <code>LOCATION</code> com a URL do XML descritor (ex.: <code>http://&lt;LAN-IP&gt;:3000/tv/device-description.xml</code>).</li>
+        <li><strong>XML Descritor e SCPD:</strong> o XML segue o padrão UPnP/DLNA com <code>&lt;deviceType&gt;</code>, <code>&lt;UDN&gt;</code> e <code>&lt;serviceList&gt;</code> contendo <code>&lt;SCPDURL&gt;</code> (descrição de serviço/ações), <code>&lt;controlURL&gt;</code> (<code>/dtv/remote-device</code>) e <code>&lt;eventSubURL&gt;</code> (eventos/PRRD).</li>
+      </ul>
+<pre>M-SEARCH * HTTP/1.1
+HOST: 239.255.255.250:1900
+MAN: "ssdp:discover"
+MX: 2
+ST: urn:schemas-sbtvd-org:service:GingaCCWebServices:1</pre>
+      <div class="simple-box">
+        <div class="simple-box-title">Explicando simples</div>
+        <p>
+          O SSDP funciona como o celular perguntando em voz alta no Wi-Fi da sala: <em>"Tem alguma TV 3.0 compatível por aqui?"</em>. A TV responde com o seu cartão de visitas em XML dizendo seu nome, endereço e quais comandos aceita.
+        </p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3 -->
+    <section id="sec3">
+      <h2>3. Pareamento Seguro, Duas Chaves &amp; JWT HS256</h2>
+      <p>
+        Um erro clássico em protótipos de segunda tela é transmitir tokens de acesso em broadcasts WebSocket abertos na LAN — o que permitiria que outro aparelho conectado ao mesmo WebSocket capturasse a credencial. No Sintonia, o pareamento segue um modelo em <strong>três passos sem vazamento no WebSocket</strong> e com <strong>duas chaves criptográficas independentes</strong>:
+      </p>
+      <ol>
+        <li><strong><code>request</code>:</strong> o celular solicita pareamento à TV informando seu nome e classe de dispositivo. A TV gera um código de confirmação na tela e muda para <code>PAIRING_PENDING</code>.</li>
+        <li><strong><code>approve</code> na TV:</strong> o usuário confirma fisicamente na tela da TV (<code>/tv</code>). O WebSocket notifica apenas que o pareamento foi aprovado (<strong>sem enviar os JWTs pelo WS</strong>).</li>
+        <li><strong><code>claim</code> autenticado:</strong> apenas o celular que iniciou a sessão reivindica os tokens via HTTP direto, recebendo dois JWTs assinados com <strong>HMAC-SHA256 (HS256)</strong> por segredos distintos:
+          <ul>
+            <li><strong><code>access_token</code> (assinado pelo Receptor):</strong> autoriza o controle local do receptor e leitura de legendas TTML (enviado em <code>Authorization: Bearer &lt;token&gt;</code>).</li>
+            <li><strong><code>bind_token</code> (assinado pela Emissora):</strong> vincula a sessão ao canal/emissora autorizada (<code>urn:broadcaster:rede-sintonia</code>) para consultas RAG e catálogo VOD.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="diagram-box">
+        <svg viewBox="0 0 760 135" width="100%" height="auto" role="img" aria-label="Fluxo seguro request approve claim">
+          <rect x="20" y="20" width="145" height="44" rx="8" fill="#fff6ef" stroke="#c9580c" stroke-width="1.8" />
+          <text x="92" y="46" text-anchor="middle" font-size="11" font-weight="800" fill="#0e1626">1. request (Phone)</text>
+
+          <rect x="215" y="20" width="155" height="44" rx="8" fill="#f3f6fb" stroke="#0e1626" stroke-width="1.8" />
+          <text x="292" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#0e1626">2. approve (na TV)</text>
+          <text x="292" y="55" text-anchor="middle" font-size="9" fill="#4b5563">WS sem token!</text>
+
+          <rect x="420" y="20" width="155" height="44" rx="8" fill="#eefaf6" stroke="#147a67" stroke-width="1.8" />
+          <text x="497" y="40" text-anchor="middle" font-size="11" font-weight="800" fill="#0e1626">3. claim (HTTP)</text>
+          <text x="497" y="55" text-anchor="middle" font-size="9" fill="#147a67">Recebe access + bind JWT</text>
+
+          <rect x="615" y="20" width="125" height="44" rx="8" fill="#0e1626" />
+          <text x="677" y="40" text-anchor="middle" font-size="10.5" font-weight="800" fill="#3ce0be">4. Bearer Auth</text>
+          <text x="677" y="55" text-anchor="middle" font-size="9" fill="#cbd5e1">POST /dtv/remote-device</text>
+
+          <line x1="165" y1="42" x2="215" y2="42" stroke="#0e1626" stroke-width="1.8" marker-end="url(#arrow2)" />
+          <line x1="370" y1="42" x2="420" y2="42" stroke="#0e1626" stroke-width="1.8" marker-end="url(#arrow2)" />
+          <line x1="575" y1="42" x2="615" y2="42" stroke="#0e1626" stroke-width="1.8" marker-end="url(#arrow2)" />
+
+          <rect x="20" y="84" width="720" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+          <text x="380" y="105" text-anchor="middle" font-size="10" fill="#1e293b">
+            Segurança: access_token (Receptor) e bind_token (Emissora) usam segredos independentes e nunca trafegam em broadcasts WebSocket.
+          </text>
+          <defs>
+            <marker id="arrow2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+              <path d="M0,0 L8,4 L0,8 Z" fill="#0e1626" />
+            </marker>
+          </defs>
+        </svg>
+        <div class="diagram-caption">Figura 2 — Fluxo de pareamento com isolamento de tokens (request → approve → claim).</div>
+      </div>
+
+      <div class="simple-box">
+        <div class="simple-box-title">Explicando simples</div>
+        <p>
+          São duas chaves diferentes para duas portas diferentes: a <code>access_token</code> é a chave da TV da sua sala; a <code>bind_token</code> é a credencial da emissora. E a TV nunca grita essas chaves no alto-falante (WebSocket) — ela entrega diretamente para quem pediu.
+        </p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4 -->
+    <section id="sec4" class="page-break">
+      <h2>4. POST /dtv/remote-device &amp; Máquina de Estados RDWF (8 Estados)</h2>
+      <p>
+        Após obter os tokens, o aplicativo registra suas capacidades no receptor conforme a interface de dispositivos remotos da <strong>ABNT NBR 25608:2025</strong> via <code>POST /dtv/remote-device</code> (autenticado com <code>Authorization: Bearer</code>):
+      </p>
+      <ul>
+        <li><strong>Payload de registro:</strong> declara <code>deviceClass</code> (<code>companion-screen-ai</code>), <code>supportedFormats</code> (ex.: <code>application/ttml+xml</code>, <code>video/mp4</code>, <code>audio/mpeg</code>) e <code>recognizableEvents</code> (eventos de sincronia, <code>seekTo</code>, <code>openDeepLink</code>).</li>
+        <li><strong>Resposta normativa:</strong> o receptor responde <strong><code>201 Created</code></strong> contendo o <code>handle</code> exclusivo do dispositivo e a URL do <strong>WebSocket dedicado</strong> para troca de eventos em tempo real.</li>
+      </ul>
+
+      <h3>Ciclo de Vida RDWF Completo (8 Estados)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Estado RDWF</th>
+            <th>Significado e Transição</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>IDLE</code></td><td>Estado inicial do receptor antes de qualquer descoberta na rede.</td></tr>
+          <tr><td><code>DISCOVERED</code></td><td>Celular localizou o receptor via SSDP UDP Multicast (<code>239.255.255.250:1900</code>).</td></tr>
+          <tr><td><code>PAIRING_PENDING</code></td><td>Solicitação enviada; TV exibe diálogo nativo aguardando aprovação do usuário.</td></tr>
+          <tr><td><code>PAIRED</code></td><td>Usuário aprovou na TV e o celular reivindicou (<code>claim</code>) os JWTs HS256.</td></tr>
+          <tr><td><code>REGISTERED</code></td><td><code>POST /dtv/remote-device</code> retornou <code>201 Created</code> com <code>handle</code> e WS dedicado.</td></tr>
+          <tr><td><code>ACTIVE</code></td><td>WebSocket dedicado conectado e sessão operacional para IA, player e privacidade.</td></tr>
+          <tr><td><code>DISCONNECTED</code></td><td>Queda temporária de rede/WS do celular; sessão preservada para reconexão.</td></tr>
+          <tr><td><code>REVOKED</code></td><td>Usuário revogou o pareamento; JWTs invalidados e recibo HMAC-SHA256 emitido.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="simple-box">
+        <div class="simple-box-title">Explicando simples</div>
+        <p>
+          O RDWF funciona como um crachá digital com 8 etapas: primeiro o celular acha a TV, pede permissão, ganha o crachá, faz o check-in na recepção (<code>201 Created</code> + <code>handle</code>) e abre uma linha direta exclusiva (WebSocket dedicado). Se o usuário quiser, pode cancelar o crachá na hora (<code>REVOKED</code>).
+        </p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5 -->
+    <section id="sec5">
+      <h2>5. W3C TTML/IMSC1 (NBR 25605), Persistent Media Player (id=1) &amp; Deep Linking</h2>
+      <p>
+        Três pilares garantem que a experiência de segunda tela seja fiel à especificação brasileira de TV 3.0:
+      </p>
+      <ul>
+        <li><strong>W3C TTML / IMSC1 (ABNT NBR 25605):</strong> as legendas do programa ao vivo (<code>jornal_sintonia.ttml</code>) são parseadas em runtime pelo servidor/receptor. No caso de uso <em>"O que eu perdi?"</em>, apenas os cues com timestamp <code>&lt;= currentTimeSec</code> são enviados à IA — garantindo zero spoiler dos blocos futuros.</li>
+        <li><strong>Persistent Media Player (<code>id = 1</code>):</strong> na TV 3.0, o player persistente reside no <strong>receptor (<code>/tv</code>)</strong>, controlado pelo celular via <code>PUT /dtv/mediaplayers/1</code> com parâmetros de ação e <code>bounds</code> (posicionamento/viewport). Quando o usuário aciona um VOD, o player <code>id = 1</code> salva o segundo exato do Ao Vivo (<code>liveSavedTimeSec</code>), reproduz o MP4 sob demanda e permite retornar ao Ao Vivo no ponto exato.</li>
+        <li><strong>Deep Linking (<code>sintonia://live|vod/...</code>):</strong> cada recomendação de engajamento ou fonte do RAG carrega um URI estruturado (ex.: <code>sintonia://vod/cat-horizonte-minas</code> ou <code>sintonia://live/jornal-sintonia?t=88</code>) que aciona um dos <strong>8 vídeos VOD MP4 reais</strong> ou executa <code>seekTo</code> na TV.</li>
+      </ul>
+      <div class="simple-box">
+        <div class="simple-box-title">Explicando simples</div>
+        <p>
+          O player principal fica sempre na TV (<code>id = 1</code>), nunca dentro do celular. O celular apenas manda o comando ("pule para o minuto 1:28" ou "abra este documentário") via Deep Link, e a TV pausa o Ao Vivo, toca o vídeo e depois volta exatamente de onde parou.
+        </p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 6 -->
+    <section id="sec6">
+      <h2>6. Privacy Manager, XML PRRD &amp; Recibos Assinados (HMAC-SHA256)</h2>
+      <p>
+        A privacidade no Sintonia não é apenas visual: ela é aplicada pelo servidor (<em>Privacy by Design</em>) e auditável por assinatura criptográfica, em alinhamento com a <strong>LGPD</strong> e a <strong>ABNT NBR 25608:2025</strong>.
+      </p>
+      <ul>
+        <li><strong>Escopo Nativo NBR 25608:2025 vs. Extensões Sintonia no PRRD:</strong> o manifesto XML PRRD (<code>prrd.xml</code>) separa claramente a finalidade nativa prevista na norma — <strong><code>audience_measurement</code></strong> (medição de audiência) — das <strong>extensões Sintonia</strong> específicas da PoC: <code>captions_catchup_llm</code> (leitura de TTML), <code>engagement_recommendations</code> (sugestões VOD) e <code>broadcaster_rag_qa</code> (consultas RAG).</li>
+        <li><strong>Restrição de Hardware:</strong> a política <code>&lt;microphoneCapture policy="prohibited"&gt;</code> garante que o microfone da sala nunca seja ativado pelo receptor ou pelo app.</li>
+        <li><strong>Bloqueio Real (<code>HTTP 403</code>) &amp; Recibos <code>HMAC-SHA256</code>:</strong> desligar qualquer toggle no Privacy Manager bloqueia imediatamente os endpoints no backend (<code>403 PRIVACY_CONSENT_REQUIRED</code>) e gera um recibo JSON assinado com <code>HMAC-SHA256</code> registrando timestamp, finalidades aceitas/recusadas e política de microfone.</li>
+      </ul>
+      <div class="simple-box">
+        <div class="simple-box-title">Explicando simples</div>
+        <p>
+          O arquivo PRRD é o "contrato de privacidade" da emissora em XML. Se você desligar a permissão de ler legendas no celular, o servidor tranca a porta na hora (erro 403) e ainda imprime um comprovante digital assinado (HMAC-SHA256) provando a sua escolha.
+        </p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 7 -->
+    <section id="sec7" class="page-break">
+      <h2>7. Motor de IA: RAG Híbrido + Edge Computing no Galaxy S24</h2>
+      <p>
+        O motor de IA combina recuperação de alta precisão na Emissora com síntese local no smartphone:
+      </p>
+      <ul>
+        <li><strong>RAG Híbrido (<code>BM25 + Embeddings</code>):</strong> a Emissora indexa 1 vez em cache as 5 fontes (TTML, cenas, EPG, catálogo VOD e notícias). Na consulta, o motor combina pontuação lexical <strong>BM25</strong> (ótima para nomes próprios como <em>"Marina Vasconcelos"</em> ou <em>"PL 418/2026"</em>) com similaridade vetorial por cosseno via <code>nomic-embed-text</code>.</li>
+        <li><strong>Guardrail Anti-Alucinação:</strong> se a pergunta não atingir o limiar mínimo de relevância lexical/semântica (ex.: <em>"Como fazer bolo de cenoura?"</em>), o sistema bloqueia a chamada ao LLM antes da geração e responde que o assunto está fora da base oficial da emissora.</li>
+        <li><strong>Edge Computing no Galaxy S24 via WebGPU/WebLLM:</strong> no navegador Chrome do S24 (<code>/phone</code>), o módulo <code>webgpu-engine.js</code> carrega sob demanda o modelo quantizado <strong><code>Qwen2.5-1.5B-Instruct-q4f16_1-MLC</code></strong> (usando aceleração <code>shader-f16</code> da GPU Adreno do S24). O texto das legendas ou dos trechos RAG é processado <strong>100% no celular</strong>, sem enviar perguntas do usuário para nuvens externas. Quando o dispositivo não suporta WebGPU, há fallback automático para o <strong>Ollama local</strong> (<code>qwen3.5:4b</code>).</li>
+      </ul>
+      <div class="simple-box">
+        <div class="simple-box-title">Explicando simples</div>
+        <p>
+          Primeiro, a busca híbrida acha exatamente os 4 parágrafos certos da emissora (como um buscador inteligente). Depois, a própria placa gráfica do Galaxy S24 lê esses parágrafos e escreve a resposta localmente no celular — rápido, privado e sem inventar nada fora do texto.
+        </p>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 8 -->
+    <section id="sec8">
+      <h2>8. Guia de Arguição da Banca (8 Perguntas Difíceis &amp; Respostas)</h2>
+      <p>Respostas diretas para possíveis questionamentos técnicos do Prof. Marcelo Moreno e da banca:</p>
+
+      <div class="qa-card">
+        <div class="qa-q">1. Por que vocês não usaram apenas um WebSocket aberto para entregar os tokens após a aprovação na TV?</div>
+        <p class="qa-a">Porque qualquer cliente na mesma rede local conectado ao WebSocket receberia os JWTs em broadcast. Separamos o fluxo em <code>request → approve na TV → claim</code>: o WebSocket apenas sinaliza o evento de aprovação, e os tokens (<code>access_token</code> + <code>bind_token</code>) só são entregues na chamada HTTP direta de <code>claim</code> e depois trafegam em <code>Authorization: Bearer</code>.</p>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-q">2. Onde exatamente fica o Persistent Media Player na arquitetura de vocês?</div>
+        <p class="qa-a">Fica exclusivamente no <strong>Receptor TV 3.0 (<code>/tv</code>)</strong>, identificado como <code>id = 1</code> e controlado via <code>PUT /dtv/mediaplayers/1</code> com suporte a <code>bounds</code>, <code>seekTo</code> e Deep Links <code>sintonia://</code>. O celular atua apenas como dispositivo remoto/segunda tela, nunca substituindo o player principal da TV.</p>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-q">3. A ABNT NBR 25608:2025 prevê finalidades de RAG e IA no PRRD?</div>
+        <p class="qa-a">Não nativamente. A norma define a finalidade nativa de medição de audiência (<code>audience_measurement</code>). No nosso <code>prrd.xml</code>, deixamos essa distinção explícita: mantemos o escopo nativo da norma separado das <strong>extensões Sintonia</strong> (<code>captions_catchup_llm</code>, <code>engagement_recommendations</code>, <code>broadcaster_rag_qa</code>), garantindo transparência normativa e conformidade LGPD.</p>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-q">4. Como vocês garantem que o "O que eu perdi?" não dê spoiler do resto do jornal?</div>
+        <p class="qa-a">O parser de W3C TTML IMSC1 (<code>ttml-parser.js</code>) filtra os nós <code>&lt;p&gt;</code> recortando estritamente os cues com <code>begin &lt;= currentTimeSec</code> informado pelo player da TV. O LLM nunca recebe falas posteriores ao segundo atual.</p>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-q">5. Por que a Emissora indexa o RAG em cache em vez de o celular indexar tudo via WebGPU?</div>
+        <p class="qa-a">Por eficiência em escala de broadcast: o conteúdo da programação é o mesmo para milhões de telespectadores. Indexar uma única vez na Emissora evita que cada smartphone gaste bateria e tempo calculando embeddings do catálogo inteiro, deixando para o Edge (Galaxy S24) apenas a síntese personalizada sobre os top-4 trechos recuperados.</p>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-q">6. O que acontece se o celular não suportar WebGPU ou estiver em HTTP simples na LAN?</div>
+        <p class="qa-a">O <code>webgpu-engine.js</code> verifica <code>window.isSecureContext</code>, <code>navigator.gpu</code> e <code>shader-f16</code>. Para demo no Galaxy S24 em LAN, liberamos a origem no Chrome via flag ou HTTPS; se WebGPU não estiver disponível, o app faz fallback transparente para o endpoint local com Ollama (<code>qwen3.5:4b</code>).</p>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-q">7. O que impede o modelo de alucinar uma resposta no "Pergunte à TV"?</div>
+        <p class="qa-a">Dois níveis de proteção: (1) um guardrail determinístico no <code>rag-engine.js</code> que verifica score mínimo BM25 + cosseno antes de chamar o LLM (bloqueando perguntas fora do domínio como receitas culinárias) e (2) prompt restritivo exigindo citação exclusiva das fontes recuperadas.</p>
+      </div>
+
+      <div class="qa-card">
+        <div class="qa-q">8. Quais partes da PoC são simuladas e por quê?</div>
+        <p class="qa-a">Apenas o que depende de hardware físico ou infraestrutura de transmissão aberta: o sintonizador RF DTV+, o middleware Ginga embarcado em TV comercial e o sinal broadcast aberto, que são emulados pela nossa Pseudo TV (<code>/tv</code>). Todo o restante (SSDP UDP, JWTs, RDWF 8 estados, Player <code>id=1</code>, TTML IMSC1, 8 VODs MP4, PRRD + HMAC-SHA256, RAG híbrido e WebGPU/Ollama) roda de verdade.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

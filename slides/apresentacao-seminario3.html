@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sintonia — Seminário 3 (Prova de Conceito · TV 3.0 + IA)</title>
+  <style>
+    :root {
+      --navy: #0e1626;
+      --navy-card: #182338;
+      --navy-border: #263552;
+      --off-white: #f5f2eb;
+      --light-card: #fcfbf9;
+      --light-border: #e1ddd3;
+      --teal: #3ce0be;
+      --teal-dark: #147a67;
+      --orange: #fa8231;
+      --muted-dark: #9eb0cb;
+      --muted-light: #4b5563;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #070b14;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      color: #f3f5f8;
+      height: 100%;
+    }
+    code {
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: 0.86em;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+    .dark code { background: rgba(60, 224, 190, 0.12); color: #8ff5df; }
+    .light code { background: rgba(14, 22, 38, 0.08); color: #0e1626; }
+
+    .deck {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .slide {
+      display: none;
+      width: min(96vw, calc(96vh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      padding: 42px 54px 36px;
+      position: relative;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+    .slide.active { display: flex; }
+    .slide.dark { background: var(--navy); color: #f3f5f8; }
+    .slide.light { background: var(--off-white); color: var(--navy); }
+    .slide.orange-end { background: var(--orange); color: var(--navy); }
+
+    .eyebrow {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .dark .eyebrow { color: var(--teal); }
+    .light .eyebrow { color: var(--teal-dark); }
+    .orange-end .eyebrow { color: var(--navy); opacity: 0.85; }
+
+    h1 { font-size: 3.1rem; line-height: 1.08; margin: 0 0 14px; letter-spacing: -0.03em; }
+    h2 { font-size: 2.05rem; line-height: 1.14; margin: 0 0 14px; letter-spacing: -0.02em; }
+    p.lead { font-size: 1.08rem; line-height: 1.42; margin: 0; max-width: 820px; }
+    .dark p.lead { color: var(--muted-dark); }
+    .light p.lead { color: var(--muted-light); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .card-dark {
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      border-top: 3px solid var(--teal);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .card-dark.orange { border-top-color: var(--orange); }
+
+    .card-light {
+      background: var(--light-card);
+      border: 1px solid var(--light-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .card-light.highlight {
+      background: #e6f5f1;
+      border-color: var(--teal-dark);
+    }
+
+    .card-title { font-size: 1rem; font-weight: 800; margin: 0 0 7px; }
+    .card-text { font-size: 0.87rem; line-height: 1.42; margin: 0; }
+    .dark .card-text { color: var(--muted-dark); }
+    .light .card-text { color: var(--muted-light); }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--navy);
+      color: #fff;
+    }
+    .dark .pill { background: #1e2c46; border: 1px solid var(--navy-border); color: var(--teal); }
+    .light .pill { background: #e8e4da; color: var(--navy); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      background: var(--light-card);
+      border: 1px solid var(--light-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 9px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--light-border);
+      vertical-align: top;
+    }
+    th { background: #e8e4da; font-weight: 800; color: var(--navy); }
+    tr:last-child td { border-bottom: none; }
+
+    .badge-real {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: #d7f5ec;
+      color: #0e5c4d;
+    }
+    .badge-mock {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: #fde8d7;
+      color: #9c440a;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      opacity: 0.78;
+    }
+
+    .nav-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      background: rgba(14, 22, 38, 0.9);
+      border: 1px solid var(--navy-border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      z-index: 30;
+    }
+    .nav-bar button {
+      background: var(--navy-card);
+      color: #fff;
+      border: 1px solid var(--navy-border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-bar button:hover { border-color: var(--teal); }
+
+    @media print {
+      @page { size: 16in 9in; margin: 0; }
+      body { background: #fff; }
+      .nav-bar { display: none; }
+      .deck { display: block; height: auto; }
+      .slide {
+        display: flex !important;
+        width: 16in;
+        height: 9in;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <!-- SLIDE 1: CAPA -->
+    <section class="slide dark active">
+      <div>
+        <div class="eyebrow">SEMINÁRIO 3 · PROVA DE CONCEITO · TV 3.0 + IA</div>
+      </div>
+      <div style="display:grid; grid-template-columns:1.3fr 0.7fr; align-items:center; gap:30px;">
+        <div>
+          <h1 style="font-size:3.8rem;">Sintonia</h1>
+          <p class="lead" style="font-size:1.28rem;">
+            Copiloto de segunda tela para TV 3.0 (DTV+) que une <strong>ABNT NBR 25608:2025</strong>, <strong>RAG da Emissora</strong> e <strong>IA Edge via WebGPU</strong>.
+          </p>
+        </div>
+        <div style="display:flex; justify-content:center;">
+          <svg width="240" height="175" viewBox="0 0 64 46" fill="none">
+            <rect x="3" y="4" width="40" height="28" rx="4" stroke="#3CE0BE" stroke-width="2.5" />
+            <polygon points="19,12 19,24 29,18" fill="#3CE0BE" />
+            <line x1="15" y1="36" x2="31" y2="36" stroke="#263552" stroke-width="2.5" stroke-linecap="round" />
+            <rect x="42" y="15" width="19" height="28" rx="4" fill="#0E1626" stroke="#FA8231" stroke-width="2.3" />
+            <path d="M55 6 C59 8, 60 12, 58 15" stroke="#FA8231" stroke-width="2" stroke-linecap="round" />
+            <circle cx="57" cy="11" r="2" fill="#FA8231" />
+          </svg>
+        </div>
+      </div>
+      <div class="footer">
+        <span>| Leandro Fortunato Moreira &nbsp;&nbsp;|&nbsp;&nbsp; Gabriella Margarida Ribeiro Soares</span>
+        <span>01</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: RECORTE DA POC -->
+    <section class="slide light">
+      <div>
+        <div class="eyebrow">RECORTE DA PROVA DE CONCEITO</div>
+        <h2>Do pitch ao foco funcional de maior impacto</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card-light highlight">
+          <div class="card-title" style="color:var(--teal-dark);">1. "O que eu perdi?" + Engajamento</div>
+          <p class="card-text">
+            Recorta dinamicamente as legendas <strong>W3C TTML (IMSC1)</strong> do início até o instante atual da TV, gera resumo estruturado via IA e entrega ações clicáveis: rever trecho (<code>seekTo</code>) ou abrir um dos <strong>8 VODs MP4 reais</strong> no Persistent Media Player da TV via <em>Deep Link</em>.
+          </p>
+        </div>
+        <div class="card-light highlight">
+          <div class="card-title" style="color:var(--teal-dark);">2. "Pergunte à TV" (RAG da Emissora)</div>
+          <p class="card-text">
+            Busca conversacional via <strong>RAG híbrido</strong> estritamente limitada aos dados autorizados da Rede Sintonia (TTML, cenas, EPG, catálogo e notícias), com citação de fontes, scores reais e guardrail que recusa perguntas fora da base.
+          </p>
+        </div>
+      </div>
+      <p class="lead" style="font-size:0.96rem;">
+        <strong>Acessibilidade na PoC:</strong> leitura em voz alta (<strong>TTS em pt-BR</strong> via Web Speech API) dos resumos e respostas no celular, além de legendas <strong>TTML IMSC1</strong> sincronizadas na TV.
+      </p>
+      <div class="footer">
+        <span>Sintonia · Seminário 3 · DCC101</span>
+        <span>02</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: ARQUITETURA EM 3 CAMADAS -->
+    <section class="slide dark">
+      <div>
+        <div class="eyebrow">ARQUITETURA EM 3 CAMADAS</div>
+        <h2>Emissora, Receptor TV 3.0 (/tv) e Edge no Galaxy S24 (/phone)</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card-dark">
+          <div class="card-title" style="color:var(--teal);">1. Camada Emissora (Rede Sintonia)</div>
+          <p class="card-text">
+            • <strong>Indexação única em cache</strong> das 5 fontes oficiais (TTML, cenas, EPG, catálogo, notícias) para toda a audiência.<br />
+            • Busca leve <strong>RAG híbrido</strong> (<code>BM25 + nomic-embed-text</code>) e entrega de <strong>8 VODs MP4 reais</strong>.<br />
+            • Assinatura do <code>bind_token</code> (JWT HS256).
+          </p>
+        </div>
+        <div class="card-dark">
+          <div class="card-title" style="color:var(--teal);">2. Camada Receptor TV 3.0 (/tv)</div>
+          <p class="card-text">
+            • Descoberta <strong>SSDP UDP</strong> (<code>GingaCCWebServices:1</code>) e pareamento nativo seguro <strong>sem vazar token no WS</strong>.<br />
+            • <strong>Persistent Media Player <code>id = 1</code></strong> (na TV!) para Ao Vivo + VODs com retorno automático.<br />
+            • Parser <strong>W3C TTML IMSC1</strong> (NBR 25605).
+          </p>
+        </div>
+        <div class="card-dark orange">
+          <div class="card-title" style="color:var(--orange);">3. Camada Edge · Galaxy S24 (/phone)</div>
+          <p class="card-text">
+            • Interface de produção limpa (estilo One UI / iOS, sem painéis de debug) conectada via <strong>QR Code</strong>.<br />
+            • Inferência local no navegador via <strong>WebGPU / WebLLM</strong> (<code>Qwen2.5 1.5B</code>) ou fallback <code>qwen3.5:4b</code> (Ollama).<br />
+            • TTS pt-BR e Privacy Manager.
+          </p>
+        </div>
+      </div>
+      <div class="pill-row">
+        <span class="pill">Emissora: indexa 1× para o país inteiro</span>
+        <span class="pill">Receptor /tv: Persistent Player id=1 + SSDP + TTML IMSC1</span>
+        <span class="pill">Edge /phone: WebGPU Qwen2.5 1.5B / Ollama qwen3.5:4b</span>
+      </div>
+      <div class="footer">
+        <span>Sintonia · Seminário 3 · DCC101</span>
+        <span>03</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: NBR 25608 + PRIVACIDADE -->
+    <section class="slide light">
+      <div>
+        <div class="eyebrow">CONFORMIDADE NORMATIVA · ABNT NBR 25608:2025</div>
+        <h2>Descoberta, Pareamento Seguro, RDWF e Privacy Manager</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card-light">
+          <div class="card-title">SSDP &amp; Pareamento sem Vazamento</div>
+          <p class="card-text">
+            <strong>SSDP UDP Multicast</strong> (<code>239.255.255.250:1900</code>) com URN SBTVD <code>GingaCCWebServices:1</code>.<br />
+            Fluxo <code>request → approve na TV → claim</code>: tokens JWT HS256 (<code>access_token</code> e <code>bind_token</code>) <strong>não trafegam no WebSocket</strong>, trafegam em <code>Authorization: Bearer</code>.
+          </p>
+        </div>
+        <div class="card-light">
+          <div class="card-title">RDWF (8 Estados) &amp; Player id=1</div>
+          <p class="card-text">
+            <code>POST /dtv/remote-device</code> retorna <code>201 Created</code> + <code>handle</code> + WS dedicado.<br />
+            Ciclo RDWF completo: <code>IDLE → DISCOVERED → PAIRING_PENDING → PAIRED → REGISTERED → ACTIVE → DISCONNECTED → REVOKED</code>.<br />
+            Controle via <code>PUT /dtv/mediaplayers/1</code>.
+          </p>
+        </div>
+        <div class="card-light highlight">
+          <div class="card-title" style="color:var(--teal-dark);">PRRD &amp; Recibos HMAC-SHA256</div>
+          <p class="card-text">
+            Manifesto XML PRRD distingue a finalidade nativa da norma (<code>audience_measurement</code>) das <strong>extensões Sintonia</strong> (legendas TTML, recomendações, RAG), com bloqueio <code>HTTP 403</code> no servidor e <strong>recibos assinados HMAC-SHA256</strong>.
+          </p>
+        </div>
+      </div>
+      <div class="footer">
+        <span>Base normativa: ABNT NBR 25608:2025 (WebServices, RDWF, Persistent Media Player &amp; PRRD)</span>
+        <span>04</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: O QUE EU PERDI -->
+    <section class="slide dark">
+      <div>
+        <div class="eyebrow">CASO DE USO 1 · CATCH-UP + ENGAJAMENTO</div>
+        <h2>"O que eu perdi?" transforma atraso em retenção</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card-dark">
+          <div class="card-title" style="color:var(--teal);">Recorte Temporal de TTML IMSC1</div>
+          <p class="card-text">
+            O receptor expõe as legendas <strong>W3C TTML IMSC1</strong> (ABNT NBR 25605) do início do programa (<code>00:00</code>) até o segundo exato da TV (<code>currentTimeSec</code>). A IA resume apenas o trecho já exibido, sem spoilers futuros.
+          </p>
+        </div>
+        <div class="card-dark orange">
+          <div class="card-title" style="color:var(--orange);">Ações no Persistent Media Player (id = 1)</div>
+          <p class="card-text">
+            Junto ao resumo em texto + <strong>TTS pt-BR</strong>, o celular envia comandos via <code>PUT /dtv/mediaplayers/1</code>: <strong>"Rever trecho na TV"</strong> (<code>seekTo</code>) e <strong>"Abrir na TV"</strong> (<em>Deep Link</em> <code>sintonia://vod/...</code>) com retorno automático ao Ao Vivo.
+          </p>
+        </div>
+      </div>
+      <div class="footer">
+        <span>Sintonia · Seminário 3 · DCC101</span>
+        <span>05</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: PERGUNTE A TV -->
+    <section class="slide light">
+      <div>
+        <div class="eyebrow">CASO DE USO 2 · BUSCA CONVERSACIONAL</div>
+        <h2>"Pergunte à TV": RAG na Emissora + Síntese no Edge</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card-light">
+          <div class="card-title">Indexação Única (5 Fontes)</div>
+          <p class="card-text">A Emissora indexa uma única vez (em cache) legendas TTML, cenas, grade EPG, catálogo VOD/elenco e notícias, evitando reprocessamento por aparelho.</p>
+        </div>
+        <div class="card-light">
+          <div class="card-title">RAG Híbrido + Inferência Edge</div>
+          <p class="card-text"><code>BM25 + nomic-embed-text</code> recupera os trechos mais relevantes; o <strong>Galaxy S24 (WebGPU)</strong> ou o fallback local gera a resposta citando as fontes.</p>
+        </div>
+        <div class="card-light highlight">
+          <div class="card-title" style="color:var(--teal-dark);">Guardrail Anti-Alucinação</div>
+          <p class="card-text">Perguntas fora do domínio da emissora (ex.: receita culinária) são bloqueadas por score mínimo antes da geração, sem inventar respostas.</p>
+        </div>
+      </div>
+      <div class="footer">
+        <span>Sintonia · Seminário 3 · DCC101</span>
+        <span>06</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: STACK & FERRAMENTAS -->
+    <section class="slide dark">
+      <div>
+        <div class="eyebrow">STACK &amp; ENGENHARIA DA POC</div>
+        <h2>Protocolo TV 3.0 real, Edge WebGPU e fallback local</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card-dark">
+          <div class="card-title" style="color:var(--teal);">Receptor, Protocolo &amp; Mídia</div>
+          <p class="card-text">
+            • <strong>Node.js 24 + Express + ws + dgram</strong>: SSDP UDP (<code>GingaCCWebServices:1</code>), <code>POST /dtv/remote-device</code> (<code>201</code> + <code>handle</code> + WS dedicado) e <code>PUT /dtv/mediaplayers/1</code>.<br />
+            • <strong>Segurança &amp; Privacidade</strong>: JWT HS256 (<code>Authorization: Bearer</code>), fluxo <code>claim</code>, PRRD XML e recibos <strong>HMAC-SHA256</strong>.<br />
+            • <strong>Mídia &amp; TTML</strong>: Python + PIL + SAPI pt-BR + FFmpeg (MP4 ao vivo, <strong>8 VODs MP4 reais</strong> e <strong>TTML IMSC1</strong>).
+          </p>
+        </div>
+        <div class="card-dark orange">
+          <div class="card-title" style="color:var(--orange);">IA Híbrida (Edge S24 + Fallback Ollama)</div>
+          <p class="card-text">
+            • <strong>Edge no Galaxy S24 (<code>/phone</code>)</strong>: inferência 100% no navegador via <strong>WebGPU / WebLLM</strong> (<code>Qwen2.5 1.5B</code> com <code>shader-f16</code>).<br />
+            • <strong>Fallback Local</strong>: Ollama na RTX 5060 Ti com <code>qwen3.5:4b</code> (~0,9s no RAG) + embeddings <code>nomic-embed-text</code>.<br />
+            • <strong>UX de Produção</strong>: visual mobile limpo (One UI / iOS), QR Code e TTS pt-BR.
+          </p>
+        </div>
+      </div>
+      <div class="footer">
+        <span>Sintonia · Seminário 3 · DCC101</span>
+        <span>07</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: REAL VS MOCKADO -->
+    <section class="slide light">
+      <div>
+        <div class="eyebrow">TRANSPARÊNCIA TÉCNICA · LIMITAÇÕES</div>
+        <h2>Tabela honesta: o que é Real vs. o que foi Mockado</h2>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Componente</th>
+            <th>Status</th>
+            <th>Detalhamento técnico na PoC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Descoberta, Pareamento &amp; RDWF</strong></td>
+            <td><span class="badge-real">100% Real</span></td>
+            <td>SSDP UDP Multicast (<code>GingaCCWebServices:1</code>), fluxo <code>request → approve → claim</code> sem token no WS, <code>Authorization: Bearer</code>, <code>POST /dtv/remote-device</code> (<code>201</code> + <code>handle</code> + WS dedicado) e 8 estados RDWF.</td>
+          </tr>
+          <tr>
+            <td><strong>Player, Deep Link &amp; TTML IMSC1</strong></td>
+            <td><span class="badge-real">100% Real</span></td>
+            <td>Persistent Media Player <code>id = 1</code> (<code>PUT /dtv/mediaplayers/1</code>) na TV (<code>/tv</code>), 8 VODs MP4 reais via <code>sintonia://</code> e parser W3C TTML IMSC1 (ABNT NBR 25605).</td>
+          </tr>
+          <tr>
+            <td><strong>Privacidade (PRRD + HMAC-SHA256)</strong></td>
+            <td><span class="badge-real">100% Real</span></td>
+            <td>XML PRRD diferenciando <code>audience_measurement</code> (NBR 25608:2025) de extensões Sintonia, bloqueio <code>HTTP 403</code> no servidor e recibos assinados <code>HMAC-SHA256</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>RAG Híbrido &amp; IA Edge (WebGPU / Ollama)</strong></td>
+            <td><span class="badge-real">100% Real</span></td>
+            <td>Indexação única em cache (<code>BM25 + nomic-embed-text</code>) sobre 5 fontes + inferência WebGPU (<code>Qwen2.5 1.5B</code>) no Galaxy S24 ou fallback <code>qwen3.5:4b</code> local.</td>
+          </tr>
+          <tr>
+            <td><strong>Hardware RF, Ginga Nativo &amp; Rede Aberta</strong></td>
+            <td><span class="badge-mock">Simulado</span></td>
+            <td>Sintonizador RF DTV+, middleware Ginga embarcado em TV comercial e sinal broadcast aberto (emulados pela Pseudo TV <code>/tv</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="footer">
+        <span>Sintonia · Seminário 3 · DCC101</span>
+        <span>08</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: ROTEIRO DA DEMO -->
+    <section class="slide dark">
+      <div>
+        <div class="eyebrow">ROTEIRO DA DEMONSTRAÇÃO AO VIVO</div>
+        <h2>PC como Pseudo TV (/tv) + Galaxy S24 no Wi-Fi (/phone)</h2>
+      </div>
+      <div class="grid-4">
+        <div class="card-dark">
+          <div class="card-title" style="color:var(--teal);">1. QR, SSDP &amp; Claim</div>
+          <p class="card-text">Escanear <strong>QR Code</strong> no Galaxy S24 (<code>/phone</code>), descobrir via <strong>SSDP</strong>, aprovar na TV (<code>/tv</code>) e concluir <code>claim</code> + <code>POST /dtv/remote-device</code> (<code>ACTIVE</code>).</p>
+        </div>
+        <div class="card-dark">
+          <div class="card-title" style="color:var(--teal);">2. Catch-up &amp; Player id=1</div>
+          <p class="card-text">Avançar TV para <code>01:28</code>, resumir TTML IMSC1, ouvir <strong>TTS pt-BR</strong> e abrir <strong>VOD MP4 real</strong> no Persistent Media Player <code>id = 1</code> com retorno ao Ao Vivo.</p>
+        </div>
+        <div class="card-dark orange">
+          <div class="card-title" style="color:var(--orange);">3. RAG &amp; Edge WebGPU</div>
+          <p class="card-text">Consultar <em>"Marina Vasconcelos"</em> e <em>"PL do Carlos Mendes"</em> no S24 (modo <strong>Edge WebGPU</strong>), exibir fontes e comprovar bloqueio fora da base.</p>
+        </div>
+        <div class="card-dark">
+          <div class="card-title" style="color:var(--teal);">4. PRRD &amp; HMAC-SHA256</div>
+          <p class="card-text">Desligar permissão no Privacy Manager → bloqueio <code>HTTP 403</code>, <strong>recibo HMAC-SHA256</strong> e revogação (<code>RDWF → REVOKED</code>).</p>
+        </div>
+      </div>
+      <div class="footer">
+        <span>Sintonia · Seminário 3 · DCC101</span>
+        <span>09</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: ENCERRAMENTO -->
+    <section class="slide orange-end">
+      <div>
+        <div class="eyebrow">SINTONIA · TV 3.0 + IA</div>
+      </div>
+      <div>
+        <h1 style="font-size:3.8rem; max-width:780px;">Uma tela.<br />Cada um do seu jeito.</h1>
+        <p class="lead" style="color:#0e1626; opacity:0.9; font-weight:500;">
+          A TV 3.0 já conecta as telas. O Sintonia combina conformidade ABNT NBR 25608, RAG da emissora e IA no dispositivo para tornar cada experiência mais acessível, informativa e privada.
+        </p>
+      </div>
+      <div class="footer" style="opacity:0.9; font-weight:600;">
+        <span>| Leandro Fortunato Moreira &nbsp;&nbsp;|&nbsp;&nbsp; Gabriella Margarida Ribeiro Soares</span>
+        <span>Vamos para a demo ao vivo!</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="nav-bar">
+    <button id="prevBtn" type="button">← Anterior</button>
+    <span id="slideCounter" style="font-size:0.78rem; align-self:center; padding:0 6px; color:#9eb0cb;">1 / 10</span>
+    <button id="nextBtn" type="button">Próximo →</button>
+    <button id="fsBtn" type="button">Tela Cheia (F)</button>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('slideCounter');
+    let idx = 0;
+
+    function show(nextIdx) {
+      idx = (nextIdx + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      counter.textContent = `${idx + 1} / ${slides.length}`;
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => show(idx - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => show(idx + 1));
+    document.getElementById('fsBtn').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') show(idx + 1);
+      if (e.key === 'ArrowLeft') show(idx - 1);
+      if (e.key.toLowerCase() === 'f') {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+        else document.exitFullscreen();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sintonia — Roteiro de Apresentação (Seminário 3)</title>
+  <style>
+    :root {
+      --navy: #0e1626;
+      --teal: #147a67;
+      --teal-bg: #eefaf6;
+      --orange: #c9580c;
+      --orange-bg: #fff6ef;
+      --ink: #1a2232;
+      --muted: #4b5563;
+      --border: #d8dee8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e9edf3;
+      color: var(--ink);
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      font-size: 10pt;
+      line-height: 1.48;
+    }
+    .sheet {
+      max-width: 210mm;
+      margin: 14px auto;
+      background: #fff;
+      padding: 16mm 15mm;
+      box-shadow: 0 12px 36px rgba(14, 22, 38, 0.14);
+    }
+    .header {
+      background: var(--navy);
+      color: #f4f7fb;
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      break-inside: avoid;
+    }
+    .eyebrow {
+      font-size: 8pt;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #3ce0be;
+      margin-bottom: 4px;
+    }
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 19pt;
+      line-height: 1.15;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 9pt;
+      color: #cbd5e1;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #263552;
+    }
+    h2 {
+      font-size: 12.5pt;
+      color: var(--navy);
+      margin: 16px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid var(--navy);
+      page-break-after: avoid;
+    }
+    .role-badge {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 8pt;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+    .role-leandro { background: #e0ecff; color: #0e3a7a; }
+    .role-gabriella { background: #fde8d7; color: #9c440a; }
+    .role-time { background: #e6f5f1; color: #0e5c4d; }
+
+    .block {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+      background: #fcfdff;
+      break-inside: avoid;
+    }
+    .block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .quote {
+      margin: 4px 0 0;
+      padding-left: 10px;
+      border-left: 3px solid var(--teal);
+      color: #243044;
+      font-style: italic;
+    }
+    .checklist {
+      background: var(--teal-bg);
+      border-left: 4px solid var(--teal);
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin: 10px 0 14px;
+      break-inside: avoid;
+    }
+    .planb {
+      background: var(--orange-bg);
+      border-left: 4px solid #fa8231;
+      border-radius: 0 8px 8px 0;
+      padding: 10px 14px;
+      margin: 10px 0;
+      break-inside: avoid;
+    }
+    ul, ol { margin: 4px 0 6px; padding-left: 18px; }
+    li { margin-bottom: 3px; }
+    code {
+      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-size: 8.6pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+    @media print {
+      @page { size: A4; margin: 16mm 15mm; }
+      html, body { background: #fff; }
+      .sheet {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="header">
+      <div class="eyebrow">DCC101 · Seminário 3 · Roteiro Cronometrado (12–13 min / Limite 15 min)</div>
+      <h1>Roteiro de Apresentação — Sintonia (TV 3.0 + IA)</h1>
+      <div class="meta-grid">
+        <div><strong>PC (<code>/tv</code> + Slides):</strong> <span class="role-badge role-leandro">Leandro</span> — opera Pseudo TV e projeta tela</div>
+        <div><strong>Galaxy S24 (<code>/phone</code>):</strong> <span class="role-badge role-gabriella">Gabriella</span> — opera app mobile no Wi-Fi</div>
+      </div>
+    </header>
+
+    <section class="checklist">
+      <strong>Checklist Pré-Apresentação (5 min antes):</strong>
+      <ol>
+        <li><strong>Ollama ativo no PC:</strong> validar <code>qwen3.5:4b</code> e <code>nomic-embed-text</code> carregados.</li>
+        <li><strong>Servidor Node:</strong> rodar <code>npm start</code> e confirmar IP da LAN + <code>[SSDP] Responder UDP Multicast ativo</code>.</li>
+        <li><strong>Pseudo TV no PC:</strong> abrir <code>http://localhost:3000/tv</code> (QR Code + Persistent Media Player <code>id = 1</code>).</li>
+        <li><strong>Galaxy S24 no Wi-Fi:</strong> Chrome com flag <code>chrome://flags/#unsafely-treat-insecure-origin-as-secure</code> para <code>http://&lt;LAN-IP&gt;:3000</code>; escanear QR Code e pré-carregar o modelo <strong>Edge WebGPU (<code>Qwen2.5 1.5B</code>)</strong>.</li>
+        <li><strong>Áudio:</strong> conferir som do PC (VOD na TV) e som do S24 (TTS pt-BR).</li>
+      </ol>
+    </section>
+
+    <h2>Parte 1 — Slides de Contextualização e Arquitetura (4 min 30s)</h2>
+
+    <div class="block">
+      <div class="block-head">
+        <span>Slide 1 · Capa</span>
+        <span><span class="role-badge role-gabriella">Gabriella</span> <span class="role-badge role-time">20s</span></span>
+      </div>
+      <p class="quote">"Boa noite! Eu sou a Gabriella e este é o Leandro. Apresentamos hoje a Prova de Conceito do Sintonia, copiloto de segunda tela para TV 3.0 que une ABNT NBR 25608:2025, RAG da emissora e IA Edge via WebGPU."</p>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span>Slide 2 · Recorte da PoC</span>
+        <span><span class="role-badge role-gabriella">Gabriella</span> <span class="role-badge role-time">45s</span></span>
+      </div>
+      <p class="quote">"Seguindo o feedback do Seminário 2, focamos nos dois casos de uso de maior impacto: 'O que eu perdi?' — resumindo legendas TTML IMSC1 até o instante atual com ações na TV — e 'Pergunte à TV', com RAG restrito à base da emissora. Mantivemos acessibilidade via TTML na TV e TTS em pt-BR no celular."</p>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span>Slide 3 · Arquitetura em 3 Camadas</span>
+        <span><span class="role-badge role-leandro">Leandro</span> <span class="role-badge role-time">1m</span></span>
+      </div>
+      <p class="quote">"Dividimos o sistema em 3 camadas: (1) Emissora, com indexação única em cache das 5 fontes e 8 VODs MP4 reais — evitando reprocessamento por aparelho; (2) Receptor TV 3.0 (/tv), com SSDP UDP, pareamento seguro sem token no WebSocket, TTML IMSC1 e o Persistent Media Player id = 1 na TV; (3) Edge no Galaxy S24 (/phone), com UI limpa de produção e WebGPU/WebLLM (Qwen2.5 1.5B) ou fallback Ollama (qwen3.5:4b)."</p>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span>Slide 4 · Conformidade ABNT NBR 25608:2025 &amp; Privacidade</span>
+        <span><span class="role-badge role-leandro">Leandro</span> <span class="role-badge role-time">50s</span></span>
+      </div>
+      <p class="quote">"Implementamos SSDP UDP Multicast (GingaCCWebServices:1), pareamento request → approve → claim com Authorization: Bearer, POST /dtv/remote-device retornando 201 Created + handle + WS dedicado, os 8 estados RDWF e controle via PUT /dtv/mediaplayers/1. No PRRD XML, separamos a finalidade nativa audience_measurement das extensões Sintonia, com recibos HMAC-SHA256."</p>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span>Slides 5 e 6 · "O que eu perdi?" &amp; "Pergunte à TV"</span>
+        <span><span class="role-badge role-gabriella">Gabriella</span> <span class="role-badge role-time">50s</span></span>
+      </div>
+      <p class="quote">"No Catch-up, o TTML IMSC1 é recortado até o segundo atual para evitar spoilers e gera botões de seekTo e Deep Link sintonia://. No Pergunte à TV, o RAG híbrido (BM25 + nomic-embed-text) busca as fontes e o Edge no S24 sintetiza a resposta com guardrail anti-alucinação."</p>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span>Slides 7 e 8 · Stack &amp; Tabela Real vs. Mockado</span>
+        <span><span class="role-badge role-leandro">Leandro</span> <span class="role-badge role-time">45s</span></span>
+      </div>
+      <p class="quote">"Transparência total: SSDP, pareamento claim, RDWF de 8 estados, Player id = 1, 8 VODs MP4, TTML IMSC1, PRRD + HMAC-SHA256, RAG híbrido e WebGPU/Ollama são 100% reais. Apenas sintonizador RF físico, Ginga embarcado e transmissão aberta são simulados pela Pseudo TV (/tv)."</p>
+    </div>
+
+    <h2>Parte 2 — Demonstração ao Vivo (7 min)</h2>
+
+    <div class="block">
+      <div class="block-head">
+        <span>Etapa 1 · UI de Produção, QR Code, SSDP &amp; Claim</span>
+        <span><span class="role-badge role-gabriella">Gabriella (S24)</span> + <span class="role-badge role-leandro">Leandro (PC)</span> <span class="role-badge role-time">1m30s</span></span>
+      </div>
+      <ul>
+        <li><strong>Gabriella (S24):</strong> exibe a UI limpa de produção (One UI / iOS, sem painéis de debug), toca em <em>Descobrir TV (SSDP)</em> e depois em <em>Solicitar Pareamento</em>.</li>
+        <li><strong>Leandro (PC):</strong> mostra o diálogo nativo em <code>/tv</code> e clica em <strong>Aprovar na TV</strong>.</li>
+        <li><strong>Gabriella (S24):</strong> confirma <code>claim</code> HTTP sem vazamento no WS, registro <code>POST /dtv/remote-device</code> (<code>201 Created</code>) e <code>RDWF: ACTIVE</code>.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span>Etapa 2 · "O que eu perdi?" + Persistent Media Player id = 1</span>
+        <span><span class="role-badge role-leandro">Leandro (PC)</span> + <span class="role-badge role-gabriella">Gabriella (S24)</span> <span class="role-badge role-time">2m</span></span>
+      </div>
+      <ul>
+        <li><strong>Leandro (PC):</strong> clica em <em>Simular chegada atrasada (01:28)</em> na TV (<code>/tv</code>) com legenda TTML IMSC1 visível.</li>
+        <li><strong>Gabriella (S24):</strong> toca em <em>Me atualize agora</em>, mostra resumo sem spoilers, aciona <em>Ouvir (TTS)</em> por 4s e clica em <em>Abrir na TV (Deep Link)</em>.</li>
+        <li><strong>Leandro (PC):</strong> mostra o Persistent Media Player <code>id = 1</code> pausando o Ao Vivo, reproduzindo o VOD MP4 real e retornando ao Ao Vivo no ponto salvo.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span>Etapa 3 · "Pergunte à TV" + Edge WebGPU no Galaxy S24</span>
+        <span><span class="role-badge role-gabriella">Gabriella (S24)</span> <span class="role-badge role-time">2m15s</span></span>
+      </div>
+      <ul>
+        <li><strong>Gabriella (S24):</strong> abre <em>Pergunte à TV</em> com modo <strong>Edge WebGPU (<code>Qwen2.5 1.5B</code>)</strong> ativo.</li>
+        <li>Consulta <strong>"Marina Vasconcelos"</strong> → mostra resposta cruzando novela, documentário e filme + fontes recuperadas no RAG híbrido.</li>
+        <li>Consulta <strong>"Teste fora da base"</strong> (bolo de cenoura) → comprova o guardrail bloqueando perguntas fora do domínio da emissora.</li>
+      </ul>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span>Etapa 4 · Privacy Manager, PRRD &amp; Recibo HMAC-SHA256</span>
+        <span><span class="role-badge role-gabriella">Gabriella (S24)</span> + <span class="role-badge role-leandro">Leandro (PC)</span> <span class="role-badge role-time">1m15s</span></span>
+      </div>
+      <ul>
+        <li><strong>Gabriella (S24):</strong> mostra *"Microfone da sala: NUNCA UTILIZADO"*, desliga *"Ler legendas TTML"* e comprova bloqueio <code>HTTP 403</code> ao tentar resumir.</li>
+        <li><strong>Leandro (PC):</strong> exibe o recibo assinado <strong>HMAC-SHA256</strong> e o manifesto <code>/tv/prrd.xml</code>.</li>
+        <li><strong>Gabriella (S24):</strong> clica em <em>Revogar pareamento</em> → <code>RDWF → REVOKED</code>.</li>
+      </ul>
+    </div>
+
+    <h2>Parte 3 — Encerramento (30s) &amp; Plano B</h2>
+    <div class="block">
+      <div class="block-head">
+        <span>Slide 10 · Encerramento</span>
+        <span><span class="role-badge role-leandro">Leandro</span> &amp; <span class="role-badge role-gabriella">Gabriella</span> <span class="role-badge role-time">30s</span></span>
+      </div>
+      <p>Voltar ao Slide 10 (<em>"Uma tela. Cada um do seu jeito."</em>) e abrir para perguntas da banca.</p>
+    </div>
+
+    <div class="planb">
+      <strong>Plano B (Contingência rápida):</strong>
+      <ul>
+        <li><strong>WebGPU lento/indisponível no S24:</strong> alternar o motor no <code>/phone</code> para <strong>Ollama Local (<code>qwen3.5:4b</code>)</strong> rodando no PC (~0,9s).</li>
+        <li><strong>Wi-Fi da sala bloqueando multicast UDP:</strong> usar descoberta/conexão direta via QR Code + IP da LAN (explicando o isolamento de multicast em redes acadêmicas).</li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>
