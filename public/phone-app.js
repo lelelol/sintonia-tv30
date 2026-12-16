@@ -480,13 +480,13 @@ function renderCatchupView({
     btn.type = 'button';
     btn.className = 'moment-card';
     btn.innerHTML = `
-      <span style="display:flex; align-items:center; gap:9px; min-width:0;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color:var(--coral); flex-shrink:0;" aria-hidden="true">
+      <span class="moment-main">
+        <svg class="moment-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <polygon points="6 4 20 12 6 20 6 4" />
         </svg>
-        <span style="overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.titulo)}</span>
+        <span class="moment-title">${escapeHtml(m.titulo)}</span>
       </span>
-      <span style="color:var(--coral); font-weight:700; font-variant-numeric:tabular-nums;">${formatSec(m.startSec)}</span>
+      <span class="moment-time">${formatSec(m.startSec)}</span>
     `;
     btn.addEventListener('click', () =>
       sendMediaPlayerCommand({ action: 'seek', positionSec: Number(m.startSec) || 0 })
@@ -504,9 +504,9 @@ function renderCatchupView({
       const box = document.createElement('div');
       box.className = 'rec-card';
       box.innerHTML = `
-        <div style="font-size:0.76rem; font-weight:600; color:var(--muted);">${escapeHtml(rec.tipo)}</div>
-        <div style="font-weight:600; font-size:0.88rem; margin:3px 0 4px;">${escapeHtml(rec.titulo)}</div>
-        <div style="color:var(--muted); font-size:0.78rem; line-height:1.4; margin-bottom:10px;">${escapeHtml(rec.motivo)}</div>
+        <div class="rec-type">${escapeHtml(rec.tipo)}</div>
+        <div class="rec-title">${escapeHtml(rec.titulo)}</div>
+        <div class="rec-reason">${escapeHtml(rec.motivo)}</div>
       `;
       const openBtn = document.createElement('button');
       openBtn.type = 'button';
@@ -629,21 +629,21 @@ function renderAskResponse(loadingDiv, { grounded, answer, actions, sources }) {
     : `<span class="source-label ungrounded">Fora da programação</span>`;
 
   loadingDiv.innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+    <div class="msg-ai-head">
       ${badgeHtml}
       <button type="button" class="btn btn-sm speak-ans-btn">Ouvir</button>
     </div>
-    <div style="line-height:1.5; margin-bottom:10px;">${escapeHtml(answer)}</div>
-    <div class="actions-slot" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px;"></div>
+    <div class="msg-ai-body">${escapeHtml(answer)}</div>
+    <div class="actions-slot"></div>
     ${
       sources?.length
-        ? `<details style="font-size:0.76rem; color:var(--muted); margin-top:8px;">
-             <summary style="cursor:pointer; color:var(--teal); font-weight:600;">Fontes (${sources.length})</summary>
+        ? `<details class="sources-details">
+             <summary class="sources-summary">Fontes (${sources.length})</summary>
              ${sources
                .map(
                  (s) => `<div class="source-item">
-                           <div style="font-weight:600; color:var(--text);">${escapeHtml(s.title)}</div>
-                           <div style="color:var(--muted); margin-top:3px; line-height:1.4;">${escapeHtml(s.excerpt)}</div>
+                           <div class="source-title">${escapeHtml(s.title)}</div>
+                           <div class="source-excerpt">${escapeHtml(s.excerpt)}</div>
                          </div>`
                )
                .join('')}
@@ -689,7 +689,7 @@ async function submitQuestion(q) {
 
   const loadingDiv = document.createElement('div');
   loadingDiv.className = 'msg-ai';
-  loadingDiv.innerHTML = `<span style="color:var(--muted); font-size:0.84rem;">Preparando resposta...</span>`;
+  loadingDiv.innerHTML = `<span class="msg-loading">Preparando resposta...</span>`;
   chatLog.appendChild(loadingDiv);
   loadingDiv.scrollIntoView({ behavior: 'smooth', block: 'end' });
 
@@ -703,7 +703,7 @@ async function submitQuestion(q) {
     const data = await res.json();
 
     if (!res.ok) {
-      loadingDiv.innerHTML = `<span style="color:#FFB084;">${escapeHtml(data.error || 'Não foi possível responder agora.')}</span>`;
+      loadingDiv.innerHTML = `<span class="msg-error">${escapeHtml(data.error || 'Não foi possível responder agora.')}</span>`;
       return;
     }
 
@@ -747,7 +747,7 @@ async function submitQuestion(q) {
       sources: data.sources,
     });
   } catch (err) {
-    loadingDiv.innerHTML = `<span style="color:#FFB084;">${escapeHtml(err?.message || 'Erro ao consultar.')}</span>`;
+    loadingDiv.innerHTML = `<span class="msg-error">${escapeHtml(err?.message || 'Erro ao consultar.')}</span>`;
   }
 }
 

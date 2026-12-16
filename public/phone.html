@@ -4,597 +4,125 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
   <title>Sintonia</title>
-  <style>
-    :root {
-      --bg-oled: #000000;
-      --surface: #141416;
-      --surface-elevated: #1C1C1F;
-      --border: #242428;
-      --border-subtle: #222226;
-      --border-chip: #26262B;
-      --teal: #1E7E6C;
-      --teal-text: #3FD0B3;
-      --coral: #D97736;
-      --danger: #E5484D;
-      --danger-bg: #2A1215;
-      --text: #F4F4F5;
-      --muted: #8E8E93;
-      --radius-card: 14px;
-      --radius-btn: 10px;
-      --radius-sm: 8px;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background-color: var(--bg-oled);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, system-ui, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .phone-wrap {
-      width: 100%;
-      max-width: 440px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    /* Native Header */
-    .phone-header {
-      position: sticky;
-      top: 0;
-      z-index: 15;
-      padding: 16px 20px 14px;
-      background: #000000;
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .brand-mark {
-      font-weight: 700;
-      font-size: 1.08rem;
-      letter-spacing: -0.02em;
-      color: #FFFFFF;
-    }
-
-    /* Header status: pure gray text, no box, no pill, no dot */
-    .phone-header .pill {
-      font-size: 0.8rem;
-      font-weight: 500;
-      padding: 0;
-      border: none;
-      border-radius: 0;
-      background: transparent;
-      color: var(--muted);
-    }
-
-    .phone-header .pill.active {
-      color: var(--muted);
-    }
-
-    .phone-header .pill.pending {
-      color: var(--coral);
-    }
-
-    /* Inline non-header badges (e.g. live time) */
-    .pill {
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface-elevated);
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .pill.active {
-      border-color: var(--teal);
-      background: #112924;
-      color: var(--teal-text);
-    }
-
-    .pill.pending {
-      border-color: #6B3B1E;
-      background: #261810;
-      color: #E89B6C;
-    }
-
-    .content {
-      flex: 1;
-      padding: 16px 16px 84px;
-      overflow-y: auto;
-    }
-
-    /* Native Grouped Cards */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      padding: 16px;
-      margin-bottom: 12px;
-    }
-
-    .hidden { display: none !important; }
-
-    /* Native Solid Buttons */
-    .btn {
-      border: 1px solid #2E2E34;
-      background: #222226;
-      color: var(--text);
-      border-radius: var(--radius-btn);
-      padding: 11px 16px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-family: inherit;
-      transition: background 0.15s ease, transform 0.12s ease;
-    }
-
-    .btn:hover { background: #2B2B30; }
-    .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
-
-    .btn-primary {
-      background: #FFFFFF;
-      color: #000000;
-      border-color: #FFFFFF;
-    }
-
-    .btn-primary:hover {
-      background: #E4E4E7;
-      border-color: #E4E4E7;
-    }
-
-    .btn-coral {
-      background: var(--teal);
-      color: #FFFFFF;
-      border-color: var(--teal);
-    }
-
-    .btn-coral:hover {
-      background: #23917C;
-      border-color: #23917C;
-    }
-
-    .btn-danger {
-      background: var(--danger-bg);
-      border-color: #5C2126;
-      color: #FF8A8E;
-    }
-
-    .btn-danger:hover {
-      background: #3A181C;
-      border-color: var(--danger);
-    }
-
-    .btn-sm {
-      padding: 7px 12px;
-      font-size: 0.78rem;
-      border-radius: var(--radius-sm);
-    }
-
-    .btn-full { width: 100%; }
-
-    /* Pairing 1-tap Hero (open on OLED) */
-    .pairing-hero {
-      text-align: center;
-      padding: 36px 8px 24px;
-    }
-
-    .pairing-icon-wrap {
-      width: 56px;
-      height: 56px;
-      margin: 0 auto 16px;
-      border-radius: 14px;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #FFFFFF;
-    }
-
-    .pairing-code-pill {
-      margin: 16px auto 6px;
-      padding: 14px 20px;
-      border-radius: 12px;
-      background: #000000;
-      border: 1px solid var(--border);
-      font-size: 1.9rem;
-      font-weight: 800;
-      letter-spacing: 0.24em;
-      color: #FFFFFF;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* VOD Top Bar */
-    .vod-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: var(--surface-elevated);
-      border: 1px solid #2E2E34;
-      margin-bottom: 12px;
-      font-size: 0.8rem;
-    }
-
-    /* Live Scene Strip */
-    .live-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 4px 0 14px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid #1E1E22;
-    }
-
-    .open-section {
-      padding: 16px 0;
-      border-top: 1px solid #1E1E22;
-    }
-
-    /* Moment & Recommendation Cards */
-    .moment-card {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-radius: var(--radius-btn);
-      border: 1px solid var(--border);
-      background: var(--surface-elevated);
-      color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 500;
-      cursor: pointer;
-      text-align: left;
-      transition: background 0.15s ease;
-    }
-
-    .moment-card:hover {
-      background: #242429;
-    }
-
-    .moment-card:active {
-      transform: scale(0.98);
-    }
-
-    .rec-card {
-      padding: 14px;
-      border-radius: var(--radius-btn);
-      border: 1px solid var(--border);
-      background: var(--surface-elevated);
-    }
-
-    /* Chat */
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .chip {
-      background: var(--surface);
-      border: 1px solid var(--border-chip);
-      color: #D4D4D8;
-      border-radius: var(--radius-btn);
-      padding: 8px 12px;
-      font-size: 0.76rem;
-      font-weight: 500;
-      cursor: pointer;
-      font-family: inherit;
-      text-align: left;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .chip:hover {
-      border-color: #3A3A42;
-      background: var(--surface-elevated);
-      color: #FFFFFF;
-    }
-
-    .chip:active {
-      transform: scale(0.98);
-    }
-
-    .chat-log {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .msg-user {
-      align-self: flex-end;
-      background: var(--teal);
-      color: #FFFFFF;
-      font-weight: 500;
-      padding: 10px 14px;
-      border-radius: 14px 14px 4px 14px;
-      font-size: 0.86rem;
-      max-width: 85%;
-      line-height: 1.4;
-    }
-
-    .msg-ai {
-      align-self: flex-start;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      padding: 14px;
-      border-radius: 14px 14px 14px 4px;
-      font-size: 0.86rem;
-      width: 100%;
-    }
-
-    .source-label {
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .source-label.grounded {
-      color: var(--teal-text);
-    }
-
-    .source-label.ungrounded {
-      color: var(--coral);
-    }
-
-    .source-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-btn);
-      padding: 10px 12px;
-      margin-top: 8px;
-      font-size: 0.76rem;
-    }
-
-    .chat-form {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .chat-input {
-      flex: 1;
-      background: #0E0E10;
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: var(--radius-btn);
-      padding: 11px 14px;
-      font-size: 0.86rem;
-      font-family: inherit;
-    }
-
-    .chat-input:focus {
-      outline: none;
-      border-color: var(--teal);
-    }
-
-    /* Native Settings Switch List */
-    .switch-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .switch-row:last-child { border-bottom: none; }
-
-    .ios-switch {
-      position: relative;
-      display: inline-block;
-      width: 50px;
-      height: 30px;
-      flex-shrink: 0;
-    }
-
-    .ios-switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .ios-slider {
-      position: absolute;
-      inset: 0;
-      cursor: pointer;
-      background: #2C2C30;
-      border-radius: 999px;
-      transition: background 0.2s ease;
-    }
-
-    .ios-slider::before {
-      content: '';
-      position: absolute;
-      height: 24px;
-      width: 24px;
-      left: 3px;
-      bottom: 3px;
-      background: #FFFFFF;
-      border-radius: 50%;
-      transition: transform 0.2s ease;
-    }
-
-    .ios-switch input:checked + .ios-slider {
-      background: var(--teal);
-    }
-
-    .ios-switch input:checked + .ios-slider::before {
-      transform: translateX(20px);
-    }
-
-    /* Native Edge-to-Edge Bottom Tab Bar */
-    .floating-tabs {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 440px;
-      background: #0E0E10;
-      border-top: 1px solid var(--border);
-      border-radius: 0;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-      padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
-      z-index: 30;
-    }
-
-    .tab-btn {
-      background: transparent;
-      border: none;
-      color: #71717A;
-      padding: 6px 4px;
-      border-radius: 0;
-      font-size: 11px;
-      font-weight: 500;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-family: inherit;
-      transition: color 0.15s ease;
-    }
-
-    .tab-btn.active {
-      color: #FFFFFF;
-    }
-
-    /* Advanced Accordion */
-    .adv-details {
-      margin-top: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      padding: 14px 16px;
-    }
-
-    .adv-details summary {
-      cursor: pointer;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--muted);
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .adv-select {
-      width: 100%;
-      background: var(--surface-elevated);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: var(--radius-btn);
-      padding: 10px 12px;
-      font-size: 0.82rem;
-      font-family: inherit;
-    }
-  </style>
+  <link rel="stylesheet" href="/tokens.css" />
+  <link rel="stylesheet" href="/components.css" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
-<body>
+<body class="phone-page">
   <div class="phone-wrap">
-    <header class="phone-header">
-      <div class="brand-mark">Sintonia</div>
-      <span id="phoneStatusPill" class="pill">Desconectado</span>
+    <header id="phoneNavbar" class="ios-navbar" data-scrolled="false">
+      <div class="ios-navbar-bar">
+        <span id="phoneInlineTitle" class="ios-navbar-inline">Sintonia</span>
+        <div class="ios-navbar-actions">
+          <span id="phoneStatusPill" class="pill">Desconectado</span>
+          <button
+            class="btn btn-icon btn-plain"
+            type="button"
+            data-open-sheet="appearanceSheet"
+            aria-label="Aparência"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+          </button>
+        </div>
+      </div>
     </header>
 
-    <main class="content">
+    <main class="content phone-content">
+      <div class="ios-large-header">
+        <h1 id="phoneLargeTitle" class="type-large-title">Sintonia</h1>
+      </div>
+
       <!-- ONBOARDING EM 1 TOQUE -->
-      <section id="viewPairing">
-        <div class="pairing-hero">
-          <div class="pairing-icon-wrap" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="4" width="20" height="14" rx="2.5" />
-              <line x1="8" y1="21" x2="16" y2="21" />
-              <line x1="12" y1="18" x2="12" y2="21" />
-            </svg>
+      <section id="viewPairing" class="phone-section">
+        <div class="ios-group pairing-hero">
+          <div class="pairing-hero-body">
+            <div class="pairing-icon-wrap" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="14" rx="2.5" />
+                <line x1="8" y1="21" x2="16" y2="21" />
+                <line x1="12" y1="18" x2="12" y2="21" />
+              </svg>
+            </div>
+            <h2 class="type-title2">Conectar à sua TV</h2>
+            <p class="type-subheadline text-secondary">
+              Acompanhe o que você perdeu, faça perguntas sobre o programa e controle conteúdos direto do celular.
+            </p>
+            <button id="btnConnectNow" class="btn btn-filled btn-full" type="button">Conectar agora</button>
           </div>
-          <h2 style="margin:0 0 8px; font-size:1.2rem; font-weight:700; letter-spacing:-0.02em;">Conectar à sua TV</h2>
-          <p style="margin:0 0 20px; font-size:0.86rem; color:var(--muted); line-height:1.5;">
-            Acompanhe o que você perdeu, faça perguntas sobre o programa e controle conteúdos direto do celular.
-          </p>
-          <button id="btnConnectNow" class="btn btn-primary btn-full" type="button">Conectar agora</button>
         </div>
 
-        <div id="pairingErrorCard" class="card hidden" style="border-color:#6B3B1E; font-size:0.82rem; color:#E89B6C;"></div>
+        <div id="pairingErrorCard" class="ios-banner ios-banner-warn hidden"></div>
 
-        <div id="pendingPairingCard" class="card hidden" style="text-align:center;">
-          <div style="font-size:0.82rem; font-weight:600; color:var(--muted);">Confirme na TV</div>
-          <div id="phonePairingCode" class="pairing-code-pill">------</div>
-          <p style="margin:6px 0 0; font-size:0.82rem; color:var(--muted);">
-            Selecione <strong>Permitir</strong> na tela da sua TV para finalizar a conexão.
-          </p>
+        <div id="pendingPairingCard" class="ios-group pairing-pending-card hidden">
+          <div class="pairing-pending-body">
+            <div class="type-footnote text-secondary">Confirme na TV</div>
+            <div id="phonePairingCode" class="pairing-code-pill">------</div>
+            <p class="type-footnote text-secondary">
+              Selecione <strong>Permitir</strong> na tela da sua TV para finalizar a conexão.
+            </p>
+          </div>
         </div>
       </section>
 
       <!-- APP CONECTADO (3 ABAS) -->
       <section id="viewApp" class="hidden">
         <!-- Barra discreta de VOD ativo -->
-        <div id="vodRemoteBar" class="vod-bar hidden">
-          <div style="min-width:0; flex:1;">
-            <div style="font-size:0.72rem; color:var(--coral); font-weight:600;">Reproduzindo na TV</div>
-            <div id="vodRemoteTitle" style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">-</div>
+        <div id="vodRemoteBar" class="ios-group vod-bar hidden">
+          <div class="ios-row">
+            <div class="vod-bar-meta">
+              <div class="type-caption1 text-orange">Reproduzindo na TV</div>
+              <div id="vodRemoteTitle" class="type-headline vod-bar-title">-</div>
+            </div>
+            <button id="btnPhoneReturnToLive" class="btn btn-filled btn-sm" type="button">Voltar ao ao vivo</button>
           </div>
-          <button id="btnPhoneReturnToLive" class="btn btn-primary btn-sm" type="button">Voltar ao ao vivo</button>
         </div>
 
         <!-- Contexto ao vivo -->
-        <div class="live-strip">
-          <div>
-            <div style="font-size:0.76rem; color:var(--muted); font-weight:500;">Ao vivo na TV</div>
-            <div id="liveSceneLabel" style="font-size:0.88rem; font-weight:600; margin-top:2px;">Jornal Sintonia</div>
+        <div class="ios-group live-strip-group">
+          <div class="ios-row">
+            <div>
+              <div class="type-caption1 text-secondary">Ao vivo na TV</div>
+              <div id="liveSceneLabel" class="type-headline">Jornal Sintonia</div>
+            </div>
+            <div id="liveTimeBadge" class="pill active">00:00</div>
           </div>
-          <div id="liveTimeBadge" class="pill active">00:00</div>
         </div>
 
         <!-- ABA 1: RESUMO ("O que eu perdi?") -->
-        <div id="tabCatchup">
-          <div style="padding:4px 0 16px;">
-            <h3 style="margin:0 0 6px; font-size:1.05rem;">O que eu perdi?</h3>
-            <p style="margin:0 0 14px; font-size:0.83rem; color:var(--muted); line-height:1.45;">
-              Receba um resumo instantâneo do programa até o momento atual e volte aos melhores trechos.
-            </p>
-            <button id="btnCatchup" class="btn btn-primary btn-full" type="button">Me atualize agora</button>
+        <div id="tabCatchup" class="phone-tab-panel">
+          <div class="ios-group catchup-hero-group">
+            <div class="catchup-hero-body">
+              <h2 class="type-title3">O que eu perdi?</h2>
+              <p class="type-subheadline text-secondary">
+                Receba um resumo instantâneo do programa até o momento atual e volte aos melhores trechos.
+              </p>
+              <button id="btnCatchup" class="btn btn-filled btn-full" type="button">Me atualize agora</button>
+            </div>
           </div>
 
-          <div id="catchupSkeleton" class="open-section hidden" style="font-size:0.86rem; color:var(--muted);">
-            Preparando resumo...
+          <div id="catchupSkeleton" class="ios-group catchup-skeleton hidden">
+            <div class="ios-row">
+              <span class="type-subheadline text-secondary">Preparando resumo...</span>
+            </div>
           </div>
 
-          <div id="catchupError" class="hidden" style="padding:12px 14px; border-radius:10px; border:1px solid #6B3B1E; background:#261810; font-size:0.82rem; color:#E89B6C; margin-bottom:12px;"></div>
+          <div id="catchupError" class="ios-banner ios-banner-warn hidden"></div>
 
           <div id="catchupResult" class="hidden">
-            <div class="open-section">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <span style="font-size:0.76rem; font-weight:700; color:var(--teal-text);">Resumo até <span id="catchupTimeRef"></span></span>
-                <button id="btnSpeakCatchup" class="btn btn-sm" type="button">
+            <div class="ios-group catchup-summary-group">
+              <div class="ios-row catchup-summary-head">
+                <span class="type-footnote text-tint">Resumo até <span id="catchupTimeRef"></span></span>
+                <button id="btnSpeakCatchup" class="btn btn-tinted btn-sm" type="button">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
                     <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
@@ -602,57 +130,66 @@
                   Ouvir
                 </button>
               </div>
-              <p id="catchupSummary" style="margin:0 0 12px; font-size:0.88rem; line-height:1.5;"></p>
-              <ul id="catchupTopics" style="margin:0; padding-left:18px; font-size:0.82rem; color:var(--muted); line-height:1.5;"></ul>
+              <div class="catchup-summary-body">
+                <p id="catchupSummary" class="type-body"></p>
+                <ul id="catchupTopics" class="catchup-topics type-subheadline text-secondary"></ul>
+              </div>
             </div>
 
-            <div id="catchupMomentsCard" class="open-section">
-              <div style="font-size:0.82rem; font-weight:600; color:var(--muted); margin-bottom:10px;">Momentos-chave</div>
-              <div id="catchupMomentsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+            <div id="catchupMomentsCard" class="phone-subsection">
+              <div class="ios-group-header">Momentos-chave</div>
+              <div id="catchupMomentsList" class="ios-group catchup-list"></div>
             </div>
 
-            <div id="catchupRecsCard" class="open-section">
-              <div style="font-size:0.82rem; font-weight:600; color:var(--muted); margin-bottom:10px;">Continue assistindo</div>
-              <div id="catchupRecsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+            <div id="catchupRecsCard" class="phone-subsection">
+              <div class="ios-group-header">Continue assistindo</div>
+              <div id="catchupRecsList" class="ios-group catchup-list"></div>
             </div>
           </div>
         </div>
 
         <!-- ABA 2: PERGUNTAR ("Pergunte à TV") -->
-        <div id="tabAsk" class="hidden">
-          <div style="padding-top:4px;">
-            <h3 style="margin:0 0 12px; font-size:1.05rem;">Pergunte à TV</h3>
-            <div class="chips">
-              <button class="chip" type="button" data-q="O que o senador Carlos Mendes propôs sobre energia solar?">PL do Carlos Mendes</button>
-              <button class="chip" type="button" data-q="Quais outros programas ou filmes têm a atriz Marina Vasconcelos?">Marina Vasconcelos</button>
-              <button class="chip" type="button" data-q="Que horas passa o filme Estrada de Ferro hoje?">Horário da grade</button>
-              <button class="chip" type="button" data-q="Como foi o jogo entre Atlético-MG e Cruzeiro?">Clássico Mineiro</button>
-            </div>
-            <div id="chatLog" class="chat-log"></div>
-            <form id="chatForm" class="chat-form">
-              <input id="chatInput" class="chat-input" type="text" placeholder="Pergunte sobre cena, elenco ou programação..." required />
-              <button class="btn btn-primary btn-sm" type="submit" aria-label="Enviar">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="22" y1="2" x2="11" y2="13" />
-                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
-                </svg>
-              </button>
-            </form>
+        <div id="tabAsk" class="hidden phone-tab-panel">
+          <div class="chips" role="list">
+            <button class="chip btn btn-tinted btn-sm" type="button" data-q="O que o senador Carlos Mendes propôs sobre energia solar?">PL do Carlos Mendes</button>
+            <button class="chip btn btn-tinted btn-sm" type="button" data-q="Quais outros programas ou filmes têm a atriz Marina Vasconcelos?">Marina Vasconcelos</button>
+            <button class="chip btn btn-tinted btn-sm" type="button" data-q="Que horas passa o filme Estrada de Ferro hoje?">Horário da grade</button>
+            <button class="chip btn btn-tinted btn-sm" type="button" data-q="Como foi o jogo entre Atlético-MG e Cruzeiro?">Clássico Mineiro</button>
           </div>
+
+          <div id="chatLog" class="chat-log"></div>
+
+          <form id="chatForm" class="chat-form">
+            <div class="ios-search-wrap chat-search-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                id="chatInput"
+                class="ios-search-input"
+                type="text"
+                placeholder="Pergunte sobre cena, elenco ou programação..."
+                required
+              />
+            </div>
+            <button class="btn btn-filled btn-icon" type="submit" aria-label="Enviar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+              </svg>
+            </button>
+          </form>
         </div>
 
         <!-- ABA 3: PRIVACIDADE -->
-        <div id="tabPrivacy" class="hidden">
-          <div class="card">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
-              <h3 style="margin:0; font-size:1.05rem;">Privacidade</h3>
-              <span style="font-size:0.74rem; color:var(--teal-text); font-weight:500;">Microfone nunca usado</span>
-            </div>
-
-            <div class="switch-row">
-              <div>
-                <div style="font-size:0.86rem; font-weight:600;">Resumo do programa</div>
-                <div style="font-size:0.75rem; color:var(--muted);">Usa legendas da TV para resumir o que você perdeu</div>
+        <div id="tabPrivacy" class="hidden phone-tab-panel">
+          <div class="ios-group-header">Privacidade • Microfone nunca usado</div>
+          <div class="ios-group">
+            <div class="ios-row">
+              <div class="row-copy">
+                <div class="type-headline">Resumo do programa</div>
+                <div class="type-footnote text-secondary">Usa legendas da TV para resumir o que você perdeu</div>
               </div>
               <label class="ios-switch">
                 <input id="chkCaptions" type="checkbox" checked />
@@ -660,10 +197,10 @@
               </label>
             </div>
 
-            <div class="switch-row">
-              <div>
-                <div style="font-size:0.86rem; font-weight:600;">Sugestões de conteúdo</div>
-                <div style="font-size:0.75rem; color:var(--muted);">Recomenda vídeos e séries ligados ao que você assiste</div>
+            <div class="ios-row">
+              <div class="row-copy">
+                <div class="type-headline">Sugestões de conteúdo</div>
+                <div class="type-footnote text-secondary">Recomenda vídeos e séries ligados ao que você assiste</div>
               </div>
               <label class="ios-switch">
                 <input id="chkHistory" type="checkbox" checked />
@@ -671,10 +208,10 @@
               </label>
             </div>
 
-            <div class="switch-row">
-              <div>
-                <div style="font-size:0.86rem; font-weight:600;">Perguntas sobre a programação</div>
-                <div style="font-size:0.75rem; color:var(--muted);">Permite consultar informações da emissora</div>
+            <div class="ios-row">
+              <div class="row-copy">
+                <div class="type-headline">Perguntas sobre a programação</div>
+                <div class="type-footnote text-secondary">Permite consultar informações da emissora</div>
               </div>
               <label class="ios-switch">
                 <input id="chkRag" type="checkbox" checked />
@@ -682,33 +219,70 @@
               </label>
             </div>
           </div>
+          <div class="ios-group-footer">Microfone nunca usado. Suas escolhas sincronizam com a TV em tempo real.</div>
 
-          <button id="btnRevokeDevice" class="btn btn-danger btn-full" type="button">Desconectar da TV</button>
+          <div class="ios-group-header">Aparência</div>
+          <div class="ios-group">
+            <div class="ios-row appearance-row">
+              <span class="type-headline">Tema</span>
+              <div class="ios-segmented" role="group" aria-label="Tema">
+                <button class="ios-segment-btn" type="button" data-theme-choice="system" aria-pressed="true">Sistema</button>
+                <button class="ios-segment-btn" type="button" data-theme-choice="light" aria-pressed="false">Claro</button>
+                <button class="ios-segment-btn" type="button" data-theme-choice="dark" aria-pressed="false">Escuro</button>
+              </div>
+            </div>
 
-          <details class="adv-details">
-            <summary>
-              <span>Avançado</span>
+            <div class="ios-row appearance-slider-row">
+              <div class="appearance-slider-head">
+                <label class="type-headline" for="privacyGlassRange">Opacidade do vidro</label>
+                <span class="type-footnote text-secondary" data-glass-value>55%</span>
+              </div>
+              <input
+                id="privacyGlassRange"
+                class="ios-range"
+                type="range"
+                min="0"
+                max="1"
+                step="0.05"
+                value="0.55"
+                data-glass-slider
+              />
+            </div>
+          </div>
+
+          <div class="privacy-actions">
+            <button id="btnRevokeDevice" class="btn btn-danger btn-full" type="button">Desconectar da TV</button>
+          </div>
+
+          <div class="ios-group-header">Avançado</div>
+          <details class="ios-group adv-details">
+            <summary class="ios-row adv-summary">
+              <span class="type-headline">Processamento de inteligência</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="6 9 12 15 18 9" />
               </svg>
             </summary>
-            <div style="margin-top:12px;">
-              <label for="aiEngineMode" style="display:block; font-size:0.76rem; color:var(--muted); margin-bottom:6px;">Processamento de inteligência</label>
-              <select id="aiEngineMode" class="adv-select">
-                <option value="server">Processamento na nuvem/casa (Automático)</option>
-                <option value="edge">No aparelho (Edge WebGPU)</option>
-              </select>
-
-              <div id="edgeControlsCard" class="hidden" style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border-subtle);">
-                <label for="edgeModelSelect" style="display:block; font-size:0.76rem; color:var(--muted); margin-bottom:6px;">Modelo no aparelho</label>
-                <select id="edgeModelSelect" class="adv-select" style="margin-bottom:10px;">
-                  <option value="qwen25-1.5b">Qwen2.5 1.5B (Recomendado S24, ~1.6 GB)</option>
-                  <option value="qwen3-1.7b">Qwen3 1.7B (Compacto S24, ~2.0 GB)</option>
-                  <option value="qwen3-4b">Qwen3 4B (Pesado, ~3.4 GB)</option>
+            <div class="adv-body">
+              <div class="form-group">
+                <label class="type-footnote text-secondary" for="aiEngineMode">Modo de execução</label>
+                <select id="aiEngineMode" class="adv-select">
+                  <option value="server">Processamento na nuvem/casa (Automático)</option>
+                  <option value="edge">No aparelho (Edge WebGPU)</option>
                 </select>
-                <button id="btnLoadEdgeModel" class="btn btn-sm btn-full" type="button">Carregar modelo no aparelho</button>
-                <div id="edgeStatusText" style="margin-top:8px; font-size:0.75rem; color:var(--muted); line-height:1.4;"></div>
-                <div id="edgeInsecureHint" class="hidden" style="margin-top:8px; padding:10px 12px; border-radius:10px; border:1px solid #6B3B1E; background:#261810; font-size:0.74rem; color:#E89B6C; line-height:1.45;"></div>
+              </div>
+
+              <div id="edgeControlsCard" class="hidden adv-edge-box">
+                <div class="form-group">
+                  <label class="type-footnote text-secondary" for="edgeModelSelect">Modelo no aparelho</label>
+                  <select id="edgeModelSelect" class="adv-select">
+                    <option value="qwen25-1.5b">Qwen2.5 1.5B (Recomendado S24, ~1.6 GB)</option>
+                    <option value="qwen3-1.7b">Qwen3 1.7B (Compacto S24, ~2.0 GB)</option>
+                    <option value="qwen3-4b">Qwen3 4B (Pesado, ~3.4 GB)</option>
+                  </select>
+                </div>
+                <button id="btnLoadEdgeModel" class="btn btn-tinted btn-sm btn-full" type="button">Carregar modelo no aparelho</button>
+                <div id="edgeStatusText" class="type-footnote text-secondary"></div>
+                <div id="edgeInsecureHint" class="ios-banner ios-banner-warn hidden"></div>
               </div>
             </div>
           </details>
@@ -716,30 +290,75 @@
       </section>
     </main>
 
-    <!-- Tab Bar Nativa Fixa -->
-    <nav id="bottomTabs" class="floating-tabs hidden">
+    <!-- Floating Liquid Glass Capsule Tab Bar -->
+    <nav id="bottomTabs" class="ios-tabbar floating-tabs ios-glass hidden" data-compact="false" aria-label="Navegação principal">
       <button class="tab-btn active" data-tab="catchup" type="button">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="10" />
           <polyline points="12 6 12 12 16 14" />
         </svg>
-        <span>Resumo</span>
+        <span class="tab-label">Resumo</span>
       </button>
       <button class="tab-btn" data-tab="ask" type="button">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
         </svg>
-        <span>Perguntar</span>
+        <span class="tab-label">Perguntar</span>
       </button>
       <button class="tab-btn" data-tab="privacy" type="button">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
         </svg>
-        <span>Privacidade</span>
+        <span class="tab-label">Privacidade</span>
       </button>
     </nav>
   </div>
 
+  <!-- Appearance Bottom Sheet -->
+  <div id="appearanceSheet" class="ios-sheet-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="appearanceSheetTitle" aria-hidden="true">
+    <div class="ios-sheet" data-detent="medium">
+      <button class="ios-sheet-grabber" type="button" aria-label="Alternar altura do painel"></button>
+      <div class="sheet-header">
+        <h2 id="appearanceSheetTitle" class="type-title3">Aparência</h2>
+        <button class="btn btn-icon btn-plain" type="button" data-close-sheet="appearanceSheet" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="ios-group ios-sheet-inner">
+        <div class="ios-row appearance-row">
+          <span class="type-headline">Tema</span>
+          <div class="ios-segmented" role="group" aria-label="Tema">
+            <button class="ios-segment-btn" type="button" data-theme-choice="system" aria-pressed="true">Sistema</button>
+            <button class="ios-segment-btn" type="button" data-theme-choice="light" aria-pressed="false">Claro</button>
+            <button class="ios-segment-btn" type="button" data-theme-choice="dark" aria-pressed="false">Escuro</button>
+          </div>
+        </div>
+
+        <div class="ios-row appearance-slider-row">
+          <div class="appearance-slider-head">
+            <label class="type-headline" for="sheetGlassRange">Opacidade do vidro</label>
+            <span class="type-footnote text-secondary" data-glass-value>55%</span>
+          </div>
+          <input
+            id="sheetGlassRange"
+            class="ios-range"
+            type="range"
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.55"
+            data-glass-slider
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/ui-shell.js"></script>
   <script type="module" src="/phone-app.js"></script>
 </body>
 </html>
