@@ -28,6 +28,7 @@
    2. Typography Utility Classes
    -------------------------------------------------------------------------- */
 .type-large-title {
+  margin: 0;
   font-family: var(--font-display);
   font-size: var(--text-large-title-size);
   line-height: var(--text-large-title-lh);
@@ -36,6 +37,7 @@
 }
 
 .type-title1 {
+  margin: 0;
   font-family: var(--font-display);
   font-size: var(--text-title1-size);
   line-height: var(--text-title1-lh);
@@ -44,6 +46,7 @@
 }
 
 .type-title2 {
+  margin: 0;
   font-family: var(--font-display);
   font-size: var(--text-title2-size);
   line-height: var(--text-title2-lh);
@@ -52,6 +55,7 @@
 }
 
 .type-title3 {
+  margin: 0;
   font-family: var(--font-display);
   font-size: var(--text-title3-size);
   line-height: var(--text-title3-lh);
@@ -60,6 +64,7 @@
 }
 
 .type-headline {
+  margin: 0;
   font-family: var(--font-sans);
   font-size: var(--text-headline-size);
   line-height: var(--text-headline-lh);
@@ -68,6 +73,7 @@
 }
 
 .type-body {
+  margin: 0;
   font-family: var(--font-sans);
   font-size: var(--text-body-size);
   line-height: var(--text-body-lh);
@@ -76,6 +82,7 @@
 }
 
 .type-callout {
+  margin: 0;
   font-family: var(--font-sans);
   font-size: var(--text-callout-size);
   line-height: var(--text-callout-lh);
@@ -84,6 +91,7 @@
 }
 
 .type-subheadline {
+  margin: 0;
   font-family: var(--font-sans);
   font-size: var(--text-subheadline-size);
   line-height: var(--text-subheadline-lh);
@@ -92,6 +100,7 @@
 }
 
 .type-footnote {
+  margin: 0;
   font-family: var(--font-sans);
   font-size: var(--text-footnote-size);
   line-height: var(--text-footnote-lh);
@@ -100,6 +109,7 @@
 }
 
 .type-caption1 {
+  margin: 0;
   font-family: var(--font-sans);
   font-size: var(--text-caption1-size);
   line-height: var(--text-caption1-lh);
@@ -108,6 +118,7 @@
 }
 
 .type-caption2 {
+  margin: 0;
   font-family: var(--font-sans);
   font-size: var(--text-caption2-size);
   line-height: var(--text-caption2-lh);
@@ -260,7 +271,7 @@
 .ios-navbar {
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 120;
 }
 
 .ios-navbar-bar {
@@ -268,8 +279,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  min-height: calc(var(--touch-min) + var(--space-2));
-  padding: env(safe-area-inset-top) var(--space-4) var(--space-2);
+  min-height: var(--touch-min);
+  padding: calc(var(--space-2) + env(safe-area-inset-top)) var(--space-4) var(--space-2);
   background: transparent;
   border-bottom: var(--glass-border-width) solid transparent;
   transition:
@@ -318,7 +329,7 @@
 }
 
 .ios-large-header {
-  padding: var(--space-2) var(--space-4) var(--space-3);
+  padding: 0 0 var(--space-4);
 }
 
 /* --------------------------------------------------------------------------
@@ -330,7 +341,7 @@
   bottom: calc(var(--space-3) + env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
-  z-index: 30;
+  z-index: 150;
   display: flex;
   align-items: center;
   justify-content: space-around;
@@ -502,7 +513,8 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: 500;
+  isolation: isolate;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -532,8 +544,7 @@
   transform: translateY(0);
   transition:
     transform var(--dur-base) var(--ease-spring-snappy),
-    opacity var(--dur-base) var(--ease-spring),
-    max-height var(--dur-base) var(--ease-spring-snappy);
+    opacity var(--dur-base) var(--ease-spring);
 }
 
 .ios-sheet[data-detent="medium"],
@@ -551,7 +562,7 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 28px;
+  min-height: var(--touch-min);
   padding: 0;
   margin: 0 0 var(--space-1);
   border: 0;

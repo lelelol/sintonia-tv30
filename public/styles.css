@@ -184,7 +184,7 @@ select {
   line-height: var(--text-subheadline-lh);
   text-align: center;
   pointer-events: none;
-  z-index: 8;
+  z-index: 20;
 }
 
 .tv-vod-banner {
@@ -192,7 +192,7 @@ select {
   top: var(--space-3);
   left: var(--space-3);
   right: var(--space-3);
-  z-index: 12;
+  z-index: 30;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -213,7 +213,8 @@ select {
   align-items: center;
   justify-content: center;
   padding: var(--space-5);
-  z-index: 20;
+  z-index: 100;
+  isolation: isolate;
 }
 
 .tv-overlay-card {
@@ -297,7 +298,8 @@ select {
   width: 296px;
   border-radius: var(--radius-popover);
   padding: var(--pad-popover);
-  z-index: 45;
+  z-index: 300;
+  isolation: isolate;
   text-align: center;
   color: var(--color-label);
 }
@@ -457,7 +459,7 @@ select {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 40;
+  z-index: 200;
   transition:
     transform var(--dur-fast) var(--ease-spring),
     opacity var(--dur-fast) var(--ease-spring);
@@ -474,7 +476,8 @@ select {
   width: 268px;
   border-radius: var(--radius-popover);
   padding: var(--pad-popover);
-  z-index: 45;
+  z-index: 300;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
@@ -584,22 +587,132 @@ select {
 }
 
 @media (min-width: 768px) {
-  body.is-phone-page:not(.is-embedded) .phone-wrap {
+  body.phone-page:not(.is-embedded) .phone-wrap {
     max-width: 680px;
     margin-left: calc(232px + var(--space-8));
     margin-right: var(--space-6);
   }
 }
 
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-capsule);
+  background-color: var(--color-tertiary-fill);
+  color: var(--color-secondary-label);
+  font-size: var(--text-caption1-size);
+  font-weight: var(--text-headline-weight);
+  line-height: var(--text-caption1-lh);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pill.active {
+  background-color: var(--color-tint-soft);
+  color: var(--color-tint);
+}
+
+.pill.pending {
+  background-color: var(--color-orange-bg);
+  color: var(--color-orange-text);
+}
+
+.phone-section,
+.phone-tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
 .pairing-hero {
+  background-color: var(--color-secondary-grouped-background);
   text-align: center;
-  padding: var(--space-9) var(--space-2) var(--space-6);
+  padding: 0;
+}
+
+.pairing-hero-body,
+.pairing-pending-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-5);
+  text-align: center;
+}
+
+.pairing-hero-body .btn {
+  margin-top: var(--space-2);
+}
+
+.catchup-hero-body,
+.catchup-summary-body,
+.adv-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.phone-subsection,
+.live-strip-group,
+.catchup-hero-group,
+.catchup-summary-group {
+  margin-bottom: var(--space-4);
+}
+
+.catchup-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.chat-search-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.appearance-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+
+.appearance-slider-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+
+.appearance-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.privacy-actions {
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-4);
 }
 
 .pairing-icon-wrap {
   width: 56px;
   height: 56px;
-  margin: 0 auto var(--space-4);
+  margin: 0 0 var(--space-1);
   border-radius: var(--radius-card-inner);
   background-color: var(--color-secondary-grouped-background);
   border: var(--glass-border-width) solid var(--color-separator);

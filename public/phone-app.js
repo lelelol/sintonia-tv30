@@ -659,7 +659,7 @@ function renderAskResponse(loadingDiv, { grounded, answer, actions, sources }) {
     const b = document.createElement('button');
     b.type = 'button';
     const isSeek = act.type === 'seekTo' || act.type === 'seek';
-    b.className = isSeek ? 'btn btn-sm' : 'btn btn-coral btn-sm';
+    b.className = isSeek ? 'btn btn-tinted btn-sm' : 'btn btn-filled btn-sm';
     b.textContent = act.label;
     b.addEventListener('click', () => {
       if (isSeek) {
