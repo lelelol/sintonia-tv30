@@ -16,15 +16,22 @@
       "genre": "Telejornalismo",
       "status": "AO_VIVO",
       "rating": "Livre",
-      "accessibility": ["Legenda TTML", "Libras (sob demanda)", "Audiodescrição (sob demanda)"],
-      "synopsis": "As principais notícias de política, tecnologia DTV+, cultura, esportes e previsão do tempo em Minas Gerais e no Brasil.",
-      "cast": ["Âncora Estúdio Rede Sintonia", "Marina Vasconcelos (entrevistada)"],
+      "accessibility": [
+        "Legenda TTML",
+        "Libras (sob demanda)",
+        "Audiodescrição (sob demanda)"
+      ],
+      "synopsis": "As principais notícias de política, economia, tecnologia DTV+, cidades, cultura, saúde, educação, esportes e previsão do tempo em Minas Gerais e no Brasil.",
+      "cast": [
+        "Âncora Estúdio Rede Sintonia",
+        "Marina Vasconcelos (entrevistada)"
+      ],
       "deepLink": "sintonia://live/jornal-sintonia"
     },
     {
       "id": "epg-horizonte-minas",
       "programId": "cat-horizonte-minas",
-      "title": "Horizonte de Minas",
+      "title": "Horizonte de Minas — Capítulo 118",
       "startTime": "21:00",
       "endTime": "22:15",
       "startTimeIso": "2026-12-18T21:00:00-03:00",
@@ -32,9 +39,17 @@
       "genre": "Novela / Drama",
       "status": "A_SEGUIR",
       "rating": "12 anos",
-      "accessibility": ["Legenda TTML", "Audiodescrição"],
-      "synopsis": "Capítulo decisivo da novela das nove: a engenheira Clara (Marina Vasconcelos) descobre o esquema envolvendo as terras da ferrovia e precisa decidir se entrega o dossiê ao Ministério Público.",
-      "cast": ["Marina Vasconcelos (Clara)", "Eduardo Alencar (Henrique)", "Sônia Braga Neves (Dona Marta)"],
+      "accessibility": [
+        "Legenda TTML",
+        "Audiodescrição"
+      ],
+      "synopsis": "Capítulo decisivo da novela das nove: a engenheira Clara (Marina Vasconcelos) encontra o dossiê das terras da ferrovia, Henrique confronta o pai, Seu Otávio, e Clara precisa decidir se procura o Ministério Público.",
+      "cast": [
+        "Marina Vasconcelos (Clara)",
+        "Eduardo Alencar (Henrique)",
+        "Sônia Braga Neves (Dona Marta)",
+        "Geraldo Pimentel (Seu Otávio)"
+      ],
       "deepLink": "sintonia://vod/horizonte-de-minas"
     },
     {
@@ -48,9 +63,14 @@
       "genre": "Cinema Brasileiro / Drama Histórico",
       "status": "PROGRAMADO",
       "rating": "14 anos",
-      "accessibility": ["Legenda TTML"],
+      "accessibility": [
+        "Legenda TTML"
+      ],
       "synopsis": "Longa-metragem premiado que retrata a construção da ferrovia ligando a Zona da Mata mineira ao litoral no início do século XX, com Marina Vasconcelos no papel de Beatriz.",
-      "cast": ["Marina Vasconcelos (Beatriz)", "Caio Junqueira Filho (Antônio)"],
+      "cast": [
+        "Marina Vasconcelos (Beatriz)",
+        "Caio Junqueira Filho (Antônio)"
+      ],
       "deepLink": "sintonia://vod/estrada-de-ferro"
     },
     {
@@ -64,9 +84,15 @@
       "genre": "Entrevistas e Debates",
       "status": "PROGRAMADO",
       "rating": "Livre",
-      "accessibility": ["Legenda TTML", "Libras"],
+      "accessibility": [
+        "Legenda TTML",
+        "Libras"
+      ],
       "synopsis": "Especial sobre transição energética, PL 418/2026 de energia solar residencial e o futuro da televisão aberta interativa com o padrão DTV+.",
-      "cast": ["Senador Carlos Mendes", "Ministra Helena Duarte"],
+      "cast": [
+        "Senador Carlos Mendes",
+        "Ministra Helena Duarte"
+      ],
       "deepLink": "sintonia://vod/debate-brasil-30"
     },
     {
@@ -80,9 +106,14 @@
       "genre": "Esportes",
       "status": "PROGRAMADO",
       "rating": "Livre",
-      "accessibility": ["Legenda TTML"],
+      "accessibility": [
+        "Legenda TTML"
+      ],
       "synopsis": "Análise completa da vitória do Atlético-MG sobre o Cruzeiro por 2 a 1 no Mineirão e projeção para a semifinal da Copa do Brasil.",
-      "cast": ["Lucas Rocha (convidado)", "Equipe Esportes Sintonia"],
+      "cast": [
+        "Lucas Rocha (convidado)",
+        "Equipe Esportes Sintonia"
+      ],
       "deepLink": "sintonia://vod/mesa-redonda-mineira"
     }
   ]

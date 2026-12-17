@@ -21,7 +21,7 @@
       ],
       "synopsis": "Recapitulação oficial antes do capítulo das 21h00: Clara (Marina Vasconcelos) encontra os documentos originais da companhia e enfrenta Henrique na sede da fazenda.",
       "deepLink": "sintonia://vod/horizonte-de-minas",
-      "sceneRef": "cena-03",
+      "sceneRef": "cena-05",
       "sceneRefs": [
         "cena-03",
         "cena-05"
@@ -47,7 +47,7 @@
       ],
       "synopsis": "Série documental da Rede Sintonia sobre as cidades históricas e comunidades da Serra da Mantiqueira, com narração original da atriz Marina Vasconcelos.",
       "deepLink": "sintonia://vod/raizes-da-serra",
-      "sceneRef": "cena-03",
+      "sceneRef": "cena-05",
       "sceneRefs": [
         "cena-03"
       ],
@@ -73,7 +73,7 @@
       ],
       "synopsis": "Drama histórico exibido às 22h15 no Cine Nacional. Marina Vasconcelos interpreta Beatriz, professora que documenta a chegada dos trilhos a Juiz de Fora.",
       "deepLink": "sintonia://vod/estrada-de-ferro",
-      "sceneRef": "cena-05",
+      "sceneRef": "cena-09",
       "sceneRefs": [
         "cena-03",
         "cena-05"
@@ -125,7 +125,7 @@
       ],
       "synopsis": "Documentário curto mostrando como a norma ABNT NBR 25608 conecta receptores de TV aberta a smartphones para oferecer acessibilidade, resumos com IA e interatividade.",
       "deepLink": "sintonia://vod/por-dentro-tv30",
-      "sceneRef": "cena-02",
+      "sceneRef": "cena-03",
       "sceneRefs": [
         "cena-02"
       ],
@@ -153,7 +153,7 @@
       ],
       "synopsis": "Compacto completo com os gols de Lucas Rocha (18' 1T), Mateus Silva (2T) e Rafael Costa diante de 54 mil torcedores no Mineirão.",
       "deepLink": "sintonia://vod/classico-mineiro-2x1",
-      "sceneRef": "cena-04",
+      "sceneRef": "cena-08",
       "sceneRefs": [
         "cena-04"
       ],
@@ -205,7 +205,7 @@
       ],
       "synopsis": "Comentários táticos sobre o Clássico Mineiro e preparação para a semifinal da Copa do Brasil.",
       "deepLink": "sintonia://vod/mesa-redonda-mineira",
-      "sceneRef": "cena-04",
+      "sceneRef": "cena-08",
       "sceneRefs": [
         "cena-04"
       ],

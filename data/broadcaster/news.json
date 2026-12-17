@@ -8,7 +8,13 @@
       "title": "Senador Carlos Mendes protocola PL 418/2026 para crédito de energia solar residencial",
       "summary": "Projeto cria linha de financiamento subsidiado para instalação de painéis fotovoltaicos em residências de baixa e média renda em Minas Gerais.",
       "body": "O senador Carlos Mendes protocolou nesta semana o Projeto de Lei 418/2026, prevendo redução de juros e carência de 12 meses para famílias mineiras que instalarem sistemas de microgeração solar. A ministra de Energia, Helena Duarte, declarou que o ministério conclui na próxima semana o estudo técnico sobre a capacidade da rede elétrica estadual para absorver a nova demanda.",
-      "entities": ["Carlos Mendes", "Helena Duarte", "PL 418/2026", "Minas Gerais", "energia solar"],
+      "entities": [
+        "Carlos Mendes",
+        "Helena Duarte",
+        "PL 418/2026",
+        "Minas Gerais",
+        "energia solar"
+      ],
       "sourceLabel": "Agência Rede Sintonia · Política"
     },
     {
@@ -18,7 +24,15 @@
       "title": "TV 3.0 (DTV+) inicia testes de interatividade com segunda tela em Minas Gerais",
       "summary": "Após transmissões em Brasília, Rio de Janeiro e São Paulo, emissoras iniciam pilotos da norma ABNT NBR 25608 em território mineiro.",
       "body": "A evolução da televisão aberta brasileira, conhecida como TV 3.0 ou DTV+, entrou em fase de testes em Minas Gerais após as primeiras ativações em Brasília, Rio de Janeiro e São Paulo. Baseada na norma ABNT NBR 25608 (Anexo C), a tecnologia permite que aplicativos em smartphones (companion devices) se pareiem ao receptor da sala usando access token e bind token para entregar acessibilidade sob demanda, legendas TTML e serviços interativos.",
-      "entities": ["TV 3.0", "DTV+", "ABNT NBR 25608", "Minas Gerais", "Brasília", "Rio de Janeiro", "São Paulo"],
+      "entities": [
+        "TV 3.0",
+        "DTV+",
+        "ABNT NBR 25608",
+        "Minas Gerais",
+        "Brasília",
+        "Rio de Janeiro",
+        "São Paulo"
+      ],
       "sourceLabel": "Editoria de Tecnologia Rede Sintonia"
     },
     {
@@ -28,7 +42,12 @@
       "title": "Marina Vasconcelos destaca papel de Clara em Horizonte de Minas e narra Raízes da Serra",
       "summary": "Atriz comentou a virada dramática da novela das 21h00 e a estreia de seu novo trabalho documental no catálogo da emissora.",
       "body": "Em entrevista exclusiva ao Jornal Sintonia 3.0, Marina Vasconcelos adiantou que o capítulo das 21h00 de Horizonte de Minas marca o confronto definitivo entre sua personagem Clara e o empresário Henrique. Além da novela, Marina também pode ser vista no filme Estrada de Ferro (22h15 no Cine Nacional) e ouvida como narradora do documentário Raízes da Serra, disponível sob demanda.",
-      "entities": ["Marina Vasconcelos", "Horizonte de Minas", "Raízes da Serra", "Estrada de Ferro"],
+      "entities": [
+        "Marina Vasconcelos",
+        "Horizonte de Minas",
+        "Raízes da Serra",
+        "Estrada de Ferro"
+      ],
       "sourceLabel": "Gshow / Cultura Rede Sintonia"
     },
     {
@@ -38,7 +57,15 @@
       "title": "Atlético-MG supera Cruzeiro por 2 a 1 no Mineirão antes da Copa do Brasil",
       "summary": "Com gols de Lucas Rocha e Mateus Silva, Galo vence clássico com 54 mil torcedores presentes; Rafael Costa marcou para a Raposa.",
       "body": "Em partida válida pelo Campeonato Brasileiro, o Atlético-MG derrotou o Cruzeiro por 2 a 1 no estádio Mineirão, em Belo Horizonte, diante de 54 mil torcedores. Lucas Rocha abriu o placar aos 18 minutos do primeiro tempo e Mateus Silva ampliou na etapa final. Rafael Costa diminuiu para o Cruzeiro. As equipes voltam a campo na próxima semana pela semifinal da Copa do Brasil.",
-      "entities": ["Atlético-MG", "Cruzeiro", "Mineirão", "Lucas Rocha", "Mateus Silva", "Rafael Costa", "Copa do Brasil"],
+      "entities": [
+        "Atlético-MG",
+        "Cruzeiro",
+        "Mineirão",
+        "Lucas Rocha",
+        "Mateus Silva",
+        "Rafael Costa",
+        "Copa do Brasil"
+      ],
       "sourceLabel": "Esportes Rede Sintonia"
     },
     {
@@ -48,8 +75,79 @@
       "title": "Frente fria muda o tempo no Sudeste; Juiz de Fora tem previsão de chuva à tarde",
       "summary": "Temperaturas na Zona da Mata variam entre 17°C e 25°C nesta sexta-feira com aumento de nebulosidade.",
       "body": "A chegada de uma frente fria ao Sudeste aumenta a instabilidade em Minas Gerais. Para Juiz de Fora, a meteorologia da Rede Sintonia prevê mínima de 17°C ao amanhecer, máxima de 25°C e pancadas de chuva isoladas no período da tarde.",
-      "entities": ["Juiz de Fora", "Sudeste", "Minas Gerais", "frente fria", "17°C", "25°C"],
+      "entities": [
+        "Juiz de Fora",
+        "Sudeste",
+        "Minas Gerais",
+        "frente fria",
+        "17°C",
+        "25°C"
+      ],
       "sourceLabel": "Meteorologia Rede Sintonia"
+    },
+    {
+      "id": "news-06",
+      "category": "Economia",
+      "publishedAt": "2026-12-18T18:40:00-03:00",
+      "title": "Zona da Mata deve colher a maior safra de café em dez anos",
+      "summary": "Cooperativa Mata Viva projeta colheita 18% maior e preço médio de R$ 1.200 por saca.",
+      "body": "A Cooperativa Mata Viva, que reúne produtores da Zona da Mata mineira, estima que a safra de café deste ano será a maior da década. Segundo a presidente da cooperativa, Juliana Prates, o tempo mais seco em novembro permitiu antecipar a colheita, e parte da produção já está negociada para exportação à Europa.",
+      "entities": [
+        "café",
+        "Zona da Mata",
+        "Cooperativa Mata Viva",
+        "Juliana Prates",
+        "exportação"
+      ],
+      "sourceLabel": "Agência Rede Sintonia · Economia"
+    },
+    {
+      "id": "news-07",
+      "category": "Cidades",
+      "publishedAt": "2026-12-18T17:30:00-03:00",
+      "title": "Juiz de Fora entrega ciclovia de 6 km na Avenida Rio Branco",
+      "summary": "Nova ciclovia liga o Alto dos Passos à estação ferroviária e tem 12 pontos de bicicletas compartilhadas.",
+      "body": "A Prefeitura de Juiz de Fora inaugurou a ciclovia da Avenida Rio Branco, com 6 km de extensão. O secretário de Mobilidade Urbana, André Paiva, informou que agentes de trânsito vão orientar motoristas e ciclistas nos cruzamentos durante as duas primeiras semanas de funcionamento.",
+      "entities": [
+        "Juiz de Fora",
+        "Avenida Rio Branco",
+        "André Paiva",
+        "ciclovia",
+        "mobilidade urbana"
+      ],
+      "sourceLabel": "Agência Rede Sintonia · Cidades"
+    },
+    {
+      "id": "news-08",
+      "category": "Saúde",
+      "publishedAt": "2026-12-18T16:50:00-03:00",
+      "title": "Vacinação contra a gripe é prorrogada até 20 de dezembro em Minas",
+      "summary": "Cobertura entre idosos está em 62%, abaixo da meta de 90%.",
+      "body": "O governo de Minas Gerais prorrogou a campanha de vacinação contra a gripe até 20 de dezembro. A secretária estadual de Saúde, Renata Lacerda, pediu que idosos e pessoas com doenças crônicas procurem os postos de saúde levando documento com foto e o cartão de vacinação.",
+      "entities": [
+        "Renata Lacerda",
+        "vacinação",
+        "gripe",
+        "Minas Gerais",
+        "postos de saúde"
+      ],
+      "sourceLabel": "Agência Rede Sintonia · Saúde"
+    },
+    {
+      "id": "news-09",
+      "category": "Educação",
+      "publishedAt": "2026-12-18T15:20:00-03:00",
+      "title": "14 escolas estaduais de Juiz de Fora terão laboratórios de robótica",
+      "summary": "Alunos vão montar os próprios robôs e disputar uma olimpíada estadual em junho.",
+      "body": "A partir de fevereiro, 14 escolas estaduais de Juiz de Fora passam a contar com laboratórios de robótica e programação. A diretora regional de ensino, Paula Siqueira, afirmou que a primeira turma da Zona Norte já construiu um braço robótico que separa material reciclável.",
+      "entities": [
+        "robótica",
+        "escolas estaduais",
+        "Juiz de Fora",
+        "Paula Siqueira",
+        "olimpíada de robótica"
+      ],
+      "sourceLabel": "Agência Rede Sintonia · Educação"
     }
   ]
 }

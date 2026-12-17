@@ -2,9 +2,16 @@
 <tt xml:lang="pt-BR" xmlns="http://www.w3.org/ns/ttml" xmlns:ttp="http://www.w3.org/ns/ttml#parameter" xmlns:tts="http://www.w3.org/ns/ttml#styling" xmlns:ttm="http://www.w3.org/ns/ttml#metadata" xmlns:sintonia="urn:rede-sintonia:ttml:ext:1" ttp:profile="http://www.w3.org/ns/ttml/profile/imsc1/text" ttp:timeBase="media">
   <head>
     <metadata>
-      <ttm:title>Jornal Sintonia 3.0 — Edição da Noite</ttm:title>
-      <ttm:agent xml:id="ancora" type="person"><ttm:name type="alias">Âncora</ttm:name></ttm:agent>
-      <ttm:agent xml:id="reporter" type="person"><ttm:name type="alias">Repórter</ttm:name></ttm:agent>
+      <ttm:title>Rede Sintonia 3.0 — Sinal ao vivo</ttm:title>
+      <ttm:agent xml:id="agent1" type="person"><ttm:name type="alias">Âncora</ttm:name></ttm:agent>
+      <ttm:agent xml:id="agent2" type="person"><ttm:name type="alias">Repórter</ttm:name></ttm:agent>
+      <ttm:agent xml:id="agent3" type="person"><ttm:name type="alias">Marina Vasconcelos</ttm:name></ttm:agent>
+      <ttm:agent xml:id="agent4" type="person"><ttm:name type="alias">Locutor</ttm:name></ttm:agent>
+      <ttm:agent xml:id="agent5" type="person"><ttm:name type="alias">Narrador</ttm:name></ttm:agent>
+      <ttm:agent xml:id="agent6" type="person"><ttm:name type="alias">Clara</ttm:name></ttm:agent>
+      <ttm:agent xml:id="agent7" type="person"><ttm:name type="alias">Henrique</ttm:name></ttm:agent>
+      <ttm:agent xml:id="agent8" type="person"><ttm:name type="alias">Dona Marta</ttm:name></ttm:agent>
+      <ttm:agent xml:id="agent9" type="person"><ttm:name type="alias">Seu Otávio</ttm:name></ttm:agent>
     </metadata>
     <styling>
       <style xml:id="sDefault" tts:fontFamily="proportionalSansSerif" tts:fontSize="100%" tts:textAlign="center" tts:color="#FFFFFF" tts:backgroundColor="#000000CC"/>
@@ -15,18 +22,52 @@
   </head>
   <body region="rBottom" style="sDefault">
     <div>
-      <p xml:id="cue-001" begin="00:00:00.000" end="00:00:10.288" ttm:agent="ancora" ttm:role="dialog" sintonia:scene="cena-01">Boa noite! Começa agora o Jornal Sintonia três ponto zero, edição da noite, com transmissão híbrida DTV Mais.</p>
-      <p xml:id="cue-002" begin="00:00:10.638" end="00:00:24.339" ttm:agent="ancora" ttm:role="dialog" sintonia:scene="cena-01">Em Brasília, o senador Carlos Mendes apresentou o Projeto de Lei quatrocentos e dezoito de dois mil e vinte e seis, que amplia o crédito para energia solar residencial em Minas Gerais.</p>
-      <p xml:id="cue-003" begin="00:00:24.689" end="00:00:37.116" ttm:agent="reporter" ttm:role="dialog" sintonia:scene="cena-01">A ministra de Energia, Helena Duarte, afirmou que o ministério conclui na próxima semana o estudo técnico sobre o impacto da microgeração na rede elétrica estadual.</p>
-      <p xml:id="cue-004" begin="00:00:37.466" end="00:00:50.903" ttm:agent="ancora" ttm:role="dialog" sintonia:scene="cena-02">Na tecnologia, após a estreia em Brasília, Rio e São Paulo, a TV três ponto zero, conhecida como DTV Mais, inicia testes de interatividade em Minas Gerais.</p>
-      <p xml:id="cue-005" begin="00:00:51.253" end="00:01:03.000" ttm:agent="reporter" ttm:role="dialog" sintonia:scene="cena-02">O padrão brasileiro definido na norma ABNT NBR vinte e cinco mil seiscentos e oito permite que o celular atue como segunda tela sincronizada à televisão.</p>
-      <p xml:id="cue-006" begin="00:01:03.350" end="00:01:15.047" ttm:agent="reporter" ttm:role="dialog" sintonia:scene="cena-02">Com isso, recursos de acessibilidade, resumos sob demanda e consultas ao catálogo da emissora chegam diretamente ao smartphone de cada espectador.</p>
-      <p xml:id="cue-007" begin="00:01:15.397" end="00:01:28.819" ttm:agent="ancora" ttm:role="dialog" sintonia:scene="cena-03">Na cultura, a atriz Marina Vasconcelos conversou com nossa equipe sobre o capítulo decisivo da novela Horizonte de Minas, que vai ao ar logo depois do jornal, às vinte e uma horas.</p>
-      <p xml:id="cue-008" begin="00:01:29.169" end="00:01:41.566" ttm:agent="reporter" ttm:role="dialog" sintonia:scene="cena-03">Marina interpreta a engenheira Clara na trama das nove e também assina a narração do documentário Raízes da Serra, já disponível no catálogo sob demanda da Rede Sintonia.</p>
-      <p xml:id="cue-009" begin="00:01:41.916" end="00:01:54.198" ttm:agent="ancora" ttm:role="dialog" sintonia:scene="cena-04">No esporte, clássico movimentado no Mineirão pelo Campeonato Brasileiro: o Atlético Mineiro venceu o Cruzeiro por dois a um diante de cinquenta e quatro mil torcedores.</p>
-      <p xml:id="cue-010" begin="00:01:54.548" end="00:02:07.399" ttm:agent="reporter" ttm:role="dialog" sintonia:scene="cena-04">Lucas Rocha abriu o placar aos dezoito minutos e Mateus Silva ampliou no segundo tempo. Rafael Costa descontou para o Cruzeiro antes da semifinal da Copa do Brasil.</p>
-      <p xml:id="cue-011" begin="00:02:07.749" end="00:02:21.826" ttm:agent="ancora" ttm:role="dialog" sintonia:scene="cena-05">Na previsão do tempo, uma frente fria avança pelo Sudeste. Em Juiz de Fora, a sexta-feira terá mínima de dezessete graus, máxima de vinte e cinco e pancadas de chuva à tarde.</p>
-      <p xml:id="cue-012" begin="00:02:22.176" end="00:02:36.243" ttm:agent="ancora" ttm:role="dialog" sintonia:scene="cena-05">Agradecemos a sua sintonia! Fique agora com o capítulo inédito de Horizonte de Minas às vinte e uma horas e, às vinte e duas e quinze, o filme Estrada de Ferro no Cine Nacional.</p>
+      <p xml:id="cue-001" begin="00:00:00.000" end="00:00:10.887" ttm:agent="agent1" ttm:role="dialog" sintonia:scene="cena-01">Boa noite! Começa agora o Jornal Sintonia 3.0, edição da noite, com transmissão híbrida DTV+.</p>
+      <p xml:id="cue-002" begin="00:00:11.237" end="00:00:25.754" ttm:agent="agent1" ttm:role="dialog" sintonia:scene="cena-01">Em Brasília, o senador Carlos Mendes apresentou o Projeto de Lei 418/2026, que amplia o crédito para energia solar residencial em Minas Gerais.</p>
+      <p xml:id="cue-003" begin="00:00:26.104" end="00:00:38.474" ttm:agent="agent2" ttm:role="dialog" sintonia:scene="cena-01">A ministra de Energia, Helena Duarte, afirmou que o ministério conclui na próxima semana o estudo técnico sobre o impacto da microgeração na rede elétrica estadual.</p>
+      <p xml:id="cue-004" begin="00:00:38.824" end="00:00:49.502" ttm:agent="agent1" ttm:role="dialog" sintonia:scene="cena-02">Na economia, a safra de café da Zona da Mata mineira deve ser a maior dos últimos dez anos, segundo a Cooperativa Mata Viva.</p>
+      <p xml:id="cue-005" begin="00:00:49.852" end="00:01:00.440" ttm:agent="agent2" ttm:role="dialog" sintonia:scene="cena-02">A presidente da cooperativa, Juliana Prates, estima colheita 18% maior e preço médio de R$ 1.200 por saca.</p>
+      <p xml:id="cue-006" begin="00:01:00.790" end="00:01:09.185" ttm:agent="agent2" ttm:role="dialog" sintonia:scene="cena-02">Com o tempo mais seco em novembro, os produtores anteciparam a colheita e já negociam a exportação para a Europa.</p>
+      <p xml:id="cue-007" begin="00:01:09.535" end="00:01:23.773" ttm:agent="agent1" ttm:role="dialog" sintonia:scene="cena-03">Na tecnologia, após a estreia em Brasília, Rio e São Paulo, a TV 3.0, conhecida como DTV+, inicia testes de interatividade em Minas Gerais.</p>
+      <p xml:id="cue-008" begin="00:01:24.123" end="00:01:36.365" ttm:agent="agent2" ttm:role="dialog" sintonia:scene="cena-03">O padrão brasileiro, definido na norma ABNT NBR 25608, permite que o celular atue como segunda tela sincronizada à televisão.</p>
+      <p xml:id="cue-009" begin="00:01:36.715" end="00:01:46.123" ttm:agent="agent2" ttm:role="dialog" sintonia:scene="cena-03">Com isso, resumos sob demanda e consultas ao catálogo da emissora chegam diretamente ao smartphone de cada espectador.</p>
+      <p xml:id="cue-010" begin="00:01:46.473" end="00:01:56.999" ttm:agent="agent1" ttm:role="dialog" sintonia:scene="cena-04">Em Juiz de Fora, a prefeitura entregou nesta sexta-feira a nova ciclovia da Avenida Rio Branco, com 6 km de extensão.</p>
+      <p xml:id="cue-011" begin="00:01:57.349" end="00:02:09.845" ttm:agent="agent2" ttm:role="dialog" sintonia:scene="cena-04">O secretário de Mobilidade Urbana, André Paiva, informou que a ciclovia liga o Alto dos Passos à estação ferroviária, com 12 pontos de bicicletas compartilhadas.</p>
+      <p xml:id="cue-012" begin="00:02:10.195" end="00:02:18.780" ttm:agent="agent2" ttm:role="dialog" sintonia:scene="cena-04">Nas duas primeiras semanas, agentes de trânsito vão orientar motoristas e ciclistas nos cruzamentos da avenida.</p>
+      <p xml:id="cue-013" begin="00:02:19.130" end="00:02:31.038" ttm:agent="agent1" ttm:role="dialog" sintonia:scene="cena-05">Na cultura, a atriz Marina Vasconcelos conversou com nossa equipe sobre o capítulo decisivo de Horizonte de Minas, que vai ao ar logo depois do jornal.</p>
+      <p xml:id="cue-014" begin="00:02:31.388" end="00:02:40.294" ttm:agent="agent3" ttm:role="dialog" sintonia:scene="cena-05">A Clara vai ter que escolher entre o amor e a verdade. É o capítulo que eu mais esperei para gravar.</p>
+      <p xml:id="cue-015" begin="00:02:40.644" end="00:02:52.246" ttm:agent="agent2" ttm:role="dialog" sintonia:scene="cena-05">Marina interpreta a engenheira Clara na trama das nove e também narra o documentário Raízes da Serra, já disponível no catálogo sob demanda da Rede Sintonia.</p>
+      <p xml:id="cue-016" begin="00:02:52.596" end="00:03:00.636" ttm:agent="agent1" ttm:role="dialog" sintonia:scene="cena-06">Na saúde, o governo de Minas prorrogou até 20 de dezembro a campanha de vacinação contra a gripe.</p>
+      <p xml:id="cue-017" begin="00:03:00.986" end="00:03:12.792" ttm:agent="agent2" ttm:role="dialog" sintonia:scene="cena-06">A secretária estadual de Saúde, Renata Lacerda, disse que só 62% dos idosos se vacinaram, abaixo da meta de 90%.</p>
+      <p xml:id="cue-018" begin="00:03:13.142" end="00:03:21.951" ttm:agent="agent2" ttm:role="dialog" sintonia:scene="cena-06">A vacina está em todos os postos de saúde. Basta levar um documento com foto e o cartão de vacinação.</p>
+      <p xml:id="cue-019" begin="00:03:22.301" end="00:03:32.509" ttm:agent="agent1" ttm:role="dialog" sintonia:scene="cena-07">Na educação, 14 escolas estaduais de Juiz de Fora recebem a partir de fevereiro laboratórios de robótica e programação.</p>
+      <p xml:id="cue-020" begin="00:03:32.859" end="00:03:43.185" ttm:agent="agent2" ttm:role="dialog" sintonia:scene="cena-07">A diretora regional de ensino, Paula Siqueira, contou que os alunos vão montar os próprios robôs e disputar uma olimpíada estadual em junho.</p>
+      <p xml:id="cue-021" begin="00:03:43.535" end="00:03:52.549" ttm:agent="agent2" ttm:role="dialog" sintonia:scene="cena-07">Na Zona Norte, a primeira turma já testou o laboratório e construiu um braço robótico que separa material reciclável.</p>
+      <p xml:id="cue-022" begin="00:03:52.899" end="00:04:04.177" ttm:agent="agent1" ttm:role="dialog" sintonia:scene="cena-08">No esporte, clássico movimentado no Mineirão: o Atlético-MG venceu o Cruzeiro por 2 a 1 diante de 54 mil torcedores.</p>
+      <p xml:id="cue-023" begin="00:04:04.527" end="00:04:14.986" ttm:agent="agent2" ttm:role="dialog" sintonia:scene="cena-08">Lucas Rocha abriu o placar aos 18 minutos e Mateus Silva ampliou no segundo tempo. Rafael Costa descontou para o Cruzeiro.</p>
+      <p xml:id="cue-024" begin="00:04:15.336" end="00:04:21.818" ttm:agent="agent2" ttm:role="dialog" sintonia:scene="cena-08">Os dois times voltam a campo na quarta-feira, pela semifinal da Copa do Brasil.</p>
+      <p xml:id="cue-025" begin="00:04:22.168" end="00:04:36.036" ttm:agent="agent1" ttm:role="dialog" sintonia:scene="cena-09">Na previsão do tempo, uma frente fria avança pelo Sudeste. Em Juiz de Fora, mínima de 17 e máxima de 25 graus, com pancadas de chuva à tarde.</p>
+      <p xml:id="cue-026" begin="00:04:36.386" end="00:04:50.273" ttm:agent="agent1" ttm:role="dialog" sintonia:scene="cena-09">Obrigado pela sua sintonia! Daqui a pouco, o capítulo decisivo de Horizonte de Minas e, às 22h15, o filme Estrada de Ferro no Cine Nacional.</p>
+      <p xml:id="cue-027" begin="00:04:50.623" end="00:05:02.241" ttm:agent="agent4" ttm:role="dialog" sintonia:scene="cena-10">Hoje, em Horizonte de Minas: Clara encontra o dossiê que pode mudar o destino da ferrovia. Entregar a verdade, ou proteger quem ela ama?</p>
+      <p xml:id="cue-028" begin="00:05:02.591" end="00:05:13.188" ttm:agent="agent4" ttm:role="dialog" sintonia:scene="cena-10">Capítulo decisivo, a seguir. Perdeu a semana? O resumo está no catálogo sob demanda da Rede Sintonia.</p>
+      <p xml:id="cue-029" begin="00:05:13.538" end="00:05:25.245" ttm:agent="agent4" ttm:role="dialog" sintonia:scene="cena-11">No Cine Nacional, a construção da ferrovia que ligou a Zona da Mata ao litoral. Marina Vasconcelos e Caio Junqueira Filho em Estrada de Ferro.</p>
+      <p xml:id="cue-030" begin="00:05:25.595" end="00:05:30.586" ttm:agent="agent4" ttm:role="dialog" sintonia:scene="cena-11">Hoje, às 22h15, depois da novela.</p>
+      <p xml:id="cue-031" begin="00:05:30.936" end="00:05:43.140" ttm:agent="agent4" ttm:role="dialog" sintonia:scene="cena-12">Depois do filme, o Debate Brasil 3.0 recebe o senador Carlos Mendes e a ministra Helena Duarte para falar de energia solar e conectividade.</p>
+      <p xml:id="cue-032" begin="00:05:43.490" end="00:05:55.623" ttm:agent="agent4" ttm:role="dialog" sintonia:scene="cena-12">E a Mesa Redonda Mineira analisa a vitória do Atlético com o artilheiro Lucas Rocha. Rede Sintonia: a sua TV, agora também no seu celular.</p>
+      <p xml:id="cue-033" begin="00:05:55.973" end="00:06:07.416" ttm:agent="agent5" ttm:role="dialog" sintonia:scene="cena-13">Anteriormente, em Horizonte de Minas: a engenheira Clara descobriu que as terras da antiga ferrovia foram vendidas com documentos falsos.</p>
+      <p xml:id="cue-034" begin="00:06:07.766" end="00:06:19.182" ttm:agent="agent5" ttm:role="dialog" sintonia:scene="cena-13">Henrique, seu noivo, jura que não sabia de nada. Mas o nome da construtora da família dele aparece em todos os contratos.</p>
+      <p xml:id="cue-035" begin="00:06:19.532" end="00:06:32.204" ttm:agent="agent6" ttm:role="dialog" sintonia:scene="cena-14">Está tudo aqui, Henrique. As assinaturas, as datas, o carimbo do cartório. Venderam a estação inteira com um papel falso.</p>
+      <p xml:id="cue-036" begin="00:06:32.554" end="00:06:41.624" ttm:agent="agent7" ttm:role="dialog" sintonia:scene="cena-14">Clara, me escuta. Se você levar isso ao Ministério Público, a construtora do meu pai acaba amanhã.</p>
+      <p xml:id="cue-037" begin="00:06:41.974" end="00:06:47.827" ttm:agent="agent6" ttm:role="dialog" sintonia:scene="cena-14">E, se eu não levar, a cidade perde a ferrovia para sempre.</p>
+      <p xml:id="cue-038" begin="00:06:48.177" end="00:06:59.566" ttm:agent="agent8" ttm:role="dialog" sintonia:scene="cena-15">Minha filha, seu avô trabalhou quarenta anos naquela estação. Ele dizia que trilho não tem dono, tem destino.</p>
+      <p xml:id="cue-039" begin="00:06:59.916" end="00:07:04.508" ttm:agent="agent6" ttm:role="dialog" sintonia:scene="cena-15">E se o destino for perder o Henrique, Dona Marta?</p>
+      <p xml:id="cue-040" begin="00:07:04.858" end="00:07:10.663" ttm:agent="agent8" ttm:role="dialog" sintonia:scene="cena-15">Quem ama de verdade não pede para a gente esconder a verdade.</p>
+      <p xml:id="cue-041" begin="00:07:11.013" end="00:07:18.548" ttm:agent="agent7" ttm:role="dialog" sintonia:scene="cena-16">O senhor sabia, pai. Cada assinatura falsa desse dossiê saiu desta sala.</p>
+      <p xml:id="cue-042" begin="00:07:18.898" end="00:07:28.528" ttm:agent="agent9" ttm:role="dialog" sintonia:scene="cena-16">Eu construí tudo isso para você, Henrique. Uma estação velha não vale o futuro da nossa família.</p>
+      <p xml:id="cue-043" begin="00:07:28.878" end="00:07:34.704" ttm:agent="agent7" ttm:role="dialog" sintonia:scene="cena-16">Então o futuro da nossa família começa amanhã, no Ministério Público.</p>
+      <p xml:id="cue-044" begin="00:07:35.054" end="00:07:42.889" ttm:agent="agent5" ttm:role="dialog" sintonia:scene="cena-17">Na manhã seguinte, sob chuva, Clara chega ao Ministério Público com o dossiê nas mãos.</p>
+      <p xml:id="cue-045" begin="00:07:43.239" end="00:07:48.412" ttm:agent="agent7" ttm:role="dialog" sintonia:scene="cena-17">Clara! Espera. Eu vou com você.</p>
+      <p xml:id="cue-046" begin="00:07:48.762" end="00:07:54.637" ttm:agent="agent5" ttm:role="dialog" sintonia:scene="cena-17">Horizonte de Minas continua amanhã, depois do Jornal Sintonia.</p>
     </div>
   </body>
 </tt>
