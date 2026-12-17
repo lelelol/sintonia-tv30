@@ -62,6 +62,35 @@ app.get('/phone', (_req, res) => res.sendFile(path.join(PUBLIC_DIR, 'phone.html'
 const tvState = new TV30ProtocolState(path.join(DATA_DIR, 'state.json'));
 const ragEngine = new BroadcasterRAG(DATA_DIR);
 
+// Relógio da emissora: o sinal ao vivo anda com o tempo real, com ou sem alguém assistindo.
+// Ao fim da grade gravada, a programação recomeça (reprise).
+tvState.playback.liveEpochMs = Date.now();
+tvState.playback.liveDurationSec = ragEngine.scenes.totalDurationSec;
+tvState.playback.durationSec = ragEngine.scenes.totalDurationSec;
+
+function liveEdgeSec() {
+  const total = ragEngine.scenes.totalDurationSec;
+  return Number((((Date.now() - tvState.playback.liveEpochMs) / 1000) % total).toFixed(2));
+}
+
+// No ao vivo só dá para voltar no tempo, nunca adiantar o que ainda não foi ao ar.
+function clampToAired(sec) {
+  return Math.min(Math.max(0, Number(sec) || 0), liveEdgeSec());
+}
+
+function livePatch(sec) {
+  const scene = ragEngine.getSceneAt(sec);
+  return {
+    mode: 'LIVE',
+    activeVod: null,
+    url: '/media/jornal_sintonia.mp4',
+    programId: scene.programId,
+    programTitle: scene.programTitle,
+    currentTimeSec: sec,
+    paused: false,
+  };
+}
+
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server });
 
@@ -110,6 +139,9 @@ function formatSec(sec) {
   return `${mm}:${ss}`;
 }
 
+// Canais abertos por handle: o celular pode reabrir o canal antes de o anterior terminar de fechar.
+const openDeviceSockets = new Map();
+
 wss.on('connection', (ws, req) => {
   const reqUrl = String(req?.url || '');
   const wsMatch = reqUrl.match(/^\/dtv\/remote-device\/ws\/([^/?#]+)/);
@@ -121,6 +153,7 @@ wss.on('connection', (ws, req) => {
       ws.close(4003, 'Handle de dispositivo remoto inválido ou inativo.');
       return;
     }
+    openDeviceSockets.set(companionHandle, (openDeviceSockets.get(companionHandle) || 0) + 1);
     broadcast('STATE_SYNC', {
       ...tvState.getSnapshot(),
       currentScene: ragEngine.getSceneAt(tvState.playback.currentTimeSec),
@@ -139,6 +172,12 @@ wss.on('connection', (ws, req) => {
 
   if (companionHandle) {
     ws.on('close', () => {
+      const remaining = (openDeviceSockets.get(companionHandle) || 1) - 1;
+      if (remaining > 0) {
+        openDeviceSockets.set(companionHandle, remaining);
+        return; // ainda há um canal aberto: continua ACTIVE
+      }
+      openDeviceSockets.delete(companionHandle);
       tvState.markWsDisconnected(companionHandle);
       broadcast('STATE_SYNC', {
         ...tvState.getSnapshot(),
@@ -455,11 +494,33 @@ app.post('/tv/player/sync', (req, res) => {
   }
   tvState.updatePlayback(req.body || {});
   const currentScene = ragEngine.getSceneAt(tvState.playback.currentTimeSec);
+  if (tvState.playback.mode === 'LIVE') {
+    tvState.updatePlayback({ programId: currentScene.programId, programTitle: currentScene.programTitle });
+  }
+  // Quanto a TV está atrás do sinal ao vivo (o celular mostra "Voltar ao ao vivo" quando passa de alguns segundos).
+  tvState.playback.behindLiveSec = Math.max(0, Math.round(liveEdgeSec() - tvState.playback.currentTimeSec));
   broadcast('PLAYBACK_SYNC', {
     playback: tvState.playback,
     currentScene,
   });
   return res.json({ playback: tvState.playback, currentScene });
+});
+
+// Atalho do apresentador: coloca o relógio da emissora num ponto da grade (simula chegar atrasado).
+app.post('/tv/live/clock', (req, res) => {
+  if (!isLocalTvRequest(req)) {
+    return res.status(403).json({ error: 'Ajuste do relógio permitido apenas na interface local da TV.' });
+  }
+  const total = ragEngine.scenes.totalDurationSec;
+  const edgeSec = Math.min(total - 1, Math.max(0, Number(req.body?.edgeSec) || 0));
+  tvState.playback.liveEpochMs = Date.now() - edgeSec * 1000;
+  tvState.updatePlayback(livePatch(edgeSec));
+  broadcast('TV_COMMAND', { action: 'returnToLive', timeSec: edgeSec, liveEpochMs: tvState.playback.liveEpochMs });
+  broadcast('PLAYBACK_SYNC', {
+    playback: tvState.playback,
+    currentScene: ragEngine.getSceneAt(edgeSec),
+  });
+  return res.json({ ok: true, edgeSec, playback: tvState.playback });
 });
 
 function resolveDeepLink(uri, contentId) {
@@ -495,12 +556,9 @@ function handleMediaPlayerCommand(req, res) {
   const { action, timeSec, positionSec, deepLink, url, title, contentId, bounds, state, captionsEnabled } = body;
 
   if (action === 'seekTo' || (action === undefined && typeof (positionSec ?? timeSec) === 'number' && !deepLink && !url)) {
-    const targetSec = Math.max(0, Number(positionSec ?? timeSec) || 0);
+    const targetSec = clampToAired(positionSec ?? timeSec);
     tvState.updatePlayback({
-      mode: 'LIVE',
-      activeVod: null,
-      currentTimeSec: targetSec,
-      paused: false,
+      ...livePatch(targetSec),
       ...(bounds ? { bounds } : {}),
       ...(typeof captionsEnabled === 'boolean' ? { captionsEnabled } : {}),
     });
@@ -524,18 +582,9 @@ function handleMediaPlayerCommand(req, res) {
     const resolved = resolveDeepLink(targetUri, contentId);
 
     if (resolved.kind === 'LIVE') {
-      const resumeSec =
-        resolved.timeSec !== null
-          ? resolved.timeSec
-          : tvState.playback.liveSavedTimeSec || tvState.playback.currentTimeSec || 0;
+      const resumeSec = resolved.timeSec !== null ? clampToAired(resolved.timeSec) : liveEdgeSec();
       tvState.updatePlayback({
-        mode: 'LIVE',
-        activeVod: null,
-        url: '/media/jornal_sintonia.mp4',
-        programId: 'prog-jornal-sintonia',
-        programTitle: 'Jornal Sintonia 3.0 — Edição da Noite',
-        currentTimeSec: resumeSec,
-        paused: false,
+        ...livePatch(resumeSec),
         ...(bounds ? { bounds } : {}),
       });
       tvState.addLog(
@@ -584,15 +633,9 @@ function handleMediaPlayerCommand(req, res) {
   }
 
   if (action === 'returnToLive') {
-    const resumeSec = tvState.playback.liveSavedTimeSec || tvState.playback.currentTimeSec || 0;
+    const resumeSec = liveEdgeSec();
     tvState.updatePlayback({
-      mode: 'LIVE',
-      activeVod: null,
-      url: '/media/jornal_sintonia.mp4',
-      programId: 'prog-jornal-sintonia',
-      programTitle: 'Jornal Sintonia 3.0 — Edição da Noite',
-      currentTimeSec: resumeSec,
-      paused: false,
+      ...livePatch(resumeSec),
       ...(bounds ? { bounds } : {}),
     });
     tvState.addLog(
@@ -776,7 +819,7 @@ app.post('/api/ai/catchup', async (req, res) => {
   if (payload.cues.length === 0) {
     return res.status(400).json({
       code: 'NO_CAPTIONS_YET',
-      error: 'O programa acabou de começar (00:00). Avance o vídeo alguns segundos para gerar o resumo.',
+      error: 'O programa acabou de começar. Peça o resumo de novo daqui a alguns segundos.',
     });
   }
 
@@ -790,7 +833,7 @@ app.post('/api/ai/catchup', async (req, res) => {
 
   const catalogCandidates = tvState.privacy.allowHistoryRecommendations
     ? payload.relatedCatalog
-        .map((c) => `- id: "${c.id}" | tipo: ${c.type} | titulo: "${c.title}" | deepLink: "${c.deepLink}" | sinopse: ${c.synopsis}`)
+        .map((c) => `- id: "${c.id}" | tipo: ${c.type} | titulo: "${c.title}" | deepLink: "${c.deepLink}" | ligado ao trecho perdido: ${c.becauseOf} | sinopse: ${c.synopsis}`)
         .join('\n')
     : 'RECOMENDACOES_DESABILITADAS_PELO_USUARIO';
 
@@ -807,11 +850,12 @@ REGRAS:
     { "titulo": "título curto do trecho", "startSec": 0, "motivo": "por que vale rever" }
   ],
   "recomendacoesEngajamento": [
-    { "catalogId": "id exato da lista", "titulo": "título", "tipo": "ESPECIAL|NOVELA|DOCUMENTÁRIO|ESPORTE|FILME|DEBATE", "deepLink": "deepLink exato", "motivo": "conexão direta com o que o usuário perdeu" }
+    { "catalogId": "id exato da lista", "titulo": "título", "tipo": "ESPECIAL|NOVELA|DOCUMENTÁRIO|ESPORTE|FILME|DEBATE", "deepLink": "deepLink exato", "motivo": "uma frase ligando o conteúdo ao trecho que a pessoa perdeu" }
   ]
 }
 4. Use apenas os valores de startSec presentes nas cenas listadas e apenas os catalogId/deepLink exatos da lista fornecida.
-5. Se as recomendações estiverem desabilitadas pelo usuário, retorne "recomendacoesEngajamento": [].`;
+5. O objetivo é fazer quem chegou atrasado continuar assistindo: em "momentosChave", escolha os trechos mais interessantes para rever; em "recomendacoesEngajamento", sugira até 3 conteúdos da emissora, cada um com um "motivo" que cite o trecho perdido.
+6. Se as recomendações estiverem desabilitadas pelo usuário, retorne "recomendacoesEngajamento": [].`;
 
   const userPrompt = `Programa: ${payload.programTitle} (${payload.channel})
 Momento atual da TV: ${payload.currentTimeFormatted} (${payload.currentTimeSec}s)
@@ -834,21 +878,8 @@ ${catalogCandidates}`;
     });
 
     const parsed = aiResult.json || {};
-    const validCatalogMap = new Map(payload.relatedCatalog.map((c) => [c.id, c]));
     const safeRecommendations = tvState.privacy.allowHistoryRecommendations
-      ? (Array.isArray(parsed.recomendacoesEngajamento) ? parsed.recomendacoesEngajamento : [])
-          .filter((r) => validCatalogMap.has(r.catalogId))
-          .slice(0, 3)
-          .map((r) => {
-            const orig = validCatalogMap.get(r.catalogId);
-            return {
-              catalogId: orig.id,
-              titulo: orig.title,
-              tipo: orig.type,
-              deepLink: orig.deepLink,
-              motivo: r.motivo || orig.synopsis,
-            };
-          })
+      ? buildCatchupRecommendations(payload.relatedCatalog, parsed.recomendacoesEngajamento)
       : [];
 
     const safeMoments = (Array.isArray(parsed.momentosChave) ? parsed.momentosChave : [])
@@ -867,11 +898,12 @@ ${catalogCandidates}`;
     );
 
     return res.json({
-      programTitle: payload.programTitle,
       currentTimeSec: payload.currentTimeSec,
       currentTimeFormatted: payload.currentTimeFormatted,
       cuesProcessed: payload.cuesCount,
       recommendationsEnabled: tvState.privacy.allowHistoryRecommendations,
+      programTitle: payload.programTitle,
+      aSeguir: payload.upNext,
       resumoGeral: parsed.resumoGeral || '',
       topicosPerdidos: Array.isArray(parsed.topicosPerdidos) ? parsed.topicosPerdidos : [],
       momentosChave: safeMoments,
@@ -928,7 +960,7 @@ app.post('/api/ai/ask', async (req, res) => {
         question,
         grounded: false,
         answer:
-          'Não encontrei informações sobre isso na base oficial da Rede Sintonia (legendas TTML, cenas, EPG, catálogo ou notícias). O recurso "Pergunte à TV" responde apenas com dados autorizados pela emissora.',
+          'Não encontrei informações sobre isso na base oficial da Rede Sintonia.',
         sources: [],
         actions: [],
         telemetry: {
@@ -972,6 +1004,7 @@ ${contextBlock}`;
     // Gerar ações clicáveis reais baseadas nos documentos recuperados
     const actions = buildRagActions(retrieval.results, {
       allowHistoryRecommendations: tvState.privacy.allowHistoryRecommendations,
+      question,
     });
 
     tvState.addLog(
@@ -987,6 +1020,7 @@ ${contextBlock}`;
       answer: aiResult.text,
       sources: mapRagSources(retrieval.results),
       actions,
+      news: buildRelatedNews(retrieval.results, question),
       telemetry: {
         provider: aiResult.provider,
         model: aiResult.model,
@@ -1005,19 +1039,24 @@ ${contextBlock}`;
 /**
  * Monta ações clicáveis (seekTo / openDeepLink) a partir dos documentos recuperados pelo RAG.
  */
-function buildRagActions(results, { allowHistoryRecommendations = true } = {}) {
+function buildRagActions(results, { allowHistoryRecommendations = true, question = '' } = {}) {
   const actions = [];
   const seenActions = new Set();
-  for (const r of results) {
-    const m = r.doc.metadata || {};
-    if (typeof m.startSec === 'number' && !seenActions.has(`seek:${m.startSec}`)) {
-      seenActions.add(`seek:${m.startSec}`);
+  // Pergunta sobre uma pessoa: primeiro, os conteúdos da emissora em que ela aparece.
+  if (allowHistoryRecommendations) {
+    for (const item of ragEngine.findByMention(question).catalog.slice(0, 2)) {
+      seenActions.add(`dl:${item.deepLink}`);
       actions.push({
-        type: 'seekTo',
-        label: `Ver trecho na TV (${formatSec(m.startSec)})`,
-        timeSec: m.startSec,
+        type: 'openDeepLink',
+        label: `Assistir na TV: ${item.title}`,
+        deepLink: item.deepLink,
+        contentId: item.id,
+        title: item.title,
       });
     }
+  }
+  for (const r of results) {
+    const m = r.doc.metadata || {};
     if (allowHistoryRecommendations && m.deepLink && !seenActions.has(`dl:${m.deepLink}`)) {
       seenActions.add(`dl:${m.deepLink}`);
       actions.push({
@@ -1028,9 +1067,48 @@ function buildRagActions(results, { allowHistoryRecommendations = true } = {}) {
         title: m.title || r.doc.title,
       });
     }
-    if (actions.length >= 3) break;
+    if (actions.length >= 4) break;
   }
-  return actions;
+  return actions.slice(0, 4);
+}
+
+/**
+ * Notícias da emissora sobre o assunto ou a pessoa da pergunta (ex.: um político).
+ */
+function buildRelatedNews(results, question) {
+  const byId = new Map(ragEngine.news.articles.map((a) => [a.id, a]));
+  const ids = [
+    ...ragEngine.findByMention(question).news.map((a) => a.id),
+    ...results.filter((r) => r.doc.sourceType === 'NOTICIA').map((r) => r.doc.metadata.articleId),
+  ];
+  return [...new Set(ids)].slice(0, 3).map((id) => {
+    const a = byId.get(id);
+    return { id: a.id, category: a.category, title: a.title, summary: a.summary };
+  });
+}
+
+/**
+ * Sugestões do "O que eu perdi?": as escolhidas pela IA (só ids válidos do catálogo) e,
+ * se vierem menos de 2, completa com os conteúdos ligados aos trechos perdidos.
+ */
+function buildCatchupRecommendations(relatedCatalog, aiPicks) {
+  const byId = new Map(relatedCatalog.map((c) => [c.id, c]));
+  const picks = (Array.isArray(aiPicks) ? aiPicks : []).filter((r) => byId.has(r?.catalogId));
+  const chosen = new Map(picks.map((r) => [r.catalogId, r.motivo]));
+  if (chosen.size < 2) {
+    for (const c of relatedCatalog) if (!chosen.has(c.id)) chosen.set(c.id, '');
+  }
+  return [...chosen.entries()].slice(0, 3).map(([id, motivo]) => {
+    const c = byId.get(id);
+    return {
+      catalogId: c.id,
+      titulo: c.title,
+      tipo: c.type,
+      deepLink: c.deepLink,
+      origem: c.becauseOf,
+      motivo: motivo || c.synopsis,
+    };
+  });
 }
 
 /**
@@ -1070,7 +1148,7 @@ app.post('/api/edge/catchup-context', (req, res) => {
   if (payload.cues.length === 0) {
     return res.status(400).json({
       code: 'NO_CAPTIONS_YET',
-      error: 'O programa acabou de começar (00:00). Avance o vídeo alguns segundos para gerar o resumo.',
+      error: 'O programa acabou de começar. Peça o resumo de novo daqui a alguns segundos.',
     });
   }
 
@@ -1114,7 +1192,10 @@ ${cuesText}`;
     cuesProcessed: payload.cuesCount,
     recommendationsEnabled: tvState.privacy.allowHistoryRecommendations,
     scenesSeen: payload.scenesSeen,
-    relatedCatalog: tvState.privacy.allowHistoryRecommendations ? payload.relatedCatalog : [],
+    recomendacoesEngajamento: tvState.privacy.allowHistoryRecommendations
+      ? buildCatchupRecommendations(payload.relatedCatalog, [])
+      : [],
+    aSeguir: payload.upNext,
     systemPrompt,
     userPrompt,
   });
@@ -1158,7 +1239,7 @@ app.post('/api/edge/ask-context', async (req, res) => {
         outOfScope: true,
         grounded: false,
         answer:
-          'Não encontrei informações sobre isso na base oficial da Rede Sintonia (legendas TTML, cenas, EPG, catálogo ou notícias). O recurso "Pergunte à TV" responde apenas com dados autorizados pela emissora.',
+          'Não encontrei informações sobre isso na base oficial da Rede Sintonia.',
         sources: [],
         actions: [],
         ragMode: retrieval.mode,
@@ -1168,6 +1249,7 @@ app.post('/api/edge/ask-context', async (req, res) => {
     const sources = mapRagSources(retrieval.results);
     const actions = buildRagActions(retrieval.results, {
       allowHistoryRecommendations: tvState.privacy.allowHistoryRecommendations,
+      question,
     });
 
     const contextBlock = retrieval.results
@@ -1197,6 +1279,7 @@ ${contextBlock}`;
       ragMode: retrieval.mode,
       sources,
       actions,
+      news: buildRelatedNews(retrieval.results, question),
       systemPrompt,
       userPrompt,
     });

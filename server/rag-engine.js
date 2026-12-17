@@ -93,7 +93,7 @@ export class BroadcasterRAG {
         sourceType: 'CENA',
         title: `${scene.chapter}: ${scene.title}`,
         text: [
-          `Programa: ${this.scenes.programTitle}`,
+          `Programa: ${scene.programTitle || this.scenes.programTitle}`,
           `Bloco: ${scene.chapter} (${formatSec(scene.startSec)} a ${formatSec(scene.endSec)})`,
           `Local: ${scene.location}`,
           `Descrição visual: ${scene.visualDescription}`,
@@ -327,11 +327,11 @@ export class BroadcasterRAG {
     }
 
     const currentScene = this.getSceneAt(currentTimeSec);
+    // Legendas e cenas só valem até onde o sinal já passou: nada de adiantar o que ainda vai ao ar.
     const candidates = this.documents.filter((doc) => {
-      if (doc.sourceType !== 'TTML_LEGENDA') return true;
-      if (!allowCaptionsContext) return false;
-      const beginSec = Number(doc.metadata?.startSec ?? 0);
-      return beginSec <= currentTimeSec + 0.5;
+      if (doc.sourceType === 'TTML_LEGENDA' && !allowCaptionsContext) return false;
+      if (doc.sourceType !== 'TTML_LEGENDA' && doc.sourceType !== 'CENA') return true;
+      return Number(doc.metadata?.startSec ?? 0) <= currentTimeSec + 0.5;
     });
 
     const scored = candidates.map((doc) => {
@@ -374,23 +374,50 @@ export class BroadcasterRAG {
     };
   }
 
-  buildCatchupPayload(currentTimeSec) {
-    const t = Math.max(5, Number(currentTimeSec) || 0);
-    const cuesUpToNow = getCuesUpTo(this.ttml.cues, t);
-    const currentScene = this.getSceneAt(t);
-    const scenesSeen = this.scenes.scenes.filter((s) => s.startSec <= t + 0.5);
+  /**
+   * Programa cujo resumo faz sentido no instante t. No intervalo, é o que acabou de terminar.
+   */
+  getProgramSceneAt(t) {
+    const current = this.getSceneAt(t);
+    if (current.programId !== 'intervalo') return current;
+    return [...this.scenes.scenes].reverse().find((s) => s.startSec <= t && s.programId !== 'intervalo') || current;
+  }
 
-    const relatedIds = new Set();
+  buildCatchupPayload(currentTimeSec) {
+    const t = Math.max(0, Number(currentTimeSec) || 0);
+    const currentScene = this.getSceneAt(t);
+    const { programId, programTitle } = this.getProgramSceneAt(t);
+    const scenesSeen = this.scenes.scenes.filter((s) => s.programId === programId && s.startSec <= t + 0.5);
+    const seenIds = new Set(scenesSeen.map((s) => s.id));
+    const cuesUpToNow = getCuesUpTo(this.ttml.cues, t).filter((c) => seenIds.has(c.sceneId));
+
+    // Cada sugestão guarda o trecho perdido que a motivou ("porque você perdeu...").
+    const catalogById = new Map(this.catalog.items.map((item) => [item.id, item]));
+    const related = new Map();
     for (const sc of scenesSeen) {
       for (const id of sc.relatedContentIds || []) {
-        relatedIds.add(id);
+        if (!related.has(id) && catalogById.has(id)) {
+          related.set(id, { ...catalogById.get(id), becauseOf: sc.chapter, becauseOfSec: sc.startSec });
+        }
       }
     }
 
-    const relatedCatalog = this.catalog.items.filter((item) => relatedIds.has(item.id));
+    // O que vem a seguir no canal, para a pessoa que acabou de chegar ficar.
+    const epgIdx = this.epg.schedule.findIndex((p) => p.programId === programId);
+    const nextEpg = epgIdx >= 0 ? this.epg.schedule[epgIdx + 1] : null;
+    const nextScene = nextEpg && this.scenes.scenes.find((s) => s.programId === nextEpg.programId);
+    const upNext = nextEpg
+      ? {
+          title: nextEpg.title,
+          startTime: nextEpg.startTime,
+          synopsis: nextEpg.synopsis,
+          startsInSec: nextScene ? Math.max(0, Math.round(nextScene.startSec - t)) : null,
+        }
+      : null;
 
     return {
-      programTitle: this.scenes.programTitle,
+      programId,
+      programTitle,
       channel: this.scenes.channel,
       currentTimeSec: Number(t.toFixed(2)),
       currentTimeFormatted: formatSec(t),
@@ -398,8 +425,23 @@ export class BroadcasterRAG {
       cuesCount: cuesUpToNow.length,
       cues: cuesUpToNow,
       scenesSeen,
-      relatedCatalog,
-      epgUpcoming: this.epg.schedule.filter((p) => p.status !== 'AO_VIVO'),
+      relatedCatalog: [...related.values()],
+      upNext,
+    };
+  }
+
+  /**
+   * Pessoas e assuntos citados na pergunta: conteúdos em que a pessoa aparece e notícias sobre ela.
+   */
+  findByMention(question) {
+    const q = ` ${normalizeText(question)} `;
+    const mentioned = (name) => {
+      const n = normalizeText(name);
+      return n.length >= 4 && q.includes(` ${n} `);
+    };
+    return {
+      catalog: this.catalog.items.filter((item) => (item.cast || []).some(mentioned)),
+      news: this.news.articles.filter((art) => (art.entities || []).some(mentioned)),
     };
   }
 
