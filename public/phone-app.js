@@ -28,6 +28,7 @@ let lastKnownRdwfState = 'IDLE';
 let currentPlaybackSec = 0;
 let aiEngineMode = 'server';
 let deviceWs = null;
+let registering = false;
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -58,6 +59,8 @@ const phonePairingCode = document.getElementById('phonePairingCode');
 
 const vodRemoteBar = document.getElementById('vodRemoteBar');
 const vodRemoteTitle = document.getElementById('vodRemoteTitle');
+const vodRemoteKicker = document.getElementById('vodRemoteKicker');
+const liveProgramLabel = document.getElementById('liveProgramLabel');
 const btnPhoneReturnToLive = document.getElementById('btnPhoneReturnToLive');
 
 const liveSceneLabel = document.getElementById('liveSceneLabel');
@@ -85,6 +88,10 @@ const catchupMomentsList = document.getElementById('catchupMomentsList');
 const catchupMomentsCard = document.getElementById('catchupMomentsCard');
 const catchupRecsList = document.getElementById('catchupRecsList');
 const catchupRecsCard = document.getElementById('catchupRecsCard');
+const catchupUpNextCard = document.getElementById('catchupUpNextCard');
+const catchupUpNextWhen = document.getElementById('catchupUpNextWhen');
+const catchupUpNextTitle = document.getElementById('catchupUpNextTitle');
+const catchupUpNextSynopsis = document.getElementById('catchupUpNextSynopsis');
 const btnSpeakCatchup = document.getElementById('btnSpeakCatchup');
 
 const chatLog = document.getElementById('chatLog');
@@ -157,10 +164,19 @@ function renderState(state) {
 
     if (vodRemoteBar) {
       const isVod = state.playback.mode === 'VOD' && state.playback.activeVod;
-      vodRemoteBar.classList.toggle('hidden', !isVod);
-      if (isVod && vodRemoteTitle) {
-        vodRemoteTitle.textContent = state.playback.activeVod.title || 'Conteúdo sob demanda';
+      const behind = state.playback.mode === 'LIVE' ? Number(state.playback.behindLiveSec) || 0 : 0;
+      const delayed = behind > 5;
+      vodRemoteBar.classList.toggle('hidden', !isVod && !delayed);
+      if (isVod) {
+        if (vodRemoteKicker) vodRemoteKicker.textContent = 'Reproduzindo na TV';
+        if (vodRemoteTitle) vodRemoteTitle.textContent = state.playback.activeVod.title || 'Conteúdo sob demanda';
+      } else if (delayed) {
+        if (vodRemoteKicker) vodRemoteKicker.textContent = 'A TV está atrás do ao vivo';
+        if (vodRemoteTitle) vodRemoteTitle.textContent = `${formatSec(behind)} de atraso`;
       }
+    }
+    if (liveProgramLabel && state.playback.mode === 'LIVE' && state.playback.programTitle) {
+      liveProgramLabel.textContent = state.playback.programTitle;
     }
   }
 
@@ -179,10 +195,20 @@ function renderState(state) {
     if (chkRag) chkRag.checked = lastPrivacySnapshot.allowBroadcasterRAG;
   }
 
+  const hasTokens = Boolean(tokens.accessToken && tokens.bindToken);
+  if (hasTokens) ensureDeviceWs();
+  // A TV já aprovou mas o aviso se perdeu (ex.: canal caiu): busca as credenciais mesmo assim.
+  if (lastKnownRdwfState === 'PAIRED' && !hasTokens && pairingSession.pairingSessionId) {
+    completeRegistrationIfApproved(null);
+  }
+
   if (phoneStatusPill) {
-    if (lastKnownRdwfState === 'ACTIVE' && tokens.accessToken && tokens.bindToken) {
+    if (lastKnownRdwfState === 'ACTIVE' && hasTokens) {
       phoneStatusPill.textContent = 'Conectado';
       phoneStatusPill.className = 'pill active';
+    } else if (hasTokens && ['REGISTERED', 'DISCONNECTED'].includes(lastKnownRdwfState)) {
+      phoneStatusPill.textContent = 'Reconectando';
+      phoneStatusPill.className = 'pill pending';
     } else if (lastKnownRdwfState === 'PAIRING_PENDING') {
       phoneStatusPill.textContent = 'Aguardando TV';
       phoneStatusPill.className = 'pill pending';
@@ -192,7 +218,8 @@ function renderState(state) {
     }
   }
 
-  const isActive = lastKnownRdwfState === 'ACTIVE' && Boolean(tokens.accessToken && tokens.bindToken);
+  const isActive =
+    hasTokens && ['REGISTERED', 'ACTIVE', 'DISCONNECTED'].includes(lastKnownRdwfState);
   viewPairing.classList.toggle('hidden', isActive);
   viewApp.classList.toggle('hidden', !isActive);
   bottomTabs.classList.toggle('hidden', !isActive);
@@ -205,6 +232,23 @@ function renderState(state) {
   } else {
     pendingPairingCard.classList.add('hidden');
   }
+}
+
+// Estados em que a sessão do celular ainda existe no servidor (tokens válidos).
+const SESSION_STATES = ['PAIRED', 'REGISTERED', 'ACTIVE', 'DISCONNECTED'];
+
+function devicePath(handle) {
+  return `/dtv/remote-device/ws/${encodeURIComponent(handle)}`;
+}
+
+// Reabre o canal dedicado quando há registro mas o WebSocket caiu (ex.: recarregar a página).
+function ensureDeviceWs() {
+  if (!tokens.deviceHandle || !tokens.accessToken) return;
+  if (!['REGISTERED', 'DISCONNECTED'].includes(lastKnownRdwfState)) return;
+  if (deviceWs && deviceWs.readyState === WebSocket.CONNECTING) return;
+  // Aberto e o servidor já diz ACTIVE/REGISTERED: nada a fazer. Aberto mas DISCONNECTED: canal órfão, reabre.
+  if (deviceWs && deviceWs.readyState === WebSocket.OPEN && lastKnownRdwfState !== 'DISCONNECTED') return;
+  connectDeviceWs(devicePath(tokens.deviceHandle));
 }
 
 function connectDeviceWs(wsPathOrUrl) {
@@ -222,11 +266,23 @@ function connectDeviceWs(wsPathOrUrl) {
       // Ignora erro ao fechar conexão anterior
     }
   }
-  deviceWs = new WebSocket(targetUrl);
-  deviceWs.addEventListener('message', handleWsMessage);
+  const socket = new WebSocket(targetUrl);
+  deviceWs = socket;
+  socket.addEventListener('message', handleWsMessage);
+  socket.addEventListener('close', (event) => {
+    if (deviceWs !== socket) return; // fechado de propósito ao trocar/desconectar
+    deviceWs = null;
+    if (event.code === 4003) {
+      // Handle não existe mais no servidor: sessão perdida.
+      saveTokens({ accessToken: null, bindToken: null, deviceHandle: null });
+    }
+    setTimeout(syncInitialState, 1500);
+  });
 }
 
 async function completeRegistrationIfApproved(payload) {
+  if (registering) return; // o aviso de aprovação e o STATE_SYNC podem chegar juntos
+  registering = true;
   try {
     let accessToken = payload?.accessToken || null;
     let bindToken = payload?.bindToken || null;
@@ -275,16 +331,19 @@ async function completeRegistrationIfApproved(payload) {
     saveTokens({ accessToken, bindToken, deviceHandle: handle });
     pairingSession = { pairingSessionId: null, pairingSecret: null };
 
-    if (regData.url) {
-      connectDeviceWs(regData.url);
-    }
+    // Usa o mesmo host da página: o IP de LAN adivinhado pelo servidor pode ser outra interface.
+    if (handle) connectDeviceWs(devicePath(handle));
 
     await syncInitialState();
+    switchTab('catchup');
   } catch (err) {
     if (pairingErrorCard) {
       pairingErrorCard.textContent = err?.message || 'Erro ao conectar à TV.';
       pairingErrorCard.classList.remove('hidden');
     }
+    pairingSession = { pairingSessionId: null, pairingSecret: null };
+  } finally {
+    registering = false;
   }
 }
 
@@ -293,7 +352,8 @@ async function syncInitialState() {
     const res = await fetch('/tv/state');
     if (!res.ok) return;
     const state = await res.json();
-    if (state.rdwfState !== 'ACTIVE' && state.rdwfState !== 'PAIRED') {
+    // Só descarta tokens quando a sessão acabou; REGISTERED/DISCONNECTED ainda são válidos.
+    if (!SESSION_STATES.includes(state.rdwfState)) {
       saveTokens({ accessToken: null, bindToken: null, deviceHandle: null });
     }
     renderState(state);
@@ -382,9 +442,18 @@ async function refreshWebGPUStatus() {
 
   if (!support.secureContext) {
     edgeInsecureHint.innerHTML = `
-      <strong>Modo HTTP detectado:</strong> para ativar processamento local no Chrome sem HTTPS, abra
-      <code>chrome://flags/#unsafely-treat-insecure-origin-as-secure</code>, ative a opção, adicione
-      <code>${escapeHtml(location.origin)}</code> e reinicie o navegador.
+      <strong>Passo 1 de 2 — endereço sem HTTPS:</strong> abra
+      <code>chrome://flags/#unsafely-treat-insecure-origin-as-secure</code>, ative, escreva exatamente
+      <code>${escapeHtml(location.origin)}</code> (sem barra no final) e toque em <em>Reiniciar</em>.
+    `;
+    edgeInsecureHint.classList.remove('hidden');
+  } else if (!support.supported) {
+    // Chrome Android só libera WebGPU por padrão em GPUs Adreno/Mali; a Xclipse do S24 (Exynos) precisa da flag.
+    edgeInsecureHint.innerHTML = `
+      <strong>Passo 2 de 2 — liberar a GPU:</strong> o endereço já está liberado, mas o Chrome não ativou a
+      WebGPU neste aparelho. Abra <code>chrome://flags/#enable-unsafe-webgpu</code>, mude para
+      <em>Enabled</em> e toque em <em>Reiniciar</em>. Se continuar, ative também
+      <code>chrome://flags/#ignore-gpu-blocklist</code> e confira se o Chrome está atualizado.
     `;
     edgeInsecureHint.classList.remove('hidden');
   } else {
@@ -465,6 +534,7 @@ function renderCatchupView({
   momentosChave,
   recommendationsEnabled,
   recomendacoesEngajamento,
+  aSeguir,
 }) {
   catchupTimeRef.textContent = currentTimeFormatted;
   catchupSummary.textContent = resumoGeral || '';
@@ -506,6 +576,7 @@ function renderCatchupView({
       box.innerHTML = `
         <div class="rec-type">${escapeHtml(rec.tipo)}</div>
         <div class="rec-title">${escapeHtml(rec.titulo)}</div>
+        ${rec.origem ? `<div class="rec-origin">Porque você perdeu: ${escapeHtml(rec.origem)}</div>` : ''}
         <div class="rec-reason">${escapeHtml(rec.motivo)}</div>
       `;
       const openBtn = document.createElement('button');
@@ -522,6 +593,21 @@ function renderCatchupView({
       );
       box.appendChild(openBtn);
       catchupRecsList.appendChild(box);
+    }
+  }
+
+  // "A seguir no canal": convite para a pessoa continuar na programação ao vivo.
+  if (catchupUpNextCard) {
+    catchupUpNextCard.classList.toggle('hidden', !aSeguir);
+    if (aSeguir) {
+      catchupUpNextWhen.textContent =
+        typeof aSeguir.startsInSec === 'number'
+          ? aSeguir.startsInSec < 60
+            ? 'Começa em instantes'
+            : `Começa em ${Math.round(aSeguir.startsInSec / 60)} min`
+          : `Hoje, às ${aSeguir.startTime}`;
+      catchupUpNextTitle.textContent = aSeguir.title;
+      catchupUpNextSynopsis.textContent = aSeguir.synopsis || '';
     }
   }
 
@@ -580,15 +666,6 @@ btnCatchup.addEventListener('click', async () => {
         startSec: Number(s.startSec) || 0,
       }));
 
-      const recomendacoesEngajamento = data.recommendationsEnabled
-        ? (data.relatedCatalog || []).slice(0, 3).map((c) => ({
-            catalogId: c.id,
-            titulo: c.title,
-            tipo: c.type,
-            deepLink: c.deepLink,
-            motivo: c.synopsis || c.motivo || '',
-          }))
-        : [];
 
       renderCatchupView({
         currentTimeFormatted: data.currentTimeFormatted || formatSec(currentPlaybackSec),
@@ -596,7 +673,8 @@ btnCatchup.addEventListener('click', async () => {
         topicosPerdidos,
         momentosChave,
         recommendationsEnabled: Boolean(data.recommendationsEnabled),
-        recomendacoesEngajamento,
+        recomendacoesEngajamento: data.recomendacoesEngajamento,
+        aSeguir: data.aSeguir,
       });
       return;
     }
@@ -608,6 +686,7 @@ btnCatchup.addEventListener('click', async () => {
       momentosChave: data.momentosChave,
       recommendationsEnabled: data.recommendationsEnabled,
       recomendacoesEngajamento: data.recomendacoesEngajamento,
+      aSeguir: data.aSeguir,
     });
   } catch (err) {
     catchupError.textContent = err?.message || 'Não foi possível gerar o resumo agora.';
@@ -623,7 +702,7 @@ btnSpeakCatchup.addEventListener('click', () => {
   speakPtBr(catchupSummary.textContent);
 });
 
-function renderAskResponse(loadingDiv, { grounded, answer, actions, sources }) {
+function renderAskResponse(loadingDiv, { grounded, answer, actions, sources, news }) {
   const badgeHtml = grounded
     ? `<span class="source-label grounded">Fonte: Rede Sintonia</span>`
     : `<span class="source-label ungrounded">Fora da programação</span>`;
@@ -635,6 +714,21 @@ function renderAskResponse(loadingDiv, { grounded, answer, actions, sources }) {
     </div>
     <div class="msg-ai-body">${escapeHtml(answer)}</div>
     <div class="actions-slot"></div>
+    ${
+      news?.length
+        ? `<div class="ask-news">
+             <div class="ask-news-head">Notícias da Rede Sintonia</div>
+             ${news
+               .map(
+                 (n) => `<div class="source-item">
+                           <div class="source-title">${escapeHtml(n.title)}</div>
+                           <div class="source-excerpt">${escapeHtml(n.summary)}</div>
+                         </div>`
+               )
+               .join('')}
+           </div>`
+        : ''
+    }
     ${
       sources?.length
         ? `<details class="sources-details">
@@ -736,6 +830,7 @@ async function submitQuestion(q) {
         answer: aiRes.text,
         actions: data.actions,
         sources: data.sources,
+        news: data.news,
       });
       return;
     }
@@ -745,6 +840,7 @@ async function submitQuestion(q) {
       answer: data.answer,
       actions: data.actions,
       sources: data.sources,
+      news: data.news,
     });
   } catch (err) {
     loadingDiv.innerHTML = `<span class="msg-error">${escapeHtml(err?.message || 'Erro ao consultar.')}</span>`;
@@ -859,7 +955,12 @@ function handleWsMessage(event) {
 }
 
 const wsProto = location.protocol === 'https:' ? 'wss' : 'ws';
-const ws = new WebSocket(`${wsProto}://${location.host}`);
-ws.addEventListener('message', handleWsMessage);
+// Canal geral de avisos da TV; reabre sozinho se o servidor reiniciar (ex.: script de zerar).
+function connectMainWs() {
+  const socket = new WebSocket(`${wsProto}://${location.host}`);
+  socket.addEventListener('message', handleWsMessage);
+  socket.addEventListener('open', syncInitialState);
+  socket.addEventListener('close', () => setTimeout(connectMainWs, 1500));
+}
 
-syncInitialState();
+connectMainWs();

@@ -120,6 +120,82 @@ function initAppearanceControls() {
   });
 }
 
+// Projeção de momento (estilo iOS): distância extra que um arremesso percorreria.
+function projectMomentum(velocityPxPerSec, decelerationRate = 0.998) {
+  return ((velocityPxPerSec / 1000) * decelerationRate) / (1 - decelerationRate);
+}
+
+// Resistência elástica além do limite: cresce cada vez menos quanto mais se puxa.
+function rubberBand(offset, limit = 120) {
+  return (limit * offset) / (limit + Math.abs(offset));
+}
+
+function initSheetDrag(handle, sheet, onDragState) {
+  let pointerId = null;
+  let startY = 0;
+  let offset = 0;
+  let samples = [];
+
+  const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  handle.addEventListener('pointerdown', (event) => {
+    if (pointerId !== null || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    pointerId = event.pointerId; // um dedo por vez: ignora multi-touch
+    startY = event.clientY;
+    offset = 0;
+    samples = [{ y: event.clientY, t: event.timeStamp }];
+    onDragState(false);
+    handle.setPointerCapture(pointerId);
+    sheet.style.transition = 'none';
+  });
+
+  handle.addEventListener('pointermove', (event) => {
+    if (event.pointerId !== pointerId) return;
+    const raw = event.clientY - startY;
+    if (Math.abs(raw) > 6) onDragState(true);
+    // Para baixo segue o dedo 1:1; para cima, só elástico (o painel não cresce além do máximo).
+    offset = raw > 0 ? raw : rubberBand(raw);
+    sheet.style.transform = `translateY(${offset}px)`;
+    samples.push({ y: event.clientY, t: event.timeStamp });
+    if (samples.length > 5) samples.shift();
+  });
+
+  const finish = (event) => {
+    if (event.pointerId !== pointerId) return;
+    pointerId = null;
+    const first = samples[0];
+    const last = samples[samples.length - 1];
+    const dt = Math.max(1, last.t - first.t);
+    const velocity = ((last.y - first.y) / dt) * 1000;
+    const projected = offset + projectMomentum(velocity);
+    const height = sheet.getBoundingClientRect().height;
+    const detent = sheet.getAttribute('data-detent');
+
+    sheet.style.transition = reduceMotion()
+      ? 'none'
+      : 'transform 420ms cubic-bezier(0.32, 0.72, 0, 1)';
+
+    if (projected > height * 0.5) {
+      const backdrop = sheet.closest('.ios-sheet-backdrop, .modal-backdrop');
+      sheet.style.transform = `translateY(${height}px)`;
+      const done = () => {
+        closeSheet(backdrop);
+        sheet.style.transform = '';
+        sheet.style.transition = '';
+      };
+      if (reduceMotion()) done();
+      else setTimeout(done, 300);
+      return;
+    }
+    if (projected < -60) sheet.setAttribute('data-detent', 'large');
+    else if (projected > 60 && detent === 'large') sheet.setAttribute('data-detent', 'medium');
+    sheet.style.transform = '';
+  };
+
+  handle.addEventListener('pointerup', finish);
+  handle.addEventListener('pointercancel', finish);
+}
+
 function initSheets() {
   document.querySelectorAll('[data-open-sheet]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
@@ -148,11 +224,18 @@ function initSheets() {
   });
 
   document.querySelectorAll('.ios-sheet-grabber').forEach((grabber) => {
+    const sheet = grabber.closest('.ios-sheet, .modal-card');
+    if (!sheet) return;
+    let dragged = false;
+
     grabber.addEventListener('click', () => {
-      const sheet = grabber.closest('.ios-sheet, .modal-card');
-      if (!sheet) return;
+      if (dragged) return; // o arraste já decidiu o destino
       const current = sheet.getAttribute('data-detent');
       sheet.setAttribute('data-detent', current === 'large' ? 'medium' : 'large');
+    });
+
+    initSheetDrag(grabber, sheet, (moved) => {
+      dragged = moved;
     });
   });
 

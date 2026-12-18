@@ -197,9 +197,11 @@
   color: var(--color-on-tint);
 }
 
-.btn-filled:hover:not(:disabled),
-.btn-primary:hover:not(:disabled) {
-  background-color: var(--color-tint-hover);
+@media (hover: hover) and (pointer: fine) {
+  .btn-filled:hover:not(:disabled),
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-tint-hover);
+  }
 }
 
 .btn-tinted,
@@ -208,9 +210,11 @@
   color: var(--color-tint);
 }
 
-.btn-tinted:hover:not(:disabled),
-.btn-coral:hover:not(:disabled) {
-  background-color: var(--color-fill);
+@media (hover: hover) and (pointer: fine) {
+  .btn-tinted:hover:not(:disabled),
+  .btn-coral:hover:not(:disabled) {
+    background-color: var(--color-fill);
+  }
 }
 
 .btn-glass {
@@ -232,9 +236,11 @@
   color: var(--color-secondary-label);
 }
 
-.btn-plain:hover:not(:disabled),
-.btn-ghost:hover:not(:disabled) {
-  background-color: var(--color-tertiary-fill);
+@media (hover: hover) and (pointer: fine) {
+  .btn-plain:hover:not(:disabled),
+  .btn-ghost:hover:not(:disabled) {
+    background-color: var(--color-tertiary-fill);
+  }
 }
 
 .btn-danger {
@@ -567,7 +573,8 @@
   margin: 0 0 var(--space-1);
   border: 0;
   background: transparent;
-  cursor: pointer;
+  cursor: grab;
+  touch-action: none; /* o arraste do painel não rola a página */
 }
 
 .ios-sheet-grabber::before {
@@ -778,8 +785,10 @@
   pointer-events: none;
 }
 
-.ios-context-item:hover {
-  background-color: var(--color-tertiary-fill);
+@media (hover: hover) and (pointer: fine) {
+  .ios-context-item:hover {
+    background-color: var(--color-tertiary-fill);
+  }
 }
 
 .ios-context-item:active {

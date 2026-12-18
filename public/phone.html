@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
   <title>Sintonia</title>
-  <link rel="stylesheet" href="/tokens.css?v=27" />
-  <link rel="stylesheet" href="/components.css?v=27" />
-  <link rel="stylesheet" href="/styles.css?v=27" />
+  <link rel="stylesheet" href="/tokens.css?v=29" />
+  <link rel="stylesheet" href="/components.css?v=29" />
+  <link rel="stylesheet" href="/styles.css?v=29" />
 </head>
 <body class="phone-page">
   <div class="phone-wrap">
@@ -80,7 +80,7 @@
         <div id="vodRemoteBar" class="ios-group vod-bar hidden">
           <div class="ios-row">
             <div class="vod-bar-meta">
-              <div class="type-caption1 text-orange">Reproduzindo na TV</div>
+              <div id="vodRemoteKicker" class="type-caption1 text-orange">Reproduzindo na TV</div>
               <div id="vodRemoteTitle" class="type-headline vod-bar-title">-</div>
             </div>
             <button id="btnPhoneReturnToLive" class="btn btn-filled btn-sm" type="button">Voltar ao ao vivo</button>
@@ -91,7 +91,7 @@
         <div class="ios-group live-strip-group">
           <div class="ios-row">
             <div>
-              <div class="type-caption1 text-secondary">Ao vivo na TV</div>
+              <div id="liveProgramLabel" class="type-caption1 text-secondary">Ao vivo na TV</div>
               <div id="liveSceneLabel" class="type-headline">Jornal Sintonia</div>
             </div>
             <div id="liveTimeBadge" class="pill active">00:00</div>
@@ -104,7 +104,7 @@
             <div class="catchup-hero-body">
               <h2 class="type-title3">O que eu perdi?</h2>
               <p class="type-subheadline text-secondary">
-                Receba um resumo instantâneo do programa até o momento atual e volte aos melhores trechos.
+                Receba um resumo do programa até agora, reveja os melhores trechos e descubra o que assistir em seguida.
               </p>
               <button id="btnCatchup" class="btn btn-filled btn-full" type="button">Me atualize agora</button>
             </div>
@@ -144,6 +144,15 @@
             <div id="catchupRecsCard" class="phone-subsection">
               <div class="ios-group-header">Continue assistindo</div>
               <div id="catchupRecsList" class="ios-group catchup-list"></div>
+            </div>
+
+            <div id="catchupUpNextCard" class="phone-subsection hidden">
+              <div class="ios-group-header">A seguir no canal</div>
+              <div class="rec-card">
+                <div id="catchupUpNextWhen" class="rec-type"></div>
+                <div id="catchupUpNextTitle" class="rec-title"></div>
+                <div id="catchupUpNextSynopsis" class="rec-reason"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -358,7 +367,7 @@
     </div>
   </div>
 
-  <script type="module" src="/ui-shell.js?v=27"></script>
+  <script type="module" src="/ui-shell.js?v=28"></script>
   <script type="module" src="/phone-app.js"></script>
 </body>
 </html>
