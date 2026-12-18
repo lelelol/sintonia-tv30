@@ -315,7 +315,7 @@ async function completeRegistrationIfApproved(payload) {
         'X-Bind-Token': bindToken,
       },
       body: JSON.stringify({
-        deviceName: 'Galaxy S24 (Sintonia)',
+        deviceName: 'Celular (Sintonia)',
         deviceClass: 'companion-screen',
         supportedFormats: ['text/html', 'application/ttml+xml', 'audio/mpeg'],
         recognizableEvents: ['selection', 'seek', 'openDeepLink', 'returnToLive'],
@@ -387,7 +387,7 @@ if (btnConnectNow) {
       const reqRes = await fetch('/tv/pairing/request', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ deviceName: 'Galaxy S24 (Sintonia)' }),
+        body: JSON.stringify({ deviceName: 'Celular (Sintonia)' }),
       });
       const reqData = await reqRes.json().catch(() => ({}));
       if (!reqRes.ok) {
@@ -448,7 +448,7 @@ async function refreshWebGPUStatus() {
     `;
     edgeInsecureHint.classList.remove('hidden');
   } else if (!support.supported) {
-    // Chrome Android só libera WebGPU por padrão em GPUs Adreno/Mali; a Xclipse do S24 (Exynos) precisa da flag.
+    // Alguns celulares Android precisam da flag para liberar WebGPU no Chrome.
     edgeInsecureHint.innerHTML = `
       <strong>Passo 2 de 2 — liberar a GPU:</strong> o endereço já está liberado, mas o Chrome não ativou a
       WebGPU neste aparelho. Abra <code>chrome://flags/#enable-unsafe-webgpu</code>, mude para

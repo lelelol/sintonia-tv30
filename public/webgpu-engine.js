@@ -5,13 +5,13 @@
 
 export const EDGE_MODELS = {
   'qwen25-1.5b': {
-    label: 'Qwen2.5 1.5B (Recomendado S24, ~1.6 GB)',
+    label: 'Qwen2.5 1.5B (Recomendado celular, ~1.6 GB)',
     f16: 'Qwen2.5-1.5B-Instruct-q4f16_1-MLC',
     f32: 'Qwen2.5-1.5B-Instruct-q4f32_1-MLC',
     isQwen3: false,
   },
   'qwen3-1.7b': {
-    label: 'Qwen3 1.7B (Compacto S24, ~2.0 GB)',
+    label: 'Qwen3 1.7B (Compacto celular, ~2.0 GB)',
     f16: 'Qwen3-1.7B-q4f16_1-MLC',
     f32: 'Qwen3-1.7B-q4f32_1-MLC',
     isQwen3: true,

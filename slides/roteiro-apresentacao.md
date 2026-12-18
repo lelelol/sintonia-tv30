@@ -1,7 +1,7 @@
 # Roteiro de Apresentação — Seminário 3 (Sintonia)
 
 **Tempo:** 13 min 30s de fala + 1 min 30s de folga = 15 minutos  
-**Dupla:** Gabriella Margarida Ribeiro Soares (Parte 1: slides) & Leandro Fortunato Moreira (Parte 2: demo no PC e Galaxy S24)
+**Dupla:** Gabriella Margarida Ribeiro Soares (Parte 1: slides) & Leandro Fortunato Moreira (Parte 2: demo no PC e celular)
 
 ---
 
@@ -10,9 +10,9 @@
 1. **Ligar zerado:** dois cliques em `Iniciar-Sintonia-Zerado.bat` — apaga conexões e recibos anteriores, liga o servidor e abre a TV. Conferir na janela o IP da rede.
 2. **IA no PC:** o Ollama precisa estar aberto (o `.bat` avisa se não estiver).
 3. **TV no PC:** `http://localhost:3000/tv` aberta, mostrando o QR Code.
-4. **Galaxy S24 no mesmo Wi-Fi:** escanear o QR Code e deixar o app aberto. O motor de IA fica no padrão (*computador da TV*).
+4. **Celular no mesmo Wi-Fi:** escanear o QR Code e deixar o app aberto. O motor de IA fica no padrão (*computador da TV*).
 5. **Conexão limpa:** se a TV já mostrar *Conectado* de um teste, usar *•••* → *Desconectar celular*.
-6. **Som:** volume do PC (vídeos na TV) e do S24 (leitura em voz alta).
+6. **Som:** volume do PC (vídeos na TV) e do celular (leitura em voz alta).
 
 ---
 
@@ -41,25 +41,25 @@
 ## Parte 2 — Demonstração ao Vivo (8 min)
 
 ### Etapa 1 · Conectar — Leandro (1m15s)
-- **Leandro (S24):** toca em *Conectar agora*: o celular encontra a TV na rede e mostra um código de 6 dígitos.
+- **Leandro (celular):** toca em *Conectar agora*: o celular encontra a TV na rede e mostra um código de 6 dígitos.
 - **Leandro (PC):** mostra na TV o aviso *Conectar novo smartphone?*, confere o código e clica em **Permitir**.
-- **Leandro (S24):** o celular e a TV mostram **Conectado**. Comenta: "A aprovação foi na TV, e a chave de acesso veio só para este celular."
+- **Leandro (celular):** o celular e a TV mostram **Conectado**. Comenta: "A aprovação foi na TV, e a chave de acesso veio só para este celular."
 
 ### Etapa 2 · "O que eu perdi?" — Leandro (3m)
 - **Leandro (PC):** no menu *•••*, escolhe **Chegar atrasado**. A TV entra no meio do jornal, no bloco de Esportes, sem barra para adiantar. Mostra a lista *Nesta transmissão*: o que já passou e o que ainda vai ao ar (intervalo e novela).
-- **Leandro (S24):** toca em **Me atualize agora** e mostra o resumo do jornal até agora, os **Momentos-chave**, o **Continue assistindo** ("Porque você perdeu: Bloco…") e o **A seguir no canal** com a novela. Fala: "Esse é o pedido do Prof. Moreno: além de resumir, convidar quem chegou atrasado a ficar." Toca **Ouvir** por alguns segundos.
-- **Leandro (S24):** toca num momento-chave: a TV volta para aquele trecho, e os dois aparelhos mostram quanto estão atrás do ao vivo. Depois toca **Assistir na TV** numa sugestão.
+- **Leandro (celular):** toca em **Me atualize agora** e mostra o resumo do jornal até agora, os **Momentos-chave**, o **Continue assistindo** ("Porque você perdeu: Bloco…") e o **A seguir no canal** com a novela. Fala: "Esse é o pedido do Prof. Moreno: além de resumir, convidar quem chegou atrasado a ficar." Toca **Ouvir** por alguns segundos.
+- **Leandro (celular):** toca num momento-chave: a TV volta para aquele trecho, e os dois aparelhos mostram quanto estão atrás do ao vivo. Depois toca **Assistir na TV** numa sugestão.
 - **Leandro (PC):** mostra o vídeo tocando na TV (marcado em *Mais da Rede Sintonia*) e clica em **Voltar ao ao vivo**: a TV volta para onde o canal está agora, não para onde parou.
 
 ### Etapa 3 · "Pergunte à TV" — Leandro (2m30s)
-- **Leandro (S24):** abre a aba **Perguntar** e toca no atalho **Marina Vasconcelos**: a resposta cita novela, documentário e filme, com botões **Assistir na TV**.
-- **Leandro (S24):** toca no atalho **PL do Carlos Mendes**: além da resposta, aparecem as **notícias da emissora** sobre o senador.
-- **Leandro (S24):** digita **Como fazer bolo de cenoura?**: a pergunta é recusada por estar fora do assunto da emissora.
+- **Leandro (celular):** abre a aba **Perguntar** e toca no atalho **Marina Vasconcelos**: a resposta cita novela, documentário e filme, com botões **Assistir na TV**.
+- **Leandro (celular):** toca no atalho **PL do Carlos Mendes**: além da resposta, aparecem as **notícias da emissora** sobre o senador.
+- **Leandro (celular):** digita **Como fazer bolo de cenoura?**: a pergunta é recusada por estar fora do assunto da emissora.
 
 ### Etapa 4 · Privacidade — Leandro (1m15s)
-- **Leandro (S24):** na aba **Privacidade**, mostra *Microfone nunca usado*, desliga **Resumo do programa** e tenta resumir: é bloqueado.
+- **Leandro (celular):** na aba **Privacidade**, mostra *Microfone nunca usado*, desliga **Resumo do programa** e tenta resumir: é bloqueado.
 - **Leandro (PC):** abre no navegador `localhost:3000/tv/privacy/receipts` (o comprovante assinado) e `localhost:3000/tv/prrd.xml` (a declaração de uso dos dados).
-- **Leandro (S24):** toca em **Desconectar da TV**: o acesso é cancelado na hora.
+- **Leandro (celular):** toca em **Desconectar da TV**: o acesso é cancelado na hora.
 
 ---
 
@@ -73,4 +73,4 @@
 
 1. **IA demorando ou sem responder:** conferir se o Ollama está aberto no PC e se, em *Privacidade → Avançado*, o motor está em *computador da TV*.
 2. **Wi-Fi da sala bloqueando a descoberta:** conectar pelo QR Code, que já leva o endereço da TV. Explicar que redes de universidade costumam bloquear esse tipo de anúncio.
-3. **QR Code não foca:** abrir no Chrome do S24 o endereço `http://<IP>:3000/phone` mostrado na janela do `.bat`.
+3. **QR Code não foca:** abrir no Chrome do celular o endereço `http://<IP>:3000/phone` mostrado na janela do `.bat`.
