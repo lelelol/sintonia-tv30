@@ -86,7 +86,7 @@ document.addEventListener('click', (e) => {
 if (btnDemoLate) {
   btnDemoLate.addEventListener('click', () => {
     togglePresenterDrawer(false);
-    tv.seekTo(88);
+    tv.setLiveClock(245);
   });
 }
 

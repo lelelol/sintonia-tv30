@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sintonia — Canal 10.1</title>
-  <link rel="stylesheet" href="/tokens.css?v=27" />
-  <link rel="stylesheet" href="/components.css?v=27" />
-  <link rel="stylesheet" href="/styles.css?v=27" />
+  <link rel="stylesheet" href="/tokens.css?v=28" />
+  <link rel="stylesheet" href="/components.css?v=28" />
+  <link rel="stylesheet" href="/styles.css?v=29" />
 </head>
 <body>
   <main class="stage-shell">
@@ -45,9 +45,11 @@
 
         <div class="tv-frame">
           <div class="tv-screen">
-            <video id="tvVideo" controls preload="metadata" playsinline>
+            <video id="tvVideo" preload="auto" playsinline>
               <source src="/media/jornal_sintonia.mp4" type="video/mp4" />
             </video>
+
+            <button id="btnUnmute" class="tv-unmute btn btn-primary btn-sm hidden" type="button">Ativar som</button>
 
             <div id="tvVodBanner" class="tv-vod-banner ios-glass-media hidden">
               <span id="tvVodBannerText">Sob demanda</span>
@@ -135,7 +137,7 @@
         <polygon points="5 4 15 12 5 20 5 4" />
         <line x1="19" y1="5" x2="19" y2="19" />
       </svg>
-      Avançar para 01:28
+      Chegar atrasado (jornal em 04:05)
     </button>
     <button id="btnAdminRevoke" class="presenter-drawer-item danger" type="button">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -225,7 +227,7 @@
     </div>
   </div>
 
-  <script type="module" src="/ui-shell.js?v=27"></script>
+  <script type="module" src="/ui-shell.js?v=28"></script>
   <script type="module" src="/app-stage.js"></script>
 </body>
 </html>

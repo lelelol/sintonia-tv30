@@ -4,6 +4,8 @@ export function initTVController(options = {}) {
   const toggleCcBtn = document.getElementById(options.toggleCcId || 'btnToggleCc');
   const chaptersRow = document.getElementById(options.chaptersId || 'tvChaptersRow');
   const sceneBadge = document.getElementById(options.sceneBadgeId || 'tvSceneBadge');
+  const programTitleEl = document.getElementById(options.programTitleId || 'tvProgramTitle');
+  const upNextList = document.getElementById(options.upNextId || 'tvUpNext');
 
   const connectPhoneBtn = document.getElementById(options.connectPhoneBtnId || 'btnConnectPhone');
   const connectPhoneLabel = document.getElementById(options.connectPhoneLabelId || 'btnConnectPhoneLabel');
@@ -27,6 +29,7 @@ export function initTVController(options = {}) {
   const vodBanner = document.getElementById(options.vodBannerId || 'tvVodBanner');
   const vodBannerText = document.getElementById(options.vodBannerTextId || 'tvVodBannerText');
   const btnReturnLive = document.getElementById(options.returnLiveBtnId || 'btnReturnToLive');
+  const btnUnmute = document.getElementById(options.unmuteBtnId || 'btnUnmute');
 
   const LIVE_SRC = '/media/jornal_sintonia.mp4';
   let playbackMode = 'LIVE';
@@ -35,7 +38,14 @@ export function initTVController(options = {}) {
   let captionsEnabled = true;
   let ttmlCues = [];
   let scenes = [];
+  let catalog = [];
+  let programTitle = 'Jornal Sintonia';
   let lastSyncSentAt = 0;
+  // Relógio da emissora (vem do servidor): onde o sinal ao vivo está agora.
+  let liveEpochMs = Date.now();
+  let liveDurationSec = 0;
+  let atLiveEdge = true;
+  let startedAtEdge = false;
   let pendingMetadataHandler = null;
   let isSwitchingSource = false;
 
@@ -44,6 +54,40 @@ export function initTVController(options = {}) {
     const mm = String(Math.floor(s / 60)).padStart(2, '0');
     const ss = String(s % 60).padStart(2, '0');
     return `${mm}:${ss}`;
+  }
+
+  function liveEdgeSec() {
+    if (!liveDurationSec) return video?.currentTime || 0;
+    return ((Date.now() - liveEpochMs) / 1000) % liveDurationSec;
+  }
+
+  // Toca com som; se o navegador bloquear, toca sem som e oferece o botão para ativar.
+  function playLive() {
+    if (!video) return;
+    video.play().catch(() => {
+      video.muted = true;
+      updateSoundButton();
+      video.play().catch(() => {});
+    });
+  }
+
+  function jumpTo(sec) {
+    const target = Math.min(Math.max(0, Number(sec) || 0), liveEdgeSec());
+    atLiveEdge = liveEdgeSec() - target < 3;
+    video.currentTime = target;
+    return target;
+  }
+
+  function updateLiveBanner() {
+    if (!vodBanner || playbackMode !== 'LIVE') return;
+    const behind = liveEdgeSec() - (video?.currentTime || 0);
+    if (atLiveEdge && ((behind > 2.5 && behind < 30) || behind < -2) && !video.paused) {
+      video.currentTime = liveEdgeSec(); // corrige atraso de carregamento sem tirar a pessoa do ao vivo
+      return;
+    }
+    const delayed = !atLiveEdge && behind > 3;
+    if (delayed && vodBannerText) vodBannerText.textContent = `${formatSec(behind)} atrás do ao vivo`;
+    vodBanner.classList.toggle('hidden', !delayed);
   }
 
   function isTimeInRange(t, start, end, isLast) {
@@ -75,19 +119,90 @@ export function initTVController(options = {}) {
     if (!chaptersRow) return;
     chaptersRow.innerHTML = '';
     const t = playbackMode === 'VOD' ? liveSavedTimeSec : video?.currentTime || 0;
+    const edge = liveEdgeSec();
     scenes.forEach((sc, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       const isLast = idx === scenes.length - 1;
       const isActive = isTimeInRange(t, sc.startSec, sc.endSec, isLast);
-      btn.className = `chapter-pill${isActive ? ' active' : ''}`;
-      btn.textContent = `${formatSec(sc.startSec)} ${sc.badge}`;
+      const upcoming = sc.startSec > edge;
+      btn.disabled = upcoming;
+      if (chaptersRow.dataset.variant === 'list') {
+        if (sc.programId !== scenes[idx - 1]?.programId) {
+          const group = document.createElement('div');
+          group.className = 'yt-chapter-group';
+          group.textContent = sc.programTitle;
+          chaptersRow.appendChild(group);
+        }
+        btn.className = `yt-chapter${isActive ? ' active' : ''}`;
+        const time = document.createElement('span');
+        time.className = 'yt-chapter-time';
+        time.textContent = formatSec(sc.startSec);
+        const label = document.createElement('span');
+        label.className = 'yt-chapter-label';
+        label.textContent = sc.chapter || sc.title;
+        btn.append(time, label);
+        if (upcoming) {
+          const soon = document.createElement('span');
+          soon.className = 'yt-chapter-soon';
+          soon.textContent = 'Ainda vai ao ar';
+          btn.append(soon);
+        }
+        if (isActive) btn.setAttribute('aria-current', 'true');
+      } else {
+        btn.className = `chapter-pill${isActive ? ' active' : ''}`;
+        btn.textContent = `${formatSec(sc.startSec)} ${sc.badge}`;
+      }
       btn.title = sc.title;
       btn.addEventListener('click', () => {
         seekTo(sc.startSec);
       });
       chaptersRow.appendChild(btn);
     });
+  }
+
+  function renderUpNext() {
+    if (!upNextList) return;
+    upNextList.innerHTML = '';
+    catalog
+      .filter((item) => item.mediaUrl)
+      .forEach((item) => {
+        const key = item.id || item.deepLink || item.mediaUrl;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `yt-upnext-item${playbackMode === 'VOD' && activeVodKey === key ? ' active' : ''}`;
+
+        const thumb = document.createElement('div');
+        thumb.className = 'yt-thumb';
+        const preview = document.createElement('video');
+        preview.src = `${item.mediaUrl}#t=2`; // primeiro quadro útil como miniatura
+        preview.preload = 'metadata';
+        preview.muted = true;
+        preview.tabIndex = -1;
+        preview.setAttribute('aria-hidden', 'true');
+        const dur = document.createElement('span');
+        dur.className = 'yt-thumb-duration';
+        dur.textContent = item.duration || '';
+        thumb.append(preview, dur);
+
+        const info = document.createElement('div');
+        info.className = 'yt-upnext-info';
+        const title = document.createElement('div');
+        title.className = 'yt-upnext-title';
+        title.textContent = item.title;
+        const meta = document.createElement('div');
+        meta.className = 'yt-upnext-meta';
+        meta.textContent = `Rede Sintonia · ${item.type || 'Sob demanda'}`;
+        info.append(title, meta);
+
+        btn.append(thumb, info);
+        btn.addEventListener('click', () => showDeepLink(item, true));
+        upNextList.appendChild(btn);
+      });
+  }
+
+  function setTitle(text) {
+    if (programTitleEl) programTitleEl.textContent = text;
   }
 
   function updateCaptionOverlay() {
@@ -117,6 +232,11 @@ export function initTVController(options = {}) {
     if (activeScene && sceneBadge) {
       sceneBadge.textContent = `${activeScene.chapter} (${formatSec(t)})`;
     }
+    if (activeScene?.programTitle && activeScene.programTitle !== programTitle) {
+      programTitle = activeScene.programTitle;
+      setTitle(programTitle);
+    }
+    updateLiveBanner();
     renderChapters();
   }
 
@@ -155,10 +275,12 @@ export function initTVController(options = {}) {
       timeSec !== undefined && timeSec !== null && timeSec !== ''
         ? Number(timeSec)
         : Number.NaN;
-    const targetSec = Number.isFinite(parsedTime) ? Math.max(0, parsedTime) : liveSavedTimeSec;
+    const targetSec = Number.isFinite(parsedTime) ? Math.max(0, parsedTime) : liveEdgeSec();
 
     playbackMode = 'LIVE';
     activeVodKey = null;
+    setTitle(programTitle);
+    renderUpNext();
     if (vodBanner) vodBanner.classList.add('hidden');
     if (deepLinkOverlay) deepLinkOverlay.classList.add('hidden');
 
@@ -167,14 +289,16 @@ export function initTVController(options = {}) {
     pendingMetadataHandler = () => {
       pendingMetadataHandler = null;
       isSwitchingSource = false;
-      video.currentTime = targetSec;
-      video.play().catch(() => {});
+      const landed = jumpTo(targetSec);
+      playLive();
       updateCaptionOverlay();
       syncPlayback(
         true,
-        notifyServer ? { mode: 'LIVE', activeVod: null, currentTimeSec: targetSec } : {}
+        notifyServer ? { mode: 'LIVE', activeVod: null, currentTimeSec: landed } : {}
       );
     };
+    video.controls = false;
+    video.loop = true; // fim da grade: a programação recomeça
     video.src = LIVE_SRC;
     video.addEventListener('loadedmetadata', pendingMetadataHandler, { once: true });
     video.load();
@@ -188,8 +312,8 @@ export function initTVController(options = {}) {
       returnToLive(targetSec, true);
       return;
     }
-    video.currentTime = targetSec;
-    video.play().catch(() => {});
+    jumpTo(targetSec);
+    playLive();
     updateCaptionOverlay();
     syncPlayback(true);
   }
@@ -202,6 +326,8 @@ export function initTVController(options = {}) {
       }
       playbackMode = 'VOD';
       activeVodKey = item.id || item.deepLink || item.mediaUrl;
+      setTitle(item.title || 'Conteúdo Rede Sintonia');
+      renderUpNext();
       if (deepLinkOverlay) deepLinkOverlay.classList.add('hidden');
       if (captionBox) captionBox.classList.add('hidden');
       if (vodBanner) {
@@ -223,6 +349,8 @@ export function initTVController(options = {}) {
           syncPlayback(true, { mode: 'VOD', activeVod: item, liveSavedTimeSec });
         }
       };
+      video.controls = true; // sob demanda pode pausar e avançar; ao vivo, não
+      video.loop = false;
       video.src = item.mediaUrl;
       video.addEventListener('loadedmetadata', pendingMetadataHandler, { once: true });
       video.load();
@@ -279,6 +407,8 @@ export function initTVController(options = {}) {
       if (state.playback.bounds) {
         applyVideoBounds(state.playback.bounds);
       }
+      if (state.playback.liveEpochMs) liveEpochMs = state.playback.liveEpochMs;
+      if (state.playback.liveDurationSec) liveDurationSec = state.playback.liveDurationSec;
 
       const targetMode = state.playback.mode || 'LIVE';
       const remoteSec =
@@ -299,16 +429,10 @@ export function initTVController(options = {}) {
         }
       } else if (targetMode === 'LIVE' && playbackMode === 'VOD') {
         returnToLive(remoteSec, false);
-      } else if (
-        targetMode === 'LIVE' &&
-        video &&
-        !isSwitchingSource &&
-        typeof remoteSec === 'number' &&
-        Math.abs((video.currentTime || 0) - remoteSec) > 2.5 &&
-        video.readyState >= 1
-      ) {
-        video.currentTime = Math.max(0, remoteSec);
-        updateCaptionOverlay();
+      } else if (targetMode === 'LIVE' && !startedAtEdge && liveDurationSec) {
+        // Ao ligar a TV, ela entra no ponto em que o sinal está, como um canal de verdade.
+        startedAtEdge = true;
+        returnToLive(liveEdgeSec(), true);
       }
     }
   }
@@ -334,6 +458,10 @@ export function initTVController(options = {}) {
       const overview = await overviewRes.json();
       ttmlCues = ttmlData.cues || [];
       scenes = overview.scenes || [];
+      catalog = overview.catalog || [];
+      if (overview.programTitle) programTitle = overview.programTitle;
+      if (playbackMode === 'LIVE') setTitle(programTitle);
+      renderUpNext();
       renderChapters();
       updateCaptionOverlay();
     } catch {
@@ -399,8 +527,25 @@ export function initTVController(options = {}) {
 
   if (btnReturnLive) {
     btnReturnLive.addEventListener('click', () => {
-      returnToLive(liveSavedTimeSec, true);
+      returnToLive(liveEdgeSec(), true);
     });
+  }
+
+  // Botão de som sempre visível: alterna entre ativar e desativar.
+  function updateSoundButton() {
+    if (!btnUnmute || !video) return;
+    btnUnmute.textContent = video.muted ? 'Ativar som' : 'Desativar som';
+    btnUnmute.setAttribute('aria-pressed', String(!video.muted));
+    btnUnmute.classList.remove('hidden');
+  }
+
+  if (btnUnmute && video) {
+    btnUnmute.addEventListener('click', () => {
+      video.muted = !video.muted;
+      updateSoundButton();
+    });
+    video.addEventListener('volumechange', updateSoundButton);
+    updateSoundButton();
   }
 
   if (video) {
@@ -420,21 +565,21 @@ export function initTVController(options = {}) {
     });
     video.addEventListener('ended', () => {
       if (playbackMode === 'VOD') {
-        returnToLive(liveSavedTimeSec, true);
+        returnToLive(liveEdgeSec(), true);
       }
     });
   }
 
   // WebSocket em tempo real
   const wsProto = location.protocol === 'https:' ? 'wss' : 'ws';
-  const ws = new WebSocket(`${wsProto}://${location.host}`);
-  ws.addEventListener('message', (event) => {
+  function handleWsMessage(event) {
     try {
       const msg = JSON.parse(event.data);
       if (msg.type === 'TV_COMMAND') {
         if (msg.payload?.bounds) {
           applyVideoBounds(msg.payload.bounds);
         }
+        if (msg.payload?.liveEpochMs) liveEpochMs = msg.payload.liveEpochMs;
         if (msg.payload?.action === 'seekTo' || msg.payload?.action === 'seek') {
           seekTo(msg.payload.timeSec ?? msg.payload.positionSec);
         } else if (msg.payload?.action === 'openDeepLink') {
@@ -457,12 +602,31 @@ export function initTVController(options = {}) {
     } catch {
       // Ignora mensagens malformadas
     }
-  });
+  }
+
+  // Reabre o canal sozinho se o servidor reiniciar, e ressincroniza o estado.
+  function connectWs() {
+    const socket = new WebSocket(`${wsProto}://${location.host}`);
+    socket.addEventListener('message', handleWsMessage);
+    socket.addEventListener('open', refreshState);
+    socket.addEventListener('close', () => setTimeout(connectWs, 1500));
+  }
+  connectWs();
 
   loadMediaMetadata().then(refreshState);
 
+  // Atalho do apresentador: move o relógio da emissora (simula chegar com o programa em andamento).
+  async function setLiveClock(edgeSec) {
+    await fetch('/tv/live/clock', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ edgeSec }),
+    });
+  }
+
   return {
     seekTo,
+    setLiveClock,
     refreshState,
     applyVideoBounds,
   };
