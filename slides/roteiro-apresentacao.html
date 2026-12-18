@@ -5,90 +5,96 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sintonia — Roteiro de Apresentação (Seminário 3)</title>
   <style>
+    /* Identidade visual do app Sintonia (tokens iOS 27, modo claro) — ver public/tokens.css */
     :root {
-      --navy: #0e1626;
-      --teal: #147a67;
-      --teal-bg: #eefaf6;
-      --orange: #c9580c;
-      --orange-bg: #fff6ef;
-      --ink: #1a2232;
-      --muted: #4b5563;
-      --border: #d8dee8;
+      --navy: #1C1C1E;
+      --teal: #0A7B6A;
+      --teal-bg: #DFEEEC;
+      --orange: #B83200;
+      --orange-bg: #F8E7E0;
+      --blue: #0055B3;
+      --blue-bg: #E0EDF9;
+      --ink: #1C1C1E;
+      --muted: #545458;
+      --border: #C6C6C8;
+      --grouped: #F2F2F7;
     }
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      background: #e9edf3;
+      background: #E5E5EA;
       color: var(--ink);
-      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
       font-size: 10pt;
       line-height: 1.48;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
     .sheet {
       max-width: 210mm;
       margin: 14px auto;
-      background: #fff;
+      background: #FFFFFF;
       padding: 16mm 15mm;
-      box-shadow: 0 12px 36px rgba(14, 22, 38, 0.14);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.10), 0 1px 2px rgba(0, 0, 0, 0.06);
     }
     .header {
-      background: var(--navy);
-      color: #f4f7fb;
-      border-radius: 10px;
+      background: var(--grouped);
+      color: var(--ink);
+      border-radius: 22px;
       padding: 18px 22px;
       margin-bottom: 16px;
       break-inside: avoid;
     }
     .eyebrow {
-      font-size: 8pt;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #3ce0be;
+      font-size: 9pt;
+      font-weight: 600;
+      color: var(--teal);
       margin-bottom: 4px;
     }
     .header h1 {
       margin: 0 0 6px;
       font-size: 19pt;
       line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.015em;
     }
     .meta-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       font-size: 9pt;
-      color: #cbd5e1;
+      color: var(--muted);
       margin-top: 10px;
       padding-top: 10px;
-      border-top: 1px solid #263552;
+      border-top: 1px solid var(--border);
     }
     h2 {
       font-size: 12.5pt;
+      font-weight: 700;
       color: var(--navy);
       margin: 16px 0 8px;
       padding-bottom: 4px;
-      border-bottom: 2px solid var(--navy);
+      border-bottom: 1px solid var(--border);
       page-break-after: avoid;
     }
     .role-badge {
       display: inline-block;
-      padding: 1px 7px;
-      border-radius: 999px;
+      padding: 1px 8px;
+      border-radius: 9999px;
       font-size: 8pt;
-      font-weight: 800;
+      font-weight: 600;
       vertical-align: middle;
     }
-    .role-leandro { background: #e0ecff; color: #0e3a7a; }
-    .role-gabriella { background: #fde8d7; color: #9c440a; }
-    .role-time { background: #e6f5f1; color: #0e5c4d; }
+    .role-leandro { background: var(--blue-bg); color: var(--blue); }
+    .role-gabriella { background: var(--orange-bg); color: var(--orange); }
+    .role-time { background: var(--teal-bg); color: var(--teal); }
 
     .block {
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 14px;
       padding: 10px 12px;
       margin-bottom: 9px;
-      background: #fcfdff;
+      background: var(--grouped);
       break-inside: avoid;
     }
     .block-head {
@@ -97,28 +103,26 @@
       align-items: center;
       gap: 8px;
       margin-bottom: 5px;
-      font-weight: 800;
+      font-weight: 600;
       color: var(--navy);
     }
     .quote {
       margin: 4px 0 0;
       padding-left: 10px;
-      border-left: 3px solid var(--teal);
-      color: #243044;
+      border-left: 2px solid var(--teal);
+      color: var(--ink);
       font-style: italic;
     }
     .checklist {
       background: var(--teal-bg);
-      border-left: 4px solid var(--teal);
-      border-radius: 0 8px 8px 0;
+      border-radius: 14px;
       padding: 10px 14px;
       margin: 10px 0 14px;
       break-inside: avoid;
     }
     .planb {
       background: var(--orange-bg);
-      border-left: 4px solid #fa8231;
-      border-radius: 0 8px 8px 0;
+      border-radius: 14px;
       padding: 10px 14px;
       margin: 10px 0;
       break-inside: avoid;
@@ -126,12 +130,11 @@
     ul, ol { margin: 4px 0 6px; padding-left: 18px; }
     li { margin-bottom: 3px; }
     code {
-      font-family: 'Cascadia Code', 'Consolas', monospace;
+      font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
       font-size: 8.6pt;
-      background: #f1f5f9;
-      padding: 1px 4px;
-      border-radius: 4px;
-      border: 1px solid #e2e8f0;
+      background: rgba(120, 120, 128, 0.12);
+      padding: 1px 5px;
+      border-radius: 6px;
     }
     @media print {
       @page { size: A4; margin: 16mm 15mm; }
@@ -148,139 +151,142 @@
 <body>
   <main class="sheet">
     <header class="header">
-      <div class="eyebrow">DCC101 · Seminário 3 · Roteiro Cronometrado (12–13 min / Limite 15 min)</div>
+      <div class="eyebrow">DCC101 · Seminário 3 · Roteiro Cronometrado (13 min 30s de fala + 1 min 30s de folga = 15 min)</div>
       <h1>Roteiro de Apresentação — Sintonia (TV 3.0 + IA)</h1>
       <div class="meta-grid">
-        <div><strong>PC (<code>/tv</code> + Slides):</strong> <span class="role-badge role-leandro">Leandro</span> — opera Pseudo TV e projeta tela</div>
-        <div><strong>Galaxy S24 (<code>/phone</code>):</strong> <span class="role-badge role-gabriella">Gabriella</span> — opera app mobile no Wi-Fi</div>
+        <div><strong>PC (TV + slides):</strong> <span class="role-badge role-leandro">Leandro</span> — opera a TV e projeta a tela</div>
+        <div><strong>Galaxy S24 (app):</strong> <span class="role-badge role-gabriella">Gabriella</span> — opera o celular no Wi-Fi</div>
       </div>
     </header>
 
     <section class="checklist">
-      <strong>Checklist Pré-Apresentação (5 min antes):</strong>
+      <strong>Checklist (5 min antes):</strong>
       <ol>
-        <li><strong>Ollama ativo no PC:</strong> validar <code>qwen3.5:4b</code> e <code>nomic-embed-text</code> carregados.</li>
-        <li><strong>Servidor Node:</strong> rodar <code>npm start</code> e confirmar IP da LAN + <code>[SSDP] Responder UDP Multicast ativo</code>.</li>
-        <li><strong>Pseudo TV no PC:</strong> abrir <code>http://localhost:3000/tv</code> (QR Code + Persistent Media Player <code>id = 1</code>).</li>
-        <li><strong>Galaxy S24 no Wi-Fi:</strong> Chrome com flag <code>chrome://flags/#unsafely-treat-insecure-origin-as-secure</code> para <code>http://&lt;LAN-IP&gt;:3000</code>; escanear QR Code e pré-carregar o modelo <strong>Edge WebGPU (<code>Qwen2.5 1.5B</code>)</strong>.</li>
-        <li><strong>Áudio:</strong> conferir som do PC (VOD na TV) e som do S24 (TTS pt-BR).</li>
+        <li><strong>Ligar zerado:</strong> dois cliques em <code>Iniciar-Sintonia-Zerado.bat</code> — apaga conexões e recibos anteriores, liga o servidor e abre a TV. Conferir na janela o IP da rede.</li>
+        <li><strong>IA no PC:</strong> o Ollama precisa estar aberto (o <code>.bat</code> avisa se não estiver).</li>
+        <li><strong>TV no PC:</strong> <code>http://localhost:3000/tv</code> aberta, mostrando o QR Code.</li>
+        <li><strong>Galaxy S24 no mesmo Wi-Fi:</strong> escanear o QR Code e deixar o app aberto. O motor de IA fica no padrão (<em>computador da TV</em>).</li>
+        <li><strong>Conexão limpa:</strong> se a TV já mostrar <em>Conectado</em> de um teste, usar <em>•••</em> → <em>Desconectar celular</em>.</li>
+        <li><strong>Som:</strong> volume do PC (vídeos na TV) e do S24 (leitura em voz alta).</li>
       </ol>
     </section>
 
-    <h2>Parte 1 — Slides de Contextualização e Arquitetura (4 min 30s)</h2>
+    <h2>Parte 1 — Slides (5 min)</h2>
 
     <div class="block">
       <div class="block-head">
         <span>Slide 1 · Capa</span>
         <span><span class="role-badge role-gabriella">Gabriella</span> <span class="role-badge role-time">20s</span></span>
       </div>
-      <p class="quote">"Boa noite! Eu sou a Gabriella e este é o Leandro. Apresentamos hoje a Prova de Conceito do Sintonia, copiloto de segunda tela para TV 3.0 que une ABNT NBR 25608:2025, RAG da emissora e IA Edge via WebGPU."</p>
+      <p class="quote">"Boa noite! Eu sou a Gabriella e este é o Leandro. Este é o Sintonia: o celular como copiloto da TV 3.0. Ele conta o que você perdeu, responde perguntas sobre a programação e leva você de volta para a tela grande."</p>
     </div>
 
     <div class="block">
       <div class="block-head">
-        <span>Slide 2 · Recorte da PoC</span>
-        <span><span class="role-badge role-gabriella">Gabriella</span> <span class="role-badge role-time">45s</span></span>
-      </div>
-      <p class="quote">"Seguindo o feedback do Seminário 2, focamos nos dois casos de uso de maior impacto: 'O que eu perdi?' — resumindo legendas TTML IMSC1 até o instante atual com ações na TV — e 'Pergunte à TV', com RAG restrito à base da emissora. Mantivemos acessibilidade via TTML na TV e TTS em pt-BR no celular."</p>
-    </div>
-
-    <div class="block">
-      <div class="block-head">
-        <span>Slide 3 · Arquitetura em 3 Camadas</span>
-        <span><span class="role-badge role-leandro">Leandro</span> <span class="role-badge role-time">1m</span></span>
-      </div>
-      <p class="quote">"Dividimos o sistema em 3 camadas: (1) Emissora, com indexação única em cache das 5 fontes e 8 VODs MP4 reais — evitando reprocessamento por aparelho; (2) Receptor TV 3.0 (/tv), com SSDP UDP, pareamento seguro sem token no WebSocket, TTML IMSC1 e o Persistent Media Player id = 1 na TV; (3) Edge no Galaxy S24 (/phone), com UI limpa de produção e WebGPU/WebLLM (Qwen2.5 1.5B) ou fallback Ollama (qwen3.5:4b)."</p>
-    </div>
-
-    <div class="block">
-      <div class="block-head">
-        <span>Slide 4 · Conformidade ABNT NBR 25608:2025 &amp; Privacidade</span>
-        <span><span class="role-badge role-leandro">Leandro</span> <span class="role-badge role-time">50s</span></span>
-      </div>
-      <p class="quote">"Implementamos SSDP UDP Multicast (GingaCCWebServices:1), pareamento request → approve → claim com Authorization: Bearer, POST /dtv/remote-device retornando 201 Created + handle + WS dedicado, os 8 estados RDWF e controle via PUT /dtv/mediaplayers/1. No PRRD XML, separamos a finalidade nativa audience_measurement das extensões Sintonia, com recibos HMAC-SHA256."</p>
-    </div>
-
-    <div class="block">
-      <div class="block-head">
-        <span>Slides 5 e 6 · "O que eu perdi?" &amp; "Pergunte à TV"</span>
+        <span>Slide 2 · Recorte</span>
         <span><span class="role-badge role-gabriella">Gabriella</span> <span class="role-badge role-time">50s</span></span>
       </div>
-      <p class="quote">"No Catch-up, o TTML IMSC1 é recortado até o segundo atual para evitar spoilers e gera botões de seekTo e Deep Link sintonia://. No Pergunte à TV, o RAG híbrido (BM25 + nomic-embed-text) busca as fontes e o Edge no S24 sintetiza a resposta com guardrail anti-alucinação."</p>
+      <p class="quote">"No Seminário 2 recebemos o retorno de focar em dois casos de uso: 'O que eu perdi?' e 'Pergunte à TV'. O Prof. Moreno também pediu que o resumo não parasse no resumo, e sim desse motivos para a pessoa continuar assistindo. Então, além de contar o que aconteceu, o Sintonia sugere trechos para rever, conteúdos da emissora ligados ao que a pessoa perdeu e o que vem a seguir no canal. E tudo pode ser ouvido em voz alta."</p>
     </div>
 
     <div class="block">
       <div class="block-head">
-        <span>Slides 7 e 8 · Stack &amp; Tabela Real vs. Mockado</span>
-        <span><span class="role-badge role-leandro">Leandro</span> <span class="role-badge role-time">45s</span></span>
+        <span>Slide 3 · Como o sistema se divide</span>
+        <span><span class="role-badge role-leandro">Leandro</span> <span class="role-badge role-time">1m</span></span>
       </div>
-      <p class="quote">"Transparência total: SSDP, pareamento claim, RDWF de 8 estados, Player id = 1, 8 VODs MP4, TTML IMSC1, PRRD + HMAC-SHA256, RAG híbrido e WebGPU/Ollama são 100% reais. Apenas sintonizador RF físico, Ginga embarcado e transmissão aberta são simulados pela Pseudo TV (/tv)."</p>
+      <p class="quote">"São três partes. A emissora organiza o conteúdo dela uma vez só, para o país inteiro, em vez de cada aparelho fazer isso. A TV é onde o vídeo sempre toca, e o ao vivo anda como um canal de verdade: ninguém consegue adiantar. E o celular é a segunda tela, com resumos, respostas e o controle da TV. A IA roda dentro de casa, no computador, sem nuvem."</p>
     </div>
-
-    <h2>Parte 2 — Demonstração ao Vivo (7 min)</h2>
 
     <div class="block">
       <div class="block-head">
-        <span>Etapa 1 · UI de Produção, QR Code, SSDP &amp; Claim</span>
-        <span><span class="role-badge role-gabriella">Gabriella (S24)</span> + <span class="role-badge role-leandro">Leandro (PC)</span> <span class="role-badge role-time">1m30s</span></span>
+        <span>Slide 4 · Norma e privacidade</span>
+        <span><span class="role-badge role-leandro">Leandro</span> <span class="role-badge role-time">50s</span></span>
+      </div>
+      <p class="quote">"Seguimos a norma da TV 3.0: o celular encontra a TV sozinho na rede, pede acesso, e alguém aprova na tela da TV conferindo um código. As chaves de acesso vão só para o celular que pediu. Na privacidade, a emissora declara para que usa os dados; desligar uma permissão bloqueia de verdade o recurso e gera um comprovante assinado. O microfone nunca é usado."</p>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span>Slides 5 e 6 · Os dois casos de uso</span>
+        <span><span class="role-badge role-gabriella">Gabriella</span> <span class="role-badge role-time">1m10s</span></span>
+      </div>
+      <p class="quote">"No 'O que eu perdi?', o resumo usa só as legendas do programa no ar até o minuto atual, então não tem spoiler. Junto vêm os momentos-chave, sugestões do tipo 'Porque você perdeu o bloco de Política' que abrem o vídeo direto na TV, e o 'A seguir no canal'. No 'Pergunte à TV', a busca procura no conteúdo da emissora e a IA responde citando as fontes. Se você pergunta de uma atriz, aparecem os trabalhos dela; de um político, as notícias. Se a pergunta não tem nada a ver com a emissora, ela não inventa: recusa."</p>
+    </div>
+
+    <div class="block">
+      <div class="block-head">
+        <span>Slides 7, 8 e 9 · Construção e transparência</span>
+        <span><span class="role-badge role-leandro">Leandro</span> <span class="role-badge role-time">50s</span></span>
+      </div>
+      <p class="quote">"Sendo transparentes: a conexão, o controle da TV, as legendas, a privacidade, a busca e a IA funcionam de verdade. O que simulamos é o que depende de equipamento: não temos antena nem TV comercial, então o PC faz o papel da TV, e o ao vivo é uma programação de oito minutos que gravamos, com jornal, intervalo e novela, rodando no horário do canal. Vamos para a demo."</p>
+    </div>
+
+    <h2>Parte 2 — Demonstração ao Vivo (8 min)</h2>
+
+    <div class="block">
+      <div class="block-head">
+        <span>Etapa 1 · Conectar</span>
+        <span><span class="role-badge role-gabriella">Gabriella</span> + <span class="role-badge role-leandro">Leandro</span> <span class="role-badge role-time">1m15s</span></span>
       </div>
       <ul>
-        <li><strong>Gabriella (S24):</strong> exibe a UI limpa de produção (One UI / iOS, sem painéis de debug), toca em <em>Descobrir TV (SSDP)</em> e depois em <em>Solicitar Pareamento</em>.</li>
-        <li><strong>Leandro (PC):</strong> mostra o diálogo nativo em <code>/tv</code> e clica em <strong>Aprovar na TV</strong>.</li>
-        <li><strong>Gabriella (S24):</strong> confirma <code>claim</code> HTTP sem vazamento no WS, registro <code>POST /dtv/remote-device</code> (<code>201 Created</code>) e <code>RDWF: ACTIVE</code>.</li>
+        <li><strong>Gabriella (S24):</strong> toca em <em>Conectar agora</em>: o celular encontra a TV na rede e mostra um código de 6 dígitos.</li>
+        <li><strong>Leandro (PC):</strong> mostra na TV o aviso <em>Conectar novo smartphone?</em>, confere o código e clica em <strong>Permitir</strong>.</li>
+        <li><strong>Gabriella (S24):</strong> o celular e a TV mostram <strong>Conectado</strong>. Comenta: "A aprovação foi na TV, e a chave de acesso veio só para este celular."</li>
       </ul>
     </div>
 
     <div class="block">
       <div class="block-head">
-        <span>Etapa 2 · "O que eu perdi?" + Persistent Media Player id = 1</span>
-        <span><span class="role-badge role-leandro">Leandro (PC)</span> + <span class="role-badge role-gabriella">Gabriella (S24)</span> <span class="role-badge role-time">2m</span></span>
+        <span>Etapa 2 · "O que eu perdi?"</span>
+        <span><span class="role-badge role-leandro">Leandro</span> + <span class="role-badge role-gabriella">Gabriella</span> <span class="role-badge role-time">3m</span></span>
       </div>
       <ul>
-        <li><strong>Leandro (PC):</strong> clica em <em>Simular chegada atrasada (01:28)</em> na TV (<code>/tv</code>) com legenda TTML IMSC1 visível.</li>
-        <li><strong>Gabriella (S24):</strong> toca em <em>Me atualize agora</em>, mostra resumo sem spoilers, aciona <em>Ouvir (TTS)</em> por 4s e clica em <em>Abrir na TV (Deep Link)</em>.</li>
-        <li><strong>Leandro (PC):</strong> mostra o Persistent Media Player <code>id = 1</code> pausando o Ao Vivo, reproduzindo o VOD MP4 real e retornando ao Ao Vivo no ponto salvo.</li>
+        <li><strong>Leandro (PC):</strong> no menu <em>•••</em>, escolhe <strong>Chegar atrasado</strong>. A TV entra no meio do jornal, no bloco de Esportes, sem barra para adiantar. Mostra a lista <em>Nesta transmissão</em>: o que já passou e o que ainda vai ao ar (intervalo e novela).</li>
+        <li><strong>Gabriella (S24):</strong> toca em <strong>Me atualize agora</strong> e mostra o resumo do jornal até agora, os <strong>Momentos-chave</strong>, o <strong>Continue assistindo</strong> ("Porque você perdeu: Bloco…") e o <strong>A seguir no canal</strong> com a novela. Fala: "Esse é o pedido do Prof. Moreno: além de resumir, convidar quem chegou atrasado a ficar." Toca <strong>Ouvir</strong> por alguns segundos.</li>
+        <li><strong>Gabriella (S24):</strong> toca num momento-chave: a TV volta para aquele trecho, e os dois mostram quanto estão atrás do ao vivo. Depois toca <strong>Assistir na TV</strong> numa sugestão.</li>
+        <li><strong>Leandro (PC):</strong> mostra o vídeo tocando na TV (marcado em <em>Mais da Rede Sintonia</em>) e clica em <strong>Voltar ao ao vivo</strong>: a TV volta para onde o canal está agora, não para onde parou.</li>
       </ul>
     </div>
 
     <div class="block">
       <div class="block-head">
-        <span>Etapa 3 · "Pergunte à TV" + Edge WebGPU no Galaxy S24</span>
-        <span><span class="role-badge role-gabriella">Gabriella (S24)</span> <span class="role-badge role-time">2m15s</span></span>
+        <span>Etapa 3 · "Pergunte à TV"</span>
+        <span><span class="role-badge role-gabriella">Gabriella</span> <span class="role-badge role-time">2m30s</span></span>
       </div>
       <ul>
-        <li><strong>Gabriella (S24):</strong> abre <em>Pergunte à TV</em> com modo <strong>Edge WebGPU (<code>Qwen2.5 1.5B</code>)</strong> ativo.</li>
-        <li>Consulta <strong>"Marina Vasconcelos"</strong> → mostra resposta cruzando novela, documentário e filme + fontes recuperadas no RAG híbrido.</li>
-        <li>Consulta <strong>"Teste fora da base"</strong> (bolo de cenoura) → comprova o guardrail bloqueando perguntas fora do domínio da emissora.</li>
+        <li><strong>Gabriella (S24):</strong> abre a aba <strong>Perguntar</strong> e toca no atalho <strong>Marina Vasconcelos</strong>: a resposta cita novela, documentário e filme, com botões <strong>Assistir na TV</strong>.</li>
+        <li><strong>Gabriella (S24):</strong> toca no atalho <strong>PL do Carlos Mendes</strong>: além da resposta, aparecem as <strong>notícias da emissora</strong> sobre o senador.</li>
+        <li><strong>Gabriella (S24):</strong> digita <strong>Como fazer bolo de cenoura?</strong>: a pergunta é recusada por estar fora do assunto da emissora.</li>
       </ul>
     </div>
 
     <div class="block">
       <div class="block-head">
-        <span>Etapa 4 · Privacy Manager, PRRD &amp; Recibo HMAC-SHA256</span>
-        <span><span class="role-badge role-gabriella">Gabriella (S24)</span> + <span class="role-badge role-leandro">Leandro (PC)</span> <span class="role-badge role-time">1m15s</span></span>
+        <span>Etapa 4 · Privacidade</span>
+        <span><span class="role-badge role-gabriella">Gabriella</span> + <span class="role-badge role-leandro">Leandro</span> <span class="role-badge role-time">1m15s</span></span>
       </div>
       <ul>
-        <li><strong>Gabriella (S24):</strong> mostra *"Microfone da sala: NUNCA UTILIZADO"*, desliga *"Ler legendas TTML"* e comprova bloqueio <code>HTTP 403</code> ao tentar resumir.</li>
-        <li><strong>Leandro (PC):</strong> exibe o recibo assinado <strong>HMAC-SHA256</strong> e o manifesto <code>/tv/prrd.xml</code>.</li>
-        <li><strong>Gabriella (S24):</strong> clica em <em>Revogar pareamento</em> → <code>RDWF → REVOKED</code>.</li>
+        <li><strong>Gabriella (S24):</strong> na aba <strong>Privacidade</strong>, mostra <em>Microfone nunca usado</em>, desliga <strong>Resumo do programa</strong> e tenta resumir: é bloqueado.</li>
+        <li><strong>Leandro (PC):</strong> abre no navegador <code>localhost:3000/tv/privacy/receipts</code> (o comprovante assinado) e <code>localhost:3000/tv/prrd.xml</code> (a declaração de uso dos dados).</li>
+        <li><strong>Gabriella (S24):</strong> toca em <strong>Desconectar da TV</strong>: o acesso é cancelado na hora.</li>
       </ul>
     </div>
 
-    <h2>Parte 3 — Encerramento (30s) &amp; Plano B</h2>
+    <h2>Parte 3 — Encerramento (30s), Folga &amp; Plano B</h2>
     <div class="block">
       <div class="block-head">
         <span>Slide 10 · Encerramento</span>
-        <span><span class="role-badge role-leandro">Leandro</span> &amp; <span class="role-badge role-gabriella">Gabriella</span> <span class="role-badge role-time">30s</span></span>
+        <span><span class="role-badge role-leandro">Leandro</span> + <span class="role-badge role-gabriella">Gabriella</span> <span class="role-badge role-time">30s</span></span>
       </div>
-      <p>Voltar ao Slide 10 (<em>"Uma tela. Cada um do seu jeito."</em>) e abrir para perguntas da banca.</p>
+      <p>Voltar ao Slide 10 (<em>"Uma tela. Cada um do seu jeito."</em>) e abrir para perguntas. A folga de 1 min 30s cobre a espera da IA (1 a 8 s por resposta) e imprevistos. Se o tempo apertar, cortar primeiro a pergunta do bolo e depois o comprovante da Etapa 4.</p>
     </div>
 
     <div class="planb">
-      <strong>Plano B (Contingência rápida):</strong>
+      <strong>Plano B:</strong>
       <ul>
-        <li><strong>WebGPU lento/indisponível no S24:</strong> alternar o motor no <code>/phone</code> para <strong>Ollama Local (<code>qwen3.5:4b</code>)</strong> rodando no PC (~0,9s).</li>
-        <li><strong>Wi-Fi da sala bloqueando multicast UDP:</strong> usar descoberta/conexão direta via QR Code + IP da LAN (explicando o isolamento de multicast em redes acadêmicas).</li>
+        <li><strong>IA demorando ou sem responder:</strong> conferir se o Ollama está aberto no PC e se, em <em>Privacidade → Avançado</em>, o motor está em <em>computador da TV</em>.</li>
+        <li><strong>Wi-Fi da sala bloqueando a descoberta:</strong> conectar pelo QR Code, que já leva o endereço da TV. Explicar que redes de universidade costumam bloquear esse tipo de anúncio.</li>
+        <li><strong>QR Code não foca:</strong> abrir no Chrome do S24 o endereço <code>http://&lt;IP&gt;:3000/phone</code> mostrado na janela do <code>.bat</code>.</li>
       </ul>
     </div>
   </main>

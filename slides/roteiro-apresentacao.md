@@ -1,84 +1,76 @@
-# Roteiro de Apresentação — Seminário 3 (Sintonia · PoC)
+# Roteiro de Apresentação — Seminário 3 (Sintonia)
 
-**Tempo total alvo:** 12 a 13 minutos (limite máximo: 15 minutos)  
-**Dupla:** Leandro Fortunato Moreira & Gabriella Margarida Ribeiro Soares  
-**Setup de Hardware:**  
-- **PC (Tela projetada / compartilhada):** Slides + Pseudo TV 3.0 (`http://localhost:3000/tv`) + servidor Node/Ollama. Operado por **Leandro**.  
-- **Galaxy S24 (no Wi-Fi):** App Sintonia (`http://<LAN-IP>:3000/phone`) com visual de produção limpo (One UI / iOS) e modo **Edge WebGPU (`Qwen2.5 1.5B`)**. Operado por **Gabriella**.
+**Tempo:** 13 min 30s de fala + 1 min 30s de folga = 15 minutos  
+**Dupla:** Leandro Fortunato Moreira (PC: TV + slides) & Gabriella Margarida Ribeiro Soares (Galaxy S24: app)
 
 ---
 
-## Checklist Pré-Apresentação (5 min antes)
+## Checklist (5 min antes)
 
-1. **Ollama ativo no PC:** confirmar `qwen3.5:4b` e `nomic-embed-text` carregados (`ollama list`).
-2. **Servidor iniciado:** rodar `npm start` na raiz do projeto e confirmar no log o IP da rede Wi-Fi e `[SSDP] Responder UDP Multicast ativo`.
-3. **Pseudo TV aberta no PC:** `http://localhost:3000/tv` em tela limpa (exibindo QR Code e Player `id = 1`).
-4. **Galaxy S24 no mesmo Wi-Fi:**
-   - Chrome com a flag `chrome://flags/#unsafely-treat-insecure-origin-as-secure` habilitada para `http://<LAN-IP>:3000` (permite WebGPU em HTTP local).
-   - Escanear o QR Code da TV para abrir `/phone` e pré-carregar o modelo **Edge WebGPU (`Qwen2.5 1.5B`)** antes de começar (evita esperar download na hora).
-5. **Conferir volume:** som do PC audível (para o vídeo/VOD na TV) e som do S24 audível (para o TTS pt-BR).
-
----
-
-## Parte 1 — Slides de Contextualização e Arquitetura (4 min 30s)
-
-- **Slide 1 (Capa) — Gabriella (20s):**  
-  *Fala sugerida:* "Boa noite! Eu sou a Gabriella e este é o Leandro. Hoje apresentamos a Prova de Conceito do **Sintonia**, nosso copiloto de segunda tela para TV 3.0 que une a norma **ABNT NBR 25608:2025**, **RAG da emissora** e **IA Edge via WebGPU**."
-
-- **Slide 2 (Recorte da PoC) — Gabriella (45s):**  
-  *Fala sugerida:* "A partir do feedback do Seminário 2, focamos a PoC nos dois casos de uso de maior impacto: **'O que eu perdi?'** — que resume dinamicamente as legendas TTML IMSC1 até o segundo atual e entrega ações na TV — e **'Pergunte à TV'**, com RAG restrito à base da emissora. Mantivemos a acessibilidade com legendas TTML na TV e leitura em voz alta (TTS pt-BR) no celular."
-
-- **Slide 3 (Arquitetura em 3 Camadas) — Leandro (1m):**  
-  *Fala sugerida:* "Nossa arquitetura tem **3 camadas** claras: na **Emissora**, fazemos a indexação única em cache das 5 fontes e servimos 8 VODs MP4 reais — evitando que milhões de aparelhos reindexem o país inteiro. No **Receptor TV 3.0 (`/tv`)**, rodamos descoberta SSDP UDP, pareamento seguro sem vazar token no WebSocket, parser TTML IMSC1 e o **Persistent Media Player `id = 1`**, que fica na TV, não no celular. E no **Edge (`/phone`)**, o Galaxy S24 roda uma interface limpa de produção com **WebGPU/WebLLM (`Qwen2.5 1.5B`)** ou fallback local no Ollama (`qwen3.5:4b`)."
-
-- **Slide 4 (NBR 25608 & Privacidade) — Leandro (50s):**  
-  *Fala sugerida:* "Na conformidade normativa, implementamos SSDP UDP Multicast com a URN SBTVD `GingaCCWebServices:1`, fluxo seguro `request → approve na TV → claim` com `Authorization: Bearer`, `POST /dtv/remote-device` retornando `201 Created` + `handle` + WebSocket dedicado, os **8 estados completos do RDWF** e controle via `PUT /dtv/mediaplayers/1`. No PRRD XML, separamos a finalidade nativa `audience_measurement` das extensões Sintonia, com recibos assinados **HMAC-SHA256**."
-
-- **Slides 5 e 6 (Casos de Uso & Pipelines de IA) — Gabriella (50s):**  
-  *Fala sugerida:* "No *Catch-up*, o servidor recorta o TTML IMSC1 até o timestamp exato da TV para evitar spoilers e devolve botões para `seekTo` e Deep Links `sintonia://`. No *Pergunte à TV*, o RAG híbrido (`BM25 + nomic-embed-text`) recupera os trechos autorizados e o Edge no S24 sintetiza a resposta com guardrail anti-alucinação."
-
-- **Slides 7 e 8 (Stack e Tabela Real vs. Mockado) — Leandro (45s):**  
-  *Fala sugerida:* "Sendo 100% transparentes: SSDP, pareamento `claim`, RDWF de 8 estados, Player `id = 1`, 8 VODs MP4, TTML IMSC1, PRRD + HMAC-SHA256, RAG híbrido e inferência WebGPU/Ollama são **100% reais**. Apenas o sintonizador RF físico, o middleware Ginga embarcado e a transmissão aberta comercial são simulados pela nossa Pseudo TV (`/tv`)."
+1. **Ligar zerado:** dois cliques em `Iniciar-Sintonia-Zerado.bat` — apaga conexões e recibos anteriores, liga o servidor e abre a TV. Conferir na janela o IP da rede.
+2. **IA no PC:** o Ollama precisa estar aberto (o `.bat` avisa se não estiver).
+3. **TV no PC:** `http://localhost:3000/tv` aberta, mostrando o QR Code.
+4. **Galaxy S24 no mesmo Wi-Fi:** escanear o QR Code e deixar o app aberto. O motor de IA fica no padrão (*computador da TV*).
+5. **Conexão limpa:** se a TV já mostrar *Conectado* de um teste, usar *•••* → *Desconectar celular*.
+6. **Som:** volume do PC (vídeos na TV) e do S24 (leitura em voz alta).
 
 ---
 
-## Parte 2 — Demonstração ao Vivo (7 min)
+## Parte 1 — Slides (5 min)
 
-> **Divisão de operação:**  
-> - **Leandro** opera o **PC (`/tv`)** (aprova pareamento, avança o jornal, mostra o Persistent Media Player `id = 1` tocando VOD).  
-> - **Gabriella** opera o **Galaxy S24 (`/phone`)** (escaneia QR, dispara SSDP/pareamento, usa Catch-up, RAG em modo Edge WebGPU e Privacy Manager).
+- **Slide 1 · Capa — Gabriella (20s):**  
+  *Fala:* "Boa noite! Eu sou a Gabriella e este é o Leandro. Este é o Sintonia: o celular como copiloto da TV 3.0. Ele conta o que você perdeu, responde perguntas sobre a programação e leva você de volta para a tela grande."
 
-### Etapa 1 · Visual de Produção, QR Code & Pareamento Seguro (~1m30s)
-- **Gabriella (S24 `/phone`):** mostra rapidamente o visual limpo de produção (estilo One UI / iOS, sem painéis de debug poluindo a tela), clica em **Descobrir TV na rede (SSDP)** (`239.255.255.250:1900`, `GingaCCWebServices:1`) e depois em **Solicitar Pareamento**.
-- **Leandro (PC `/tv`):** aponta o diálogo nativo de pareamento na TV e clica em **Aprovar na TV**.
-- **Gabriella (S24):** mostra que o celular concluiu o `claim` HTTP sem expor JWT no WebSocket, registrou em `POST /dtv/remote-device` (`201 Created`) e entrou em `RDWF: ACTIVE`.
+- **Slide 2 · Recorte — Gabriella (50s):**  
+  *Fala:* "No Seminário 2 recebemos o retorno de focar em dois casos de uso: 'O que eu perdi?' e 'Pergunte à TV'. O Prof. Moreno também pediu que o resumo não parasse no resumo, e sim desse motivos para a pessoa continuar assistindo. Então, além de contar o que aconteceu, o Sintonia sugere trechos para rever, conteúdos da emissora ligados ao que a pessoa perdeu e o que vem a seguir no canal. E tudo pode ser ouvido em voz alta."
 
-### Etapa 2 · "O que eu perdi?" + Persistent Media Player `id = 1` (~2m)
-- **Leandro (PC `/tv`):** clica em **"Simular chegada atrasada (01:28)"** — a TV salta para o bloco da novela com legenda TTML IMSC1 visível.
-- **Gabriella (S24):** clica em **"Me atualize agora"**. Mostra o resumo gerado sobre os blocos anteriores (sem spoiler do bloco seguinte) e toca **Ouvir (TTS)** por 4–5 segundos.
-- **Gabriella (S24):** clica em **"Abrir na TV (Deep Link)"** em um dos cards recomendados.
-- **Leandro (PC `/tv`):** mostra o **Persistent Media Player `id = 1`** na TV pausando o Ao Vivo, reproduzindo o **VOD MP4 real** e depois retornando ao Ao Vivo no ponto salvo.
+- **Slide 3 · Como o sistema se divide — Leandro (1m):**  
+  *Fala:* "São três partes. A emissora organiza o conteúdo dela uma vez só, para o país inteiro, em vez de cada aparelho fazer isso. A TV é onde o vídeo sempre toca, e o ao vivo anda como um canal de verdade: ninguém consegue adiantar. E o celular é a segunda tela, com resumos, respostas e o controle da TV. A IA roda dentro de casa, no computador, sem nuvem."
 
-### Etapa 3 · "Pergunte à TV" + Edge WebGPU no Galaxy S24 (~2m15s)
-- **Gabriella (S24):** abre a aba **Pergunte à TV**, confirma o indicador do modo **Edge WebGPU (`Qwen2.5 1.5B`)** ativo no S24.
-- **Gabriella (S24):** toca no chip **"Marina Vasconcelos"** → mostra a resposta fundamentada cruzando novela, documentário e filme, e abre as fontes recuperadas pelo RAG híbrido.
-- **Gabriella (S24):** toca no chip **"Teste fora da base"** (receita de bolo de cenoura) → comprova o guardrail recusando perguntas fora do domínio da emissora.
+- **Slide 4 · Norma e privacidade — Leandro (50s):**  
+  *Fala:* "Seguimos a norma da TV 3.0: o celular encontra a TV sozinho na rede, pede acesso, e alguém aprova na tela da TV conferindo um código. As chaves de acesso vão só para o celular que pediu. Na privacidade, a emissora declara para que usa os dados; desligar uma permissão bloqueia de verdade o recurso e gera um comprovante assinado. O microfone nunca é usado."
 
-### Etapa 4 · Privacy Manager, PRRD & Recibo HMAC-SHA256 (~1m15s)
-- **Gabriella (S24):** abre a aba **Privacidade**, destaca *"Microfone da sala: NUNCA UTILIZADO"* e desliga **"Ler legendas TTML"**. Volta em *"O que eu perdi?"*, tenta resumir e comprova o bloqueio **`HTTP 403`** no servidor.
-- **Leandro (PC `/tv`):** mostra brevemente o recibo assinado **HMAC-SHA256** e o manifesto **`/tv/prrd.xml`**.
-- **Gabriella (S24):** clica em **Revogar pareamento** → `RDWF → REVOKED`.
+- **Slides 5 e 6 · Os dois casos de uso — Gabriella (1m10s):**  
+  *Fala:* "No 'O que eu perdi?', o resumo usa só as legendas do programa no ar até o minuto atual, então não tem spoiler. Junto vêm os momentos-chave, sugestões do tipo 'Porque você perdeu o bloco de Política' que abrem o vídeo direto na TV, e o 'A seguir no canal'. No 'Pergunte à TV', a busca procura no conteúdo da emissora e a IA responde citando as fontes. Se você pergunta de uma atriz, aparecem os trabalhos dela; de um político, as notícias. Se a pergunta não tem nada a ver com a emissora, ela não inventa: recusa."
+
+- **Slides 7, 8 e 9 · Construção e transparência — Leandro (50s):**  
+  *Fala:* "Sendo transparentes: a conexão, o controle da TV, as legendas, a privacidade, a busca e a IA funcionam de verdade. O que simulamos é o que depende de equipamento: não temos antena nem TV comercial, então o PC faz o papel da TV, e o ao vivo é uma programação de oito minutos que gravamos, com jornal, intervalo e novela, rodando no horário do canal. Vamos para a demo."
 
 ---
 
-## Parte 3 — Encerramento (30s)
+## Parte 2 — Demonstração ao Vivo (8 min)
 
-- **Leandro & Gabriella (Slide 10):** voltam para o Slide 10 (*"Uma tela. Cada um do seu jeito."*) e abrem para arguição da banca.
+### Etapa 1 · Conectar — Gabriella & Leandro (1m15s)
+- **Gabriella (S24):** toca em *Conectar agora*: o celular encontra a TV na rede e mostra um código de 6 dígitos.
+- **Leandro (PC):** mostra na TV o aviso *Conectar novo smartphone?*, confere o código e clica em **Permitir**.
+- **Gabriella (S24):** o celular e a TV mostram **Conectado**. Comenta: "A aprovação foi na TV, e a chave de acesso veio só para este celular."
+
+### Etapa 2 · "O que eu perdi?" — Leandro & Gabriella (3m)
+- **Leandro (PC):** no menu *•••*, escolhe **Chegar atrasado**. A TV entra no meio do jornal, no bloco de Esportes, sem barra para adiantar. Mostra a lista *Nesta transmissão*: o que já passou e o que ainda vai ao ar (intervalo e novela).
+- **Gabriella (S24):** toca em **Me atualize agora** e mostra o resumo do jornal até agora, os **Momentos-chave**, o **Continue assistindo** ("Porque você perdeu: Bloco…") e o **A seguir no canal** com a novela. Fala: "Esse é o pedido do Prof. Moreno: além de resumir, convidar quem chegou atrasado a ficar." Toca **Ouvir** por alguns segundos.
+- **Gabriella (S24):** toca num momento-chave: a TV volta para aquele trecho, e os dois mostram quanto estão atrás do ao vivo. Depois toca **Assistir na TV** numa sugestão.
+- **Leandro (PC):** mostra o vídeo tocando na TV (marcado em *Mais da Rede Sintonia*) e clica em **Voltar ao ao vivo**: a TV volta para onde o canal está agora, não para onde parou.
+
+### Etapa 3 · "Pergunte à TV" — Gabriella (2m30s)
+- **Gabriella (S24):** abre a aba **Perguntar** e toca no atalho **Marina Vasconcelos**: a resposta cita novela, documentário e filme, com botões **Assistir na TV**.
+- **Gabriella (S24):** toca no atalho **PL do Carlos Mendes**: além da resposta, aparecem as **notícias da emissora** sobre o senador.
+- **Gabriella (S24):** digita **Como fazer bolo de cenoura?**: a pergunta é recusada por estar fora do assunto da emissora.
+
+### Etapa 4 · Privacidade — Gabriella & Leandro (1m15s)
+- **Gabriella (S24):** na aba **Privacidade**, mostra *Microfone nunca usado*, desliga **Resumo do programa** e tenta resumir: é bloqueado.
+- **Leandro (PC):** abre no navegador `localhost:3000/tv/privacy/receipts` (o comprovante assinado) e `localhost:3000/tv/prrd.xml` (a declaração de uso dos dados).
+- **Gabriella (S24):** toca em **Desconectar da TV**: o acesso é cancelado na hora.
 
 ---
 
-## Plano B (Contingência)
+## Parte 3 — Encerramento (30s) e folga
 
-1. **Se o WebGPU no Chrome do S24 travar ou demorar no Wi-Fi da sala:** alternar o seletor de motor no `/phone` para **Ollama Local (`qwen3.5:4b`)** rodando na RTX 5060 Ti do PC (~0,9s por resposta).
-2. **Se o Wi-Fi da sala bloquear multicast SSDP UDP:** o endpoint `/tv/ssdp-discover` e o modo direto via IP/QR Code mantêm o pareamento e o WebSocket funcionando normalmente; explicar que redes corporativas/universitárias frequentemente isolam multicast UDP.
-3. **Se o QR Code não focar rápido:** abrir a URL `http://<LAN-IP>:3000/phone` já favoritada no Chrome do Galaxy S24.
+- **Leandro & Gabriella:** Voltar ao Slide 10 (*"Uma tela. Cada um do seu jeito."*) e abrir para perguntas. A folga de 1 min 30s cobre a espera da IA (1 a 8 s por resposta) e imprevistos. Se o tempo apertar, cortar primeiro a pergunta do bolo e depois o comprovante da Etapa 4.
+
+---
+
+## Plano B
+
+1. **IA demorando ou sem responder:** conferir se o Ollama está aberto no PC e se, em *Privacidade → Avançado*, o motor está em *computador da TV*.
+2. **Wi-Fi da sala bloqueando a descoberta:** conectar pelo QR Code, que já leva o endereço da TV. Explicar que redes de universidade costumam bloquear esse tipo de anúncio.
+3. **QR Code não foca:** abrir no Chrome do S24 o endereço `http://<IP>:3000/phone` mostrado na janela do `.bat`.
